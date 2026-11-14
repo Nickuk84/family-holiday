@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virginia &amp; D.C. Family Adventure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout idea: a road-trip route guide; each leg keeps the colour from the family's plan (green beach, orange Williamsburg, purple D.C., taxi-yellow NYC); day markers are interstate-style shields. */
+  --paper:#f3f5f4; --surface:#ffffff; --ink:#14213d; --muted:#5b6678; --line:#d9dee4;
+  --accent:#1f4e8c;
+  --green:#23875a; --orange:#d56d12; --purple:#6b4aa0; --nyc:#c99700;
+  --leg:var(--accent); --sky:#1d7fb8;
+  --display:"Overpass","Arial Narrow",Arial,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0f1520; --surface:#172030; --ink:#e8edf4; --muted:#9ba7b9; --line:#2a3548;
+  --accent:#7aa7e6; --green:#4cc08a; --orange:#f39a4a; --purple:#a98ae0; --nyc:#f1c94a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0f1520; --surface:#172030; --ink:#e8edf4; --muted:#9ba7b9; --line:#2a3548;
+  --accent:#7aa7e6; --green:#4cc08a; --orange:#f39a4a; --purple:#a98ae0; --nyc:#f1c94a; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.55}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+/* header */
+header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;gap:16px;padding:10px 0;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:900;letter-spacing:.02em;text-transform:uppercase;font-size:15px;text-decoration:none;color:var(--ink)}
+nav.days{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav.days a{font-family:var(--display);font-weight:800;font-size:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 9px;min-width:34px;text-align:center;background:var(--paper)}
+nav.days a[aria-current="page"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+nav.days a .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+/* shields */
+.shield{width:58px;height:62px;flex:none;display:grid;place-items:center;position:relative}
+.shield svg{position:absolute;inset:0}
+.shield span{position:relative;font-family:var(--display);font-weight:900;font-size:24px;color:#fff;margin-top:10px}
+/* hero */
+.hero{padding:44px 0 28px}
+.eyebrow{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(38px,6vw,68px);font-weight:900;letter-spacing:-.01em;margin:10px 0 14px;max-width:16ch}
+.hero p.lede{font-size:21px;max-width:62ch;margin:0;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:28px 0 0}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fact b{display:block;font-family:var(--display);font-weight:900;font-size:26px}
+.fact small{color:var(--muted);font-size:15px}
+.fact.money{border:2px solid var(--ink)}
+/* route strip */
+.route{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 16px 6px;margin:28px 0;overflow-x:auto}
+.route svg{display:block;min-width:720px;width:100%;height:auto}
+.route text{font-family:var(--display);fill:var(--ink)}
+.route .sub{fill:var(--muted);font-size:12px;font-weight:600}
+section{padding:22px 0}
+section > h2{font-size:30px;font-weight:900;margin-bottom:6px}
+section > p.intro{color:var(--muted);margin:0 0 18px;max-width:65ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;border-top:5px solid var(--leg)}
+.card h3{font-size:21px;font-weight:800;margin-bottom:4px}
+.card .meta{font-family:var(--display);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--leg)}
+.card p{margin:8px 0 0;font-size:16.5px}
+.beds{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-family:var(--display);font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--paper);white-space:nowrap}
+.chip.ok{border-color:var(--green);color:var(--green)}
+.daylink{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.daylink:hover{border-color:var(--leg)}
+.daylink h3{font-size:18px;font-weight:800}
+.daylink p{margin:2px 0 0;font-size:15px;color:var(--muted)}
+.daylink .shield{width:46px;height:50px}.daylink .shield span{font-size:19px;margin-top:8px}
+/* day view */
+.dayhead{display:flex;gap:18px;align-items:center;padding:36px 0 10px}
+.dayhead h1{font-size:clamp(30px,4.6vw,48px);font-weight:900}
+.dayhead .where{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:14px;color:var(--leg)}
+.transfer{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.daygrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;padding-bottom:20px}
+@media (max-width:820px){.daygrid{grid-template-columns:1fr}}
+.timeline{display:grid;gap:0;border-left:4px solid var(--leg);margin-left:8px}
+.slot{padding:6px 0 22px 22px;position:relative}
+.slot::before{content:"";position:absolute;left:-12px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:4px solid var(--leg)}
+.slot h3{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+.slot h4{font-size:22px;font-weight:800;margin:4px 0 6px}
+.slot p{margin:0 0 8px;max-width:62ch}
+.price{font-family:var(--display);font-weight:800;font-size:14px;color:var(--leg);white-space:nowrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px}
+.panel + .panel{margin-top:14px}
+.panel h3{font-size:16px;text-transform:uppercase;letter-spacing:.1em;font-weight:900}
+.eat{display:grid;gap:2px;padding:8px 0;border-top:1px solid var(--line)}
+.eat:first-of-type{border-top:0}
+.eat b{font-family:var(--display);font-weight:800;font-size:16.5px}
+.eat span{font-size:15.5px;color:var(--muted)}
+.tips{margin:0;padding-left:20px;font-size:16px}
+.tips li{margin:4px 0}
+.cost{width:100%;border-collapse:collapse;font-size:15.5px}
+.cost td{padding:5px 0;border-top:1px solid var(--line);vertical-align:top}
+.cost td:last-child{text-align:right;font-family:var(--display);font-weight:700;white-space:nowrap;padding-left:10px}
+.cost tr.total td{font-weight:900;border-top:2px solid var(--ink)}
+.pager{display:flex;justify-content:space-between;gap:12px;padding:10px 0 40px;flex-wrap:wrap}
+.btn{font-family:var(--display);font-weight:800;text-decoration:none;border:2px solid var(--ink);color:var(--ink);border-radius:8px;padding:9px 14px;background:var(--surface)}
+.btn:hover{background:var(--ink);color:var(--surface)}
+/* budget */
+.bigtotal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.bigtotal .fact b{font-size:32px}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table.budget{width:100%;border-collapse:collapse;font-size:16px;min-width:640px}
+table.budget th,table.budget td{padding:9px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+table.budget thead th{font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-top:0}
+table.budget td.n,table.budget th.n{text-align:right;white-space:nowrap;font-family:var(--display);font-weight:700}
+table.budget tr.grp td{font-family:var(--display);font-weight:900;background:var(--paper);font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+table.budget tr.sum td{font-family:var(--display);font-weight:900;font-size:18px;border-top:2px solid var(--ink)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.saves{display:grid;gap:8px}
+.saves label{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;font-size:16.5px}
+.saves input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent)}
+.saves .amt{margin-left:auto;font-family:var(--display);font-weight:800;color:var(--green);white-space:nowrap}
+.note{font-size:15.5px;color:var(--muted);max-width:70ch}
+.callout{border-left:5px solid var(--orange);background:var(--surface);padding:14px 18px;border-radius:0 10px 10px 0;margin:16px 0;max-width:75ch}
+ol.steps{padding-left:22px;max-width:70ch}
+ol.steps li{margin:8px 0}
+footer{border-top:1px solid var(--line);padding:24px 0 50px;color:var(--muted);font-size:15px}
+[hidden]{display:none!important}
+@media (max-width:560px){body{font-size:17px}.hero{padding-top:28px}nav.days{margin-left:0}}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .25s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+:root{--teal:#0e8f8a;--coral:#d9534f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--teal:#3cc7c0;--coral:#ef7c78}}
+:root[data-theme="dark"]{--teal:#3cc7c0;--coral:#ef7c78}
+.tripnav{display:flex;gap:6px;flex-wrap:wrap}
+.tripnav a{font-family:var(--display);font-weight:900;font-size:14px;text-decoration:none;color:var(--ink);padding:6px 12px;border-radius:999px;border:2px solid var(--line)}
+.tripnav a[aria-current="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
+.sub nav.days{margin-left:0}
+.subbar{border-top:1px solid var(--line);padding:8px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.subbar .label{font-family:var(--display);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+.tripcard{background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--leg);border-radius:14px;padding:22px;display:grid;gap:12px;align-content:start}
+.tripcard h2{font-size:30px;font-weight:900}
+.tripcard .tag{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--leg)}
+.tripcard ul{margin:0;padding-left:20px;font-size:16.5px}
+.tripcard li{margin:3px 0}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prices div{background:var(--paper);border-radius:10px;padding:10px 12px}
+.prices b{display:block;font-family:var(--display);font-weight:900;font-size:21px}
+.prices small{font-size:14px;color:var(--muted)}
+table.cmp{width:100%;border-collapse:collapse;font-size:16px;min-width:620px}
+table.cmp th,table.cmp td{padding:10px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+table.cmp thead th{font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-top:0}
+table.cmp td:first-child{font-family:var(--display);font-weight:800;width:20%}
+.good{color:var(--green);font-weight:700}.meh{color:var(--orange);font-weight:700}
+.amt.up{color:var(--coral)!important}
+.verdict{background:var(--ink);color:var(--surface);border-radius:14px;padding:22px 24px;max-width:none}
+.verdict h2{font-size:26px;margin-bottom:8px}
+.verdict p{margin:6px 0;max-width:75ch}
+.octnote{font-size:15.5px;border-left:4px solid var(--orange);padding:4px 0 4px 12px;margin:4px 0 0;color:var(--ink)}
+.art{display:block;width:100%;height:auto;border-radius:12px;background:var(--paper)}
+.daylink.big{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:10px}
+.daylink.big .art{border-radius:8px}
+.hype{background:var(--surface);border:2px dashed var(--leg);border-radius:12px;padding:16px 18px;display:grid;gap:8px;margin-top:16px}
+.hype h3{font-size:15px;text-transform:uppercase;letter-spacing:.1em;font-weight:900;color:var(--leg)}
+.hype p{margin:0;font-size:17px}
+.photos{font-family:var(--display);font-weight:800;font-size:14px}
+.book{display:grid;gap:14px}
+.bk{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--leg);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:8px 18px;align-items:start}
+@media (max-width:640px){.bk{grid-template-columns:1fr}}
+.bk h3{font-size:20px;font-weight:900}
+.bk .when{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--leg)}
+.bk .livep{font-family:var(--display);font-weight:900;font-size:26px;text-align:right}
+.bk .livep small{display:block;font-size:13px;font-weight:700;color:var(--muted)}
+.bk .links{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1}
+.bk .links a{font-family:var(--display);font-weight:800;font-size:14px;text-decoration:none;border:2px solid var(--ink);color:var(--ink);border-radius:8px;padding:6px 12px}
+.bk .links a.primary{background:var(--ink);color:var(--surface)}
+.done{display:flex;gap:8px;align-items:center;font-family:var(--display);font-weight:800;font-size:14px;grid-column:1/-1}
+.done input{width:20px;height:20px;accent-color:var(--green)}
+.live{display:inline-block;font-family:var(--display);font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:var(--green);color:#fff;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.flt{width:100%;border-collapse:collapse;font-size:16px;min-width:620px}
+.flt th,.flt td{padding:10px 14px;border-top:1px solid var(--line);text-align:left}
+.flt thead th{font-family:var(--display);font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border-top:0}
+.flt td.p{font-family:var(--display);font-weight:900;text-align:right}
+.target{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:14px 0}
+.target div{border-radius:12px;padding:14px 16px;color:#fff}
+.target b{display:block;font-family:var(--display);font-weight:900;font-size:24px}
+.t1{background:#1f7a4d}.t2{background:#2f5f9e}.t3{background:#b8641a}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
+.gal figure,.hero-ph{margin:0}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;display:block;cursor:zoom-in}
+.gal figcaption{font-family:var(--display);font-size:12.5px;font-weight:700;color:var(--muted);margin-top:3px}
+.hero-ph img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;display:block}
+.hero-ph figcaption{font-family:var(--display);font-size:14px;font-weight:800;margin-top:6px}
+.daylink.big img.thumb{width:120px;height:75px;object-fit:cover;border-radius:8px}
+.kids img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.kids ul{margin:0;padding-left:18px;font-size:15.5px}
+.bkimg{display:flex;gap:8px;grid-column:1/-1}
+.bkimg img{width:50%;max-width:320px;aspect-ratio:16/10;object-fit:cover;border-radius:8px}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;z-index:50;padding:20px}
+.lightbox img{max-width:100%;max-height:85vh;border-radius:8px}
+.lightbox p{color:#fff;font-family:var(--display);font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="shield" viewBox="0 0 58 62"><path d="M6 6 Q29 0 52 6 Q58 34 29 60 Q0 34 6 6Z" fill="currentColor"/><path d="M6 6 Q29 0 52 6 L53.5 16 H4.5Z" fill="#ffffff" opacity=".22"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap topbar">
+    <a class="brand" href="#overview">Virginia &amp; D.C. Adventure</a>
+    <nav class="tripnav" id="tripnav" aria-label="Main"></nav>
+  </div>
+  <div class="wrap subbar" id="subbar"></div>
+</header>
+<main id="app" class="wrap"></main>
+<footer><div class="wrap">
+  <p>Live prices checked on Google Flights, Google Hotels and Kayak on 14 November 2026 for 2 adults and 2 children (9 and 11). Prices change daily. Other costs are estimates at $1.32 to £1. Photos: Wikimedia Commons contributors (credited on each photo: tap to enlarge) Hotel photos: use the "Photos, prices &amp; booking" buttons on the Book now page. Day 1 is an illustration.</p>
+</div></footer>
+<script>
+const FX = 1.32;
+// [name, cur, lo, hi, live?]
+const BUDGET = [
+ { group: "Getting there", items: [
+  ["Direct return flights Heathrow ⇄ Dulles, 2 adults + 2 children (live from £2,037 before bags; allows for checked bags)", "GBP", 2250, 2600, 1],
+  ["ESTA travel authorisations × 4 ($40.62 each)", "USD", 162, 163, 0],
+  ["Travel insurance (family, USA cover)", "GBP", 60, 120, 0],
+  ["Heathrow parking or transfer", "GBP", 90, 160, 0]
+ ]},
+ { group: "Places to stay (9 nights, tax included)", items: [
+  ["Homewood Suites Dulles Int'l Airport · 1 night (live £142)", "GBP", 142, 165, 1],
+  ["Vacation Village at Williamsburg · 2-bed condo · 2 nights (live from £99 a night)", "GBP", 230, 320, 1],
+  ["Holiday Inn & Suites Virginia Beach North Beach · oceanfront · 3 nights (live from £190 a night)", "GBP", 600, 870, 1],
+  ["Embassy Suites Washington DC Convention Center · 2-room suite · 3 nights (live £289–£315 a night)", "GBP", 870, 1000, 1]
+ ]},
+ { group: "Getting around", items: [
+  ["SUV hire 6 days, Dulles → Reagan National, incl. one-way fee (live £302) + excess cover", "GBP", 330, 450, 1],
+  ["Fuel, tolls, Busch Gardens + museum parking", "USD", 150, 190, 0],
+  ["Uber XL with the cases ×2", "USD", 110, 155, 0],
+  ["D.C. Metro (3 days)", "USD", 90, 120, 0]
+ ]},
+ { group: "Things to do", items: [
+  ["Udvar-Hazy space shuttle museum (free)", "USD", 0, 0, 0],
+  ["Colonial Williamsburg + lantern ghost walk", "USD", 165, 200, 0],
+  ["Busch Gardens Williamsburg × 4", "USD", 340, 452, 0],
+  ["Jamestown Settlement", "USD", 63, 70, 0],
+  ["Virginia Aquarium + The Adventure Park zip lines", "USD", 346, 375, 0],
+  ["Dolphin cruise + boardwalk surrey bike", "USD", 140, 185, 0],
+  ["International Spy Museum", "USD", 100, 130, 0],
+  ["Smithsonian museums, National Zoo, monuments", "USD", 0, 0, 0]
+ ]},
+ { group: "Food (incl. tax and ~20% tip)", items: [
+  ["Meals, snacks and treats, 10 days (free breakfasts near Dulles and in D.C.)", "USD", 1650, 2300, 0],
+  ["Groceries for the Williamsburg condo", "USD", 50, 80, 0]
+ ]},
+ { group: "Extras", items: [
+  ["Souvenirs and treats", "GBP", 150, 300, 0],
+  ["Phone data", "GBP", 20, 40, 0]
+ ]}
+];
+const ADJUST = [
+ { id: "nyc", label: "Add the New York day by train (swaps Spy Museum + Zoo day)", gbp: 420 },
+ { id: "virgin", label: "Take the cheapest flight (Virgin, lands 20:40) instead of BA", gbp: -80 },
+ { id: "adv", label: "Skip The Adventure Park zip lines", gbp: -185 },
+ { id: "bg", label: "Busch Gardens promo tickets from an authorised reseller", gbp: -110 },
+ { id: "food", label: "More picnics and self-catered breakfasts", gbp: -150 }
+];
+function toGBP(c, v) { return c === "GBP" ? v : v / FX; }
+function totals() { let lo = 0, hi = 0; const groups = [];
+  for (const g of BUDGET) { let a = 0, b = 0; for (const it of g.items) { a += toGBP(it[1], it[2]); b += toGBP(it[1], it[3]); } groups.push({ group: g.group, lo: a, hi: b }); lo += a; hi += b; }
+  return { lo, hi, groups }; }
+
+const LEGS = { dc:{name:"Washington, D.C. area", c:"var(--purple)"}, wb:{name:"Williamsburg", c:"var(--orange)"}, vb:{name:"Virginia Beach", c:"var(--green)"}, nyc:{name:"New York City", c:"var(--nyc)"} };
+
+/* ---------- illustrations (drawn, no photos) ---------- */
+function art(kind){
+  const sky = {day:["#8fd3ff","#e8f7ff"], dusk:["#ff9a6b","#ffd8a8"], night:["#1b2a52","#3b4f86"]};
+  const S = (k)=>`<defs><linearGradient id="g${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[k][0]}"/><stop offset="1" stop-color="${sky[k][1]}"/></linearGradient></defs><rect width="400" height="220" fill="url(#g${kind})"/>`;
+  const sea = `<path d="M0 160 Q50 150 100 160 T200 160 T300 160 T400 160 V220 H0Z" fill="#2b8fc9"/><path d="M0 175 Q50 168 100 175 T200 175 T300 175 T400 175 V220 H0Z" fill="#1f73a8"/>`;
+  const sun = (x,y,c="#ffd34d")=>`<circle cx="${x}" cy="${y}" r="26" fill="${c}"/>`;
+  const grass = `<rect y="170" width="400" height="50" fill="#5fae5b"/>`;
+  const P = {
+   plane: S("dusk")+sun(320,70,"#fff1b8")+`<path d="M70 120 L250 98 Q280 95 285 105 Q282 114 255 116 L80 132Z" fill="#fff"/><path d="M150 108 L205 60 L225 62 L195 110Z" fill="#e8eef5"/><path d="M150 125 L190 165 L210 165 L190 120Z" fill="#e8eef5"/><path d="M80 120 L60 90 L78 90 L100 118Z" fill="#c8102e"/><path d="M0 200 Q100 185 200 195 T400 190 V220 H0Z" fill="#2d3e66"/>`,
+   shuttle: S("day")+`<rect x="0" y="150" width="400" height="70" fill="#cfd6df"/><path d="M40 150 V95 Q200 20 360 95 V150Z" fill="#aab4c2"/><path d="M60 150 V100 Q200 35 340 100 V150Z" fill="#dfe5ec"/><path d="M110 140 L260 125 Q300 122 310 132 Q300 142 260 143 L110 150Z" fill="#fff" stroke="#222" stroke-width="2"/><path d="M290 128 Q305 126 310 132 Q305 138 290 137Z" fill="#222"/><path d="M180 132 L215 105 L240 106 L225 136Z" fill="#f4f4f4" stroke="#222" stroke-width="2"/><path d="M110 140 L95 118 L120 120 L130 139Z" fill="#fff" stroke="#222" stroke-width="2"/>`,
+   ghost: S("night")+`<circle cx="320" cy="55" r="22" fill="#f5f0d0"/><rect x="60" y="90" width="150" height="90" fill="#7a4a35"/><path d="M50 92 L135 50 L220 92Z" fill="#3a2a2a"/><rect x="85" y="110" width="25" height="30" fill="#ffd36b"/><rect x="160" y="110" width="25" height="30" fill="#ffd36b"/><rect x="120" y="140" width="28" height="40" fill="#3a2a2a"/>`+grass.replace("#5fae5b","#24432b")+`<path d="M280 160 Q280 110 305 110 Q330 110 330 160 L322 152 L314 160 L305 152 L297 160 L289 152Z" fill="#fff" opacity=".9"/><circle cx="298" cy="128" r="3"/><circle cx="312" cy="128" r="3"/><circle cx="250" cy="150" r="9" fill="#ffcf5a"/><path d="M250 159 V180" stroke="#222" stroke-width="3"/>`,
+   coaster: S("day")+sun(340,50)+`<path d="M0 180 Q60 40 110 120 Q150 190 200 70 Q240 -10 280 110 Q310 190 400 150" fill="none" stroke="#c8102e" stroke-width="6"/>`+[30,70,110,150,190,230,270,310,350].map(x=>`<line x1="${x}" y1="200" x2="${x}" y2="${x<120?110:x<210?90:x<290?80:150}" stroke="#7a1f1f" stroke-width="3"/>`).join("")+`<rect x="185" y="62" width="30" height="16" rx="4" fill="#ffd34d" transform="rotate(-50 200 70)"/>`+grass,
+   ship: S("day")+sun(70,60)+sea+`<path d="M110 150 L300 150 L280 180 L130 180Z" fill="#6b3f22"/><rect x="200" y="60" width="5" height="92" fill="#4a2a17"/><rect x="150" y="80" width="5" height="72" fill="#4a2a17"/><path d="M205 65 Q245 90 205 140Z" fill="#fff8e6"/><path d="M155 85 Q185 105 155 140Z" fill="#fff8e6"/><path d="M200 60 L225 66 L200 72Z" fill="#c8102e"/>`,
+   beach: S("day")+sun(330,55)+sea.replace(/160/g,"130").replace(/175/g,"145")+`<path d="M0 165 Q200 150 400 168 V220 H0Z" fill="#f2d49b"/><path d="M90 170 L110 95" stroke="#555" stroke-width="4"/><path d="M60 100 Q110 60 160 100Z" fill="#e94f37"/><path d="M85 100 Q110 75 135 100" fill="#fff"/><rect x="230" y="168" width="40" height="22" fill="#e9b44c"/><path d="M226 168 L250 150 L274 168Z" fill="#d1873a"/>`,
+   dolphin: S("day")+sun(70,55)+sea+`<path d="M150 150 Q190 70 270 95 Q300 105 300 120 Q285 112 268 112 Q250 140 230 150 Q215 135 200 132 Q175 135 165 158Z" fill="#6c7f92"/><path d="M210 92 L225 70 L235 98Z" fill="#6c7f92"/><circle cx="276" cy="104" r="3" fill="#111"/><path d="M150 150 L135 140 L140 160Z" fill="#6c7f92"/>`,
+   tree: S("day")+`<rect x="40" y="70" width="18" height="150" fill="#6b4a2b"/><rect x="330" y="60" width="18" height="160" fill="#6b4a2b"/><circle cx="50" cy="60" r="45" fill="#3f8f3f"/><circle cx="340" cy="50" r="45" fill="#3f8f3f"/><path d="M58 90 L330 120" stroke="#444" stroke-width="3"/><path d="M190 105 L190 140" stroke="#444" stroke-width="2"/><circle cx="190" cy="148" r="9" fill="#ffcf5a"/><rect x="180" y="156" width="20" height="22" rx="5" fill="#e94f37"/><path d="M180 160 L168 172 M200 160 L212 172" stroke="#e94f37" stroke-width="5"/>`+grass,
+   capitol: S("dusk")+sun(320,60,"#ffe2b0")+`<rect x="40" y="130" width="230" height="50" fill="#f3efe6"/><rect x="110" y="110" width="90" height="22" fill="#f3efe6"/><path d="M115 112 Q155 40 195 112Z" fill="#f3efe6"/><rect x="150" y="45" width="10" height="20" fill="#f3efe6"/>`+[55,80,105,130,155,180,205,230,250].map(x=>`<rect x="${x}" y="138" width="6" height="40" fill="#d8d2c4"/>`).join("")+`<path d="M330 180 L338 70 L346 180Z" fill="#f3efe6"/><path d="M336 70 L338 60 L340 70Z" fill="#f3efe6"/><rect y="180" width="400" height="40" fill="#5f9c5a"/>`,
+   rocket: S("night")+[[40,30],[90,70],[150,20],[260,40],[330,90],[370,25],[220,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join("")+`<circle cx="330" cy="50" r="18" fill="#f1f1f1"/><path d="M110 170 L110 70 Q125 30 140 70 L140 170Z" fill="#fff"/><path d="M110 140 L95 170 L110 170Z M140 140 L155 170 L140 170Z" fill="#c8102e"/><circle cx="125" cy="90" r="7" fill="#3b82c4"/><path d="M115 170 Q125 205 135 170Z" fill="#ffb12a"/><path d="M220 185 L240 120 Q250 95 275 100 L300 92 L310 100 L290 110 L285 125 L300 180 L290 185 L278 140 L260 145 L252 185Z" fill="#7a8a55"/><rect y="185" width="400" height="35" fill="#2a2f45"/>`,
+   spy: S("night")+`<rect x="40" y="100" width="70" height="120" fill="#121a33"/><rect x="120" y="70" width="60" height="150" fill="#18213f"/><rect x="300" y="90" width="70" height="130" fill="#121a33"/>`+[[55,115],[80,140],[135,90],[150,120],[315,110],[340,140]].map(([x,y])=>`<rect x="${x}" y="${y}" width="10" height="12" fill="#ffd36b"/>`).join("")+`<circle cx="235" cy="120" r="38" fill="none" stroke="#e6e6e6" stroke-width="9"/><circle cx="235" cy="120" r="34" fill="#8fd3ff" opacity=".35"/><path d="M262 148 L300 186" stroke="#e6e6e6" stroke-width="12" stroke-linecap="round"/><path d="M220 112 Q235 100 250 112" stroke="#fff" stroke-width="3" fill="none"/>`,
+   panda: S("day")+`<rect y="160" width="400" height="60" fill="#5fae5b"/><path d="M300 0 V220 M318 0 V220 M336 0 V220" stroke="#7bbf4a" stroke-width="8"/><ellipse cx="180" cy="150" rx="70" ry="50" fill="#fff"/><ellipse cx="180" cy="160" rx="72" ry="20" fill="#111"/><circle cx="180" cy="95" r="42" fill="#fff"/><circle cx="148" cy="62" r="14" fill="#111"/><circle cx="212" cy="62" r="14" fill="#111"/><ellipse cx="165" cy="95" rx="10" ry="13" fill="#111"/><ellipse cx="195" cy="95" rx="10" ry="13" fill="#111"/><circle cx="167" cy="93" r="3" fill="#fff"/><circle cx="197" cy="93" r="3" fill="#fff"/><ellipse cx="180" cy="112" rx="7" ry="5" fill="#111"/>`,
+   flag: S("day")+`<rect x="60" y="40" width="6" height="170" fill="#666"/><g transform="translate(66,45)">`+[0,1,2,3,4,5,6].map(i=>`<rect y="${i*14}" width="200" height="7" fill="#c8102e"/>`).join("")+`<rect width="85" height="49" fill="#1f3a7a"/>`+[[12,10],[32,10],[52,10],[72,10],[22,24],[42,24],[62,24],[12,38],[32,38],[52,38],[72,38]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff"/>`).join("")+`</g><path d="M260 190 Q275 160 300 175 Q315 160 330 190Z" fill="#c8102e"/><path d="M262 190 Q300 205 330 190" stroke="#8a0f22" stroke-width="5" fill="none"/>`+grass.replace('y="170"','y="200"'),
+   liberty: S("day")+sea+`<path d="M190 150 L196 80 L214 80 L220 150Z" fill="#6fb3a0"/><circle cx="205" cy="70" r="12" fill="#6fb3a0"/><path d="M193 62 L188 50 M200 58 L198 45 M210 58 L212 45 M217 62 L222 50" stroke="#6fb3a0" stroke-width="3"/><path d="M214 82 L235 40" stroke="#6fb3a0" stroke-width="6"/><path d="M230 40 Q236 26 242 40Z" fill="#ffb12a"/><rect x="180" y="148" width="50" height="14" fill="#a89a85"/>`+[[20,90,40,70],[60,70,30,90],[300,60,35,100],[340,85,40,75]].map(([x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#5d6b80"/>`).join("")
+  };
+  return `<svg class="art" viewBox="0 0 400 220" role="img" aria-label="Illustration">${P[kind]||P.beach}</svg>`;
+}
+
+const DAYS = [
+ {n:1, date:"Mon 31 May", leg:"dc", art:"plane", title:"Fly to America!",
+  sum:"Direct flight to Washington Dulles, then a hotel with a pool.",
+  transfer:["✈ LHR → IAD ~8 h 15–30 m","🚗 Airport → hotel 10 min"],
+  slots:[
+   {when:"Daytime",t:"Direct flight to Washington Dulles",p:"BA leaves Heathrow at 12:35 and lands at 15:50 local time. Virgin leaves at 17:10 and lands at 20:40. Pick up the car at the airport."},
+   {when:"Evening",t:"Homewood Suites, Dulles Airport",p:"Indoor pool, free breakfast, free parking. A swim, a burger, then bed. It'll feel like midnight."}
+  ],
+  eats:[{n:"Hotel area restaurants",d:"Several family restaurants around the airport hotels. Keep it easy.",c:"$$"}],
+  tips:["Fill in ESTAs for all four of you well ahead. Each costs $40.62.","It's Memorial Day, a US bank holiday, so the roads are busy, but you're only going 10 minutes."],
+  hype:{fact:"You'll fly about 3,700 miles over the Atlantic, and you get 5 extra hours today. The longest day of your life!",mission:"Spot the first American flag. Whoever sees it first chooses the first-night dessert."},
+  photos:"https://www.flydulles.com/",
+  cost:[["Dinner",70,110]]},
+ {n:2, date:"Tue 1 Jun", leg:"wb", art:"shuttle", title:"A real space shuttle, then the 1700s",
+  sum:"Space Shuttle Discovery at 10 am, drive south, ghost walk by lantern.",
+  transfer:["🚗 Hotel → museum 10 min","🚗 → Williamsburg ~2½–3 h"],
+  slots:[
+   {when:"Morning",t:"Udvar-Hazy Center: Space Shuttle Discovery",p:"Be there for 10 am opening. Jet lag will have you up early anyway. A giant hangar with Discovery, an SR-71 Blackbird and a Concorde. Free entry, $15 parking.",price:"$15 parking"},
+   {when:"Afternoon",t:"Drive to Williamsburg",p:"2½–3 hours. Check into the 2-bedroom condo and jump in the pool."},
+   {when:"Evening",t:"Lantern ghost walk",p:"An hour of ghost stories by lantern through the colonial streets. Optional if everyone's flagging.",price:"≈ $70–100"}
+  ],
+  eats:[{n:"Museum café",d:"Quick lunch before the drive.",c:"$"},{n:"Chowning's Tavern",d:"Casual colonial tavern before the ghost walk.",c:"$$"}],
+  tips:["Stop at a supermarket on the way for condo breakfasts."],
+  hype:{fact:"Discovery flew 39 missions and spent a whole year in space altogether.",mission:"Find the Concorde AND the SR-71 Blackbird, the fastest jet plane ever. Take a selfie with Discovery's nose. On the ghost walk, listen for the most haunted house in Williamsburg."},
+  photos:"https://airandspace.si.edu/udvar-hazy-center",
+  cost:[["Parking",15,15],["Ghost walk",70,100],["Food",170,230]]},
+ {n:3, date:"Wed 2 Jun", leg:"wb", art:"coaster", title:"Rollercoaster day!",
+  sum:"Busch Gardens from opening to close, on a quiet weekday.",
+  transfer:["🚗 Condo → park 15 min"],
+  slots:[
+   {when:"All day",t:"Busch Gardens Williamsburg",p:"Big coasters, water rides and shows across European-themed villages. American schools are still open this week, so the queues should be short.",price:"≈ $340–450 + parking"},
+   {when:"Evening",t:"Pool and takeaway pizza",p:"Back at the condo."}
+  ],
+  eats:[{n:"Das Festhaus",d:"Huge Bavarian food hall with a live show.",c:"$$"},{n:"Trapper's Smokehouse",d:"BBQ in the New France area.",c:"$$"}],
+  tips:["Check the children's heights at the station in the England village.","Promo tickets bought online are cheaper than at the gate."],
+  hype:{fact:"Some coasters here drop more than 200 feet, as tall as a 20-storey building.",mission:"Score every coaster you ride out of 10. The champion coaster gets a second ride before closing."},
+  photos:"https://buschgardens.com/williamsburg/",
+  cost:[["Busch Gardens tickets",340,452],["Parking",35,40],["Food",195,270]]},
+ {n:4, date:"Thu 3 Jun", leg:"vb", art:"ship", title:"Tall ships, then the beach",
+  sum:"Colonial Williamsburg, Jamestown's 1607 ships, drive to the ocean.",
+  transfer:["🚗 Williamsburg → Virginia Beach ~1 h"],
+  slots:[
+   {when:"Morning",t:"Colonial Williamsburg",p:"Blacksmiths at work, 18th-century games and the fife and drum corps.",price:"≈ $95"},
+   {when:"Lunchtime",t:"Jamestown Settlement",p:"Climb aboard full-size replicas of the three 1607 ships and explore the fort.",price:"≈ $63–70"},
+   {when:"Evening",t:"Virginia Beach: first paddle in the Atlantic",p:"Check in for 3 nights on the oceanfront, then the boardwalk."}
+  ],
+  eats:[{n:"The Cheese Shop, Merchants Square",d:"Big deli sandwiches.",c:"$"},{n:"Mellow Mushroom",d:"Pizza, about a 6-minute walk from the hotel.",c:"$$"}],
+  tips:["Lifeguards are on duty at Virginia Beach from Memorial Day."],
+  hype:{fact:"One of Jamestown's ships was called Discovery, the same name as the space shuttle you saw two days ago!",mission:"Try a 1700s game like hoop and stick, and steer the ship's wheel at Jamestown."},
+  photos:"https://www.colonialwilliamsburg.org/",
+  cost:[["Colonial Williamsburg",95,100],["Jamestown",63,70],["Food",180,250]]},
+ {n:5, date:"Fri 4 Jun", leg:"vb", art:"tree", title:"Zip lines and sharks",
+  sum:"Beach morning, treetop Adventure Park, Virginia Aquarium.",
+  transfer:["🚗 Hotel → Aquarium 10 min"],
+  slots:[
+   {when:"Morning",t:"Beach and pools",p:"Bodyboards, sandcastles and the hotel's lazy river."},
+   {when:"Afternoon",t:"The Adventure Park + Virginia Aquarium",p:"3 hours of treetop trails and zip lines, then sharks, sea turtles and seals.",price:"≈ $350 family"},
+   {when:"Evening",t:"Boardwalk",p:"Ice cream and arcade games."}
+  ],
+  eats:[{n:"Waterman's Surfside Grille",d:"Oceanfront seafood on the boardwalk.",c:"$$"},{n:"Doughboys California Pizza",d:"Huge slices.",c:"$"}],
+  tips:["Book the Adventure Park slot ahead."],
+  hype:{fact:"Sharks have been around longer than trees, more than 400 million years!",mission:"At the Adventure Park, try a harder trail than you think you can manage. At the aquarium, count the sharks in the big tank."},
+  photos:"https://www.virginiaaquarium.com/",
+  cost:[["Adventure Park",236,255],["Aquarium",110,120],["Food",230,310]]},
+ {n:6, date:"Sat 5 Jun", leg:"vb", art:"dolphin", title:"Dolphin day",
+  sum:"Dolphin cruise, beach all afternoon, surrey bikes at sunset.",
+  transfer:["🚗 Hotel → Rudee Inlet 10 min"],
+  slots:[
+   {when:"Morning",t:"90-minute dolphin cruise",p:"From Rudee Inlet, with naturalists on board. Lots of bottlenose dolphins live off Virginia Beach in summer.",price:"≈ $100–130"},
+   {when:"Afternoon",t:"Beach afternoon",p:"No plans. Proper holiday time."},
+   {when:"Evening",t:"4-seater surrey bike on the boardwalk",p:"Pedal the 3-mile boardwalk at golden hour.",price:"≈ $40–55"}
+  ],
+  eats:[{n:"Rudee's on the Inlet",d:"Waterside lunch by the cruise dock.",c:"$$"},{n:"Orion's Roof",d:"Rooftop dinner near the hotel.",c:"$$"}],
+  tips:["Pack the car tonight. Tomorrow's drive starts early."],
+  hype:{fact:"Dolphins sleep with half their brain at a time, so one eye stays open!",mission:"First to spot a dolphin picks tonight's ice-cream flavour for everyone."},
+  photos:"https://www.rudeetours.com/",
+  cost:[["Dolphin cruise",100,130],["Surrey bike",40,55],["Food",230,310]]},
+ {n:7, date:"Sun 6 Jun", leg:"dc", art:"capitol", title:"Hello, Washington!",
+  sum:"Drive north, drop the car, monuments lit up at night.",
+  transfer:["🚗 VB → Reagan National ~3½–4 h","🚕 Uber XL to the hotel"],
+  slots:[
+   {when:"Morning",t:"Leave by 9 am",p:"Beat the Sunday beach traffic north."},
+   {when:"Afternoon",t:"Drop the car, check in",p:"Embassy Suites has two-room suites, an indoor pool and a cooked breakfast."},
+   {when:"Evening",t:"White House, Lincoln Memorial, Washington Monument",p:"Walk Pennsylvania Avenue and the National Mall as the lights come on."}
+  ],
+  eats:[{n:"Carmine's, Penn Quarter",d:"Family-style Italian. Huge sharing platters.",c:"$$"}],
+  tips:["The hotel is in the Convention Center area, about 15 minutes' walk from the Mall."],
+  hype:{fact:"The Washington Monument changes colour about a third of the way up, because building stopped for over 20 years and the new stone didn't match.",mission:"Count the columns on the Lincoln Memorial. There's one for every state in the country when Lincoln died."},
+  photos:"https://www.nps.gov/nama/index.htm",
+  cost:[["Uber XL",30,45],["Food",140,200]]},
+ {n:8, date:"Mon 7 Jun", leg:"dc", art:"rocket", title:"Rockets and dinosaurs",
+  sum:"Air and Space Museum and Natural History. Both free.",
+  transfer:["🚶 ~15 min walk"],
+  slots:[
+   {when:"Morning",t:"National Air and Space Museum",p:"Apollo 11's command module, spacesuits and flight simulators. You need a free timed pass for each person.",price:"Free"},
+   {when:"Afternoon",t:"National Museum of Natural History",p:"The T. rex, the giant ocean hall and the Hope Diamond.",price:"Free"},
+   {when:"Evening",t:"Hotel pool",p:"Embassy Suites has an indoor pool."}
+  ],
+  eats:[{n:"Food trucks on the Mall",d:"Lunch outside.",c:"$"},{n:"Jaleo",d:"José Andrés's Spanish tapas.",c:"$$"}],
+  tips:["Grab Air and Space passes as soon as they're released."],
+  hype:{fact:"The Hope Diamond is said to be cursed! It's a rare blue diamond the size of a walnut.",mission:"Find the real Apollo 11 spacecraft that carried astronauts to the Moon, and say hello to the T. rex."},
+  photos:"https://airandspace.si.edu/",
+  cost:[["Food",160,230]]},
+ {n:9, date:"Tue 8 Jun", leg:"dc", art:"spy", title:"Secret agents and pandas",
+  sum:"Spy Museum mission, giant pandas, Georgetown dinner.",
+  transfer:["🚇 Metro all day"],
+  slots:[
+   {when:"Morning",t:"International Spy Museum",p:"Each of you gets a cover identity and an undercover mission. Allow 2½–3 hours.",price:"≈ $100–130"},
+   {when:"Afternoon",t:"Smithsonian's National Zoo",p:"Giant pandas Bao Li and Qing Bao. Free entry passes are needed for everyone.",price:"Free"},
+   {when:"Evening",t:"Final dinner on the Georgetown waterfront",p:"Take an Uber. There's no Metro stop in Georgetown."}
+  ],
+  eats:[{n:"The Wharf",d:"Waterfront lunch near the Spy Museum.",c:"$$"},{n:"Farmers Fishers Bakers",d:"Big family menu on the Georgetown waterfront.",c:"$$$"}],
+  tips:["Swap this day for New York if you add the New York option."],
+  hype:{fact:"A giant panda can eat around 40 pounds (18 kg) of bamboo in a day!",mission:"Memorise your spy cover story and DON'T break it all morning. Parents will try to catch you out."},
+  photos:"https://www.spymuseum.org/",
+  cost:[["Spy Museum",100,130],["Metro + rides",35,55],["Food",215,310]]},
+ {n:10, date:"Wed 9 Jun", leg:"dc", art:"flag", title:"Ruby slippers, then home",
+  sum:"American History museum, Uber to Dulles, overnight flight.",
+  transfer:["🚕 Uber XL → Dulles ~45–60 min","✈ Overnight to London"],
+  slots:[
+   {when:"Morning",t:"National Museum of American History",p:"Dorothy's ruby slippers and the real Star-Spangled Banner flag. Leave the bags at the hotel.",price:"Free"},
+   {when:"Afternoon",t:"Uber XL to Dulles",p:"Allow three hours before an evening flight."},
+   {when:"Evening",t:"Overnight flight home",p:"Land at Heathrow on Thursday morning."}
+  ],
+  eats:[{n:"Hotel breakfast",d:"Free.",c:"Free"},{n:"Mall food trucks",d:"Last American lunch.",c:"$"}],
+  tips:["Spend leftover dollars at the airport."],
+  hype:{fact:"The Star-Spangled Banner flag is about as big as a tennis court, and it inspired America's national anthem.",mission:"Each person picks their favourite moment of the whole trip for the flight home."},
+  photos:"https://americanhistory.si.edu/",
+  cost:[["Uber XL",80,110],["Food",95,135]]}
+];
+
+const NYC = {art:"liberty", title:"Optional: New York by train", leg:"nyc",
+ sum:"Swap Day 9 for a day trip. Amtrak to Manhattan, LEGO and Nintendo, the Staten Island Ferry past the Statue of Liberty.",
+ slots:[
+  {when:"6–7 am",t:"Amtrak Northeast Regional from Union Station",p:"About 3 h 20 m to New York Penn Station. Children aged 2–12 travel at half the adult fare."},
+  {when:"Midday",t:"Times Square, LEGO Store Fifth Avenue, Nintendo New York",p:"Walk up to Rockefeller Center. Stop for a proper New York slice at Joe's Pizza on Broadway."},
+  {when:"Afternoon",t:"Staten Island Ferry",p:"Free, 25 minutes each way, sailing close to the Statue of Liberty."},
+  {when:"Evening",t:"Train back",p:"Dinner from Moynihan Train Hall's food hall, back in D.C. around 10–11 pm."}
+ ],
+ hype:{fact:"The Statue of Liberty is green because her copper skin reacted with the air. She used to be shiny brown like a new penny!",mission:"Find the biggest LEGO model in the store and photograph it."},
+ cost:"≈ +£420 (Amtrak about $420–760 for four, plus subway). The Spy Museum and Zoo drop out, or move the Spy Museum to Day 10 morning."
+};
+
+const BOOK = [
+ {leg:"dc", when:"Mon 31 May → Tue 1 Jun · 1 night", name:"Homewood Suites by Hilton Dulles Int'l Airport", what:"Suite with free breakfast, indoor pool and free parking. 10 minutes from the space shuttle museum.", price:"£142", per:"for the night", cancel:"Free cancellation rate", links:[["Photos, prices & booking (dates set)","https://www.google.com/travel/search?q=Homewood%20Suites%20by%20Hilton%20Dulles%20Intl%20Airport&hl=en-GB&gl=GB&ts=CAEaIAoCGgASGhIUCgcI6w8QBRgfEgcI6w8QBhgBGAEyAggBKgkKBToDR0JQGgA&ap=MAA",1]], note:"Pricier alternative: Residence Inn Dulles 28 Centre at £230 a night."},
+ {leg:"wb", when:"Tue 1 Jun → Thu 3 Jun · 2 nights", name:"Vacation Village at Williamsburg", what:"Choose the 2-bedroom condo (king + queen + sofa bed), with a full kitchen and pools.", price:"from £99", per:"a night (the 2-bed condo costs a bit more)", cancel:"Pick a free-cancellation rate, not the non-refundable one", links:[["Photos, prices & booking (dates set)","https://www.google.com/travel/search?q=Vacation%20Village%20at%20Williamsburg&hl=en-GB&gl=GB&ts=CAEaIAoCGgASGhIUCgcI6w8QBhgBEgcI6w8QBhgDGAIyAggBKgkKBToDR0JQGgA&ap=MAA",1]], note:"Official site was £125 a night. Hotels.com and Expedia were £103."},
+ {leg:"vb", when:"Thu 3 Jun → Sun 6 Jun · 3 nights", name:"Holiday Inn & Suites Virginia Beach – North Beach", what:"Ask for the oceanfront suite with 2 queens + double sofa bed. Pools, lazy river, free parking.", price:"from £190", per:"a night for the cheapest room; suites cost more", cancel:"Free cancellation rate", links:[["Photos, prices & booking (dates set)","https://www.google.com/travel/search?q=Holiday%20Inn%20%26%20Suites%20Virginia%20Beach%20North%20Beach&hl=en-GB&gl=GB&ts=CAEaIAoCGgASGhIUCgcI6w8QBhgDEgcI6w8QBhgGGAMyAggBKgkKBToDR0JQGgA&ap=MAA",1],["IHG official site","https://www.ihg.com/holidayinn/hotels/us/en/virginia-beach/orfob/hoteldetail",0]], note:"This weekend has a 3-night minimum stay, which is why the plan now has 3 beach nights. Nearby oceanfront hotels were £350–£460 a night for the same dates."},
+ {leg:"dc", when:"Sun 6 Jun → Wed 9 Jun · 3 nights", name:"Embassy Suites Washington DC Convention Center", what:"Two-room suite: 2 queens in the bedroom, sofa bed in the living room. Cooked breakfast, indoor pool. About 15 minutes' walk to the Mall.", price:"£289–£315", per:"a night", cancel:"Free cancellation (until 1 Jun on the rates shown)", links:[["Photos, prices & booking (dates set)","https://www.google.com/travel/search?q=Embassy%20Suites%20by%20Hilton%20Washington%20DC%20Convention%20Center&hl=en-GB&gl=GB&ts=CAEaIAoCGgASGhIUCgcI6w8QBhgGEgcI6w8QBhgJGAMyAggBKgkKBToDR0JQGgA&ap=MAA",1]], note:"Swapped in because it's cheaper than the Residence Inn, which was £420 a night for these dates, and it has a pool. Pick the 2-queen suite."},
+ {leg:"dc", when:"Mon 31 May → Sun 6 Jun · 6 days", name:"Hire car: Dulles → Reagan National", what:"A standard SUV fits 4 people and 4 cases. The one-way fee is included in the price shown.", price:"£302", per:"total for a standard SUV", cancel:"Free cancellation up to 48 hours before", links:[["See car deals (dates set)","https://www.kayak.co.uk/cars/IAD/DCA/2027-05-31-19h/2027-06-06-14h?sort=price_a",1]], note:"Make sure the rental includes collision damage (CDW) and extra liability cover (SLI), or add excess cover for about £40."}
+];
+
+
+const CREDIT = {shuttle:"APK, CC BY 4.0",concorde:"APK, CC BY 4.0",blackbird:"Frank K., CC BY 2.0",cw:"David Broad, CC BY 3.0",fife:"Smash the Iron Cage, CC BY-SA 4.0",ghost:"Kristopher Grubbs, CC BY-SA 4.0",chowning:"David Broad, CC BY 3.0",busch:"Douglas Whitaker, CC BY-SA 3.0",festhaus:"Cjh1452000, CC BY-SA 4.0",jamestown:"U.S. Navy, public domain",vbbeach:"Greyfiveys, CC BY-SA 4.0",neptune:"TheWxResearcher, CC0",aquarium:"Rlevse, CC BY-SA 3.0",dolphin:"Giles Laurent, CC BY-SA 4.0",rudee:"PumpkinSky, CC BY-SA 4.0",surrey:"Semibreve42, public domain",monument:"John Brighenti, CC BY 2.0",lincoln:"Gregory Varnum, CC BY-SA 3.0",whitehouse:"Nishkid64, public domain",airspace:"Steve Elliott, CC BY-SA 2.0",elephant:"Syed07, CC BY 4.0",hope:"David Bjorgen, CC BY-SA 3.0",spy:"International Spy Museum, CC BY-SA 4.0",panda:"Melina Kolburn, CC BY-SA 4.0",georgetown:"G. Edward Johnson, CC BY 4.0",slippers:"Chris Evans, CC BY 2.0",flag:"Smithsonian Institution, public domain",liberty:"Jakub Hałun, CC BY 4.0",lego:"InSapphoWeTrust, CC BY-SA 2.0",pizza:"Rhododendrites, CC BY-SA 4.0",tenders:"Sarah Stierch, CC BY 4.0",burger:"Kurt Kaiser, CC0",mac:"Sumeet Jain, CC BY-SA 2.0",pancakes:"Gabriel Gurrola, CC0","hotel-es":"hotel listing photo via Google Hotels","hotel-vv":"hotel listing photo via Google Hotels","hotel-vv2":"hotel listing photo via Google Hotels","hotel-hi":"listing photo via Google Hotels","hotel-hi2":"listing photo via Google Hotels"};
+const EXTRA = {
+ 1:{pics:[["shuttle","Tomorrow morning: Space Shuttle Discovery"]], kids:{img:"tenders",items:["Restaurants near the airport hotels all do kids' menus: chicken tenders, burgers, mac & cheese, grilled cheese","Usually around $7–12, and many come with a drink","Homewood Suites breakfast is free: waffles, eggs, cereal, fruit"]}},
+ 2:{pics:[["shuttle","Space Shuttle Discovery, Udvar-Hazy Center"],["concorde","Air France Concorde"],["blackbird","SR-71 Blackbird: fastest jet ever"],["cw","Colonial Williamsburg"],["ghost","Peyton Randolph House: ghost-walk favourite"],["chowning","Chowning's Tavern"],["hotel-vv","Vacation Village at Williamsburg (our condo)"]], kids:{img:"mac",items:["Most Williamsburg restaurants have a kids' menu: typically tenders, burgers, mac & cheese, about $8–12","Condo kitchen = pancakes for breakfast and picnic lunches"]}},
+ 3:{pics:[["busch","Apollo's Chariot, Busch Gardens"],["festhaus","Das Festhaus: lunch with a show"],["hotel-vv2","Back to the condo"]], kids:{img:"tenders",items:["Busch Gardens' kids' meals include chicken nuggets, mac & cheese, spaghetti, turkey pinwheels and Uncrustables","There's a kids' All-Day Dining deal: worth it if you'll eat 2+ meals in the park","Das Festhaus and Marco Polo's Marketplace both have kids' menus"]}},
+ 4:{pics:[["fife","Fife and drum corps, Colonial Williamsburg"],["jamestown","Jamestown's replica 1607 ships"],["hotel-hi","Holiday Inn North Beach: pool by the ocean"],["hotel-hi2","Oceanfront room with 2 queen beds"]], kids:{img:"burger",items:["Mellow Mushroom: pizza by the slice or whole, with a kids' menu","Lots of boardwalk pizza and burger places for an easy first beach night"]}},
+ 5:{pics:[["aquarium","Virginia Aquarium"],["neptune","King Neptune on the boardwalk"],["vbbeach","Virginia Beach oceanfront"]], kids:{img:"burger",items:["Waterman's Surfside Grille has a huge kids' menu (lunch prices):","Kids' burger $5.50 · cheeseburger $8 · chicken tenders $7 · grilled cheese $6 · mac & cheese $6","PB&J $5 · fish taco $7.49 · shrimp $10 · crab cake $14.99, a good one for trying crab!"]}},
+ 6:{pics:[["dolphin","Bottlenose dolphins: watch for them jumping"],["rudee","Rudee Inlet, where the cruise leaves"],["surrey","Pedal surrey on the boardwalk"]], kids:{img:null,items:["Boardwalk ice cream and frozen custard stands for the evening","Rudee's on the Inlet does burgers and fish for lunch by the dock"]}},
+ 7:{pics:[["whitehouse","The White House"],["monument","Washington Monument at night"],["lincoln","Lincoln Memorial lit up"],["hotel-es","Embassy Suites D.C. Convention Center (our hotel)"]], kids:{img:null,items:["Carmine's serves huge family-style sharing platters: order 2–3 dishes for the table","Reviewers say even the kids' plates are more than children can eat"]}},
+ 8:{pics:[["airspace","Inside the Air and Space Museum"],["elephant","Natural History Museum rotunda"],["hope","The Hope Diamond"]], kids:{img:"pancakes",items:["Embassy Suites does a free cooked breakfast: pancakes, eggs, bacon","Food trucks on the Mall: hot dogs, pretzels, tacos, ice cream"]}},
+ 9:{pics:[["spy","International Spy Museum"],["panda","Giant panda at the National Zoo"],["georgetown","Georgetown waterfront"]], kids:{img:null,items:["Farmers Fishers Bakers has a big menu: pizza and pasta for picky eaters, sushi for adventurous ones","High chairs and kids' options; it's right on the river"]}},
+ 10:{pics:[["slippers","Dorothy's ruby slippers"],["flag","The Star-Spangled Banner flag"]], kids:{img:null,items:["Free hotel breakfast, then a last food-truck lunch on the Mall"]}}
+};
+const NYC_PICS=[["liberty","Statue of Liberty from the Staten Island Ferry"],["lego","LEGO Store at Rockefeller Center"],["pizza","Proper New York slices"]];
+const BOOK_PICS={};
+const IMG = k => `img/${k}.jpg`;
+function gallery(list){ list=list.filter(([k])=>!k.startsWith("hotel-")); return `<div class="gal">${list.map(([k,c])=>`<figure><img src="${IMG(k)}" alt="${esc(c)}" loading="lazy" data-cap="${esc(c)} · Photo: ${esc(CREDIT[k]||"")}"><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>`; }
+function heroPhoto(k,c){ return `<figure class="hero-ph"><img src="${IMG(k)}" alt="${esc(c)}" data-cap="${esc(c)} · Photo: ${esc(CREDIT[k]||"")}"><figcaption>${esc(c)}</figcaption></figure>`; }
+function kidsPanel(n){ const k=EXTRA[n]&&EXTRA[n].kids; if(!k) return ""; return `<div class="panel kids"><h3>🍔 Kids' menu ideas</h3>${k.img?`<img src="${IMG(k.img)}" alt="Kids' meal" loading="lazy">`:""}<ul>${k.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`; }
+document.addEventListener("click", e=>{ const im=e.target.closest(".gal img, .hero-ph img, .bkimg img"); if(im){ const lb=document.createElement("div"); lb.className="lightbox"; lb.innerHTML=`<div><img src="${im.src}" alt=""><p>${im.dataset.cap||""}</p></div>`; lb.onclick=()=>lb.remove(); document.body.appendChild(lb); } });
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const gbp = v => "£" + Math.round(v).toLocaleString("en-GB");
+const usd = v => "$" + Math.round(v).toLocaleString("en-US");
+const r50 = v => Math.round(v/50)*50;
+const rng = (lo,hi) => `${gbp(r50(lo))}–${gbp(r50(hi))}`;
+const shield = (n, leg) => `<div class="shield" style="color:${LEGS[leg].c}"><svg viewBox="0 0 58 62"><use href="#shield"/></svg><span>${n}</span></div>`;
+const usdRange = (lo,hi) => hi===0 ? "Free" : (lo===hi ? usd(lo) : `${usd(lo)}–${usd(hi)}`);
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+
+function routeSvg(){
+  const r=[{l:"Dulles",s:"Night 1",leg:"dc"},{l:"Williamsburg",s:"Nights 2–3",leg:"wb"},{l:"Virginia Beach",s:"Nights 4–6",leg:"vb"},{l:"Washington, D.C.",s:"Nights 7–9",leg:"dc"}], xs=[80,330,580,830], d=["2½–3 h","1 h","3½–4 h"];
+  let s=`<svg viewBox="0 0 910 120" role="img" aria-label="Route: Dulles, Williamsburg, Virginia Beach, Washington D.C.">`;
+  for(let i=0;i<3;i++) s+=`<line x1="${xs[i]}" y1="44" x2="${xs[i+1]}" y2="44" stroke="${LEGS[r[i+1].leg].c}" stroke-width="8" stroke-linecap="round"/><text x="${(xs[i]+xs[i+1])/2}" y="28" text-anchor="middle" class="sub">${d[i]} drive</text>`;
+  r.forEach((p,i)=>{ s+=`<circle cx="${xs[i]}" cy="44" r="11" fill="var(--surface)" stroke="${LEGS[p.leg].c}" stroke-width="5"/><text x="${xs[i]}" y="82" text-anchor="middle" font-weight="800" font-size="15">${p.l}</text><text x="${xs[i]}" y="100" text-anchor="middle" class="sub">${p.s}</text>`; });
+  return `<div class="route">${s}</svg></div>`;
+}
+
+/* ---------- views ---------- */
+function viewOverview(){
+  const t = totals();
+  return `<div class="view">
+  <div class="hero">
+    <div class="eyebrow">Mon 31 May – Wed 9 Jun 2027 · 10 days · 2 adults, 2 children (9 &amp; 11)</div>
+    <h1>Our Virginia &amp; D.C. adventure</h1>
+    <p class="lede">A real space shuttle, rollercoasters, tall ships, dolphins, zip lines, spy missions and pandas. Then the White House and the monuments of Washington, D.C. We fly out on the bank holiday, so the children miss 4 school days (Mon 7 – Thu 10 June).</p>
+    <div class="facts">
+      <div class="fact money"><b class="num">${rng(t.lo,t.hi)}</b><small>All in, for all four of us</small></div>
+      <div class="fact"><b>£2,037</b><small>Cheapest direct return for 4 today (live)</small></div>
+      <div class="fact"><b>4 stays</b><small>Every one has 2 big beds + a sofa bed</small></div>
+      <div class="fact"><b><a href="#book">Book now →</a></b><small>Hotels and car can be cancelled free</small></div>
+    </div>
+  </div>
+  ${routeSvg()}
+  <section><h2>Day by day</h2><p class="intro">Tap a day for the plan, a fun fact and a mission for the children, places to eat and costs.</p>
+    <div class="grid">${DAYS.map(d=>`<a class="daylink big" href="#day-${d.n}" style="--leg:${LEGS[d.leg].c}">${(EXTRA[d.n]&&d.n>1)?`<img class="thumb" src="${IMG(EXTRA[d.n].pics[0][0])}" alt="" loading="lazy">`:art(d.art)}<div><h3>Day ${d.n} · ${esc(d.title)}</h3><p>${d.date} · ${esc(d.sum)}</p></div></a>`).join("")}
+    <a class="daylink big" href="#nyc" style="--leg:var(--nyc)"><img class="thumb" src="img/liberty.jpg" alt="" loading="lazy"><div><h3>Optional · New York day</h3><p>${esc(NYC.sum)}</p></div></a></div></section>
+  </div>`;
+}
+
+function viewDay(n){
+  const d = DAYS.find(x=>x.n===n); if(!d) return viewOverview();
+  const lo=d.cost.reduce((a,c)=>a+c[1],0), hi=d.cost.reduce((a,c)=>a+c[2],0);
+  const prev=DAYS.find(x=>x.n===n-1), next=DAYS.find(x=>x.n===n+1);
+  return `<div class="view" style="--leg:${LEGS[d.leg].c}">
+   <div class="dayhead">${shield(d.n,d.leg)}<div>
+     <div class="where">Day ${d.n} · ${d.date} 2027 · ${LEGS[d.leg].name}</div>
+     <h1>${esc(d.title)}</h1>
+     <div class="transfer">${d.transfer.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
+   </div></div>
+   <div class="daygrid">
+     <div>
+       ${(()=>{const P=(EXTRA[d.n]||{}).pics||[]; const first = d.n===1 ? null : P[0]; return (first?heroPhoto(first[0],first[1]):art(d.art)) + (P.length>(first?1:0)?gallery(first?P.slice(1):P):""); })()}
+       <p class="photos"><a href="${d.photos}">📷 Official website →</a></p>
+       <div class="timeline">${d.slots.map(s=>`<div class="slot"><h3>${esc(s.when)}</h3><h4>${esc(s.t)}</h4><p>${esc(s.p)}</p>${s.price?`<div class="price">${esc(s.price)}</div>`:""}</div>`).join("")}</div>
+     </div>
+     <aside>
+       <div class="hype" style="margin-top:0"><h3>🤯 Did you know?</h3><p>${esc(d.hype.fact)}</p><h3>🎯 Kids' mission</h3><p>${esc(d.hype.mission)}</p></div>
+       <div class="panel" style="margin-top:14px"><h3>What today costs</h3>
+         <table class="cost num">${d.cost.map(c=>`<tr><td>${esc(c[0])}</td><td>${usdRange(c[1],c[2])}</td></tr>`).join("")}
+         <tr class="total"><td>Day total</td><td>${usdRange(lo,hi)}<br><span style="font-weight:600;color:var(--muted)">≈ ${gbp(lo/FX)}–${gbp(hi/FX)}</span></td></tr></table></div>
+       <div class="panel"><h3>Places to eat</h3>${d.eats.map(e=>`<div class="eat"><b>${esc(e.n)} <span style="font-weight:700;color:var(--leg)">${esc(e.c)}</span></b><span>${esc(e.d)}</span></div>`).join("")}</div>
+       ${kidsPanel(d.n)}
+       <div class="panel"><h3>Good to know</h3><ul class="tips">${d.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+     </aside>
+   </div>
+   <div class="pager">
+     ${prev?`<a class="btn" href="#day-${prev.n}">← Day ${prev.n}</a>`:`<a class="btn" href="#overview">← Overview</a>`}
+     ${next?`<a class="btn" href="#day-${next.n}">Day ${next.n}: ${esc(next.title)} →</a>`:`<a class="btn" href="#book">Book now →</a>`}
+   </div></div>`;
+}
+
+function viewNyc(){
+  return `<div class="view" style="--leg:var(--nyc)">
+   <div class="dayhead">${shield("+","nyc")}<div><div class="where">Optional · replaces Day 9</div><h1>${esc(NYC.title)}</h1></div></div>
+   <div class="daygrid"><div>${heroPhoto(NYC_PICS[0][0],NYC_PICS[0][1])}${gallery(NYC_PICS.slice(1))}<p class="photos"><a href="https://www.nps.gov/stli/index.htm">📷 Official website →</a></p>
+     <div class="timeline">${NYC.slots.map(s=>`<div class="slot"><h3>${esc(s.when)}</h3><h4>${esc(s.t)}</h4><p>${esc(s.p)}</p></div>`).join("")}</div></div>
+     <aside><div class="hype" style="margin-top:0"><h3>🤯 Did you know?</h3><p>${esc(NYC.hype.fact)}</p><h3>🎯 Kids' mission</h3><p>${esc(NYC.hype.mission)}</p></div>
+     <div class="panel" style="margin-top:14px"><h3>Cost</h3><p style="margin:0">${esc(NYC.cost)}</p><div class="kids" style="margin-top:8px"><b>Kids' food:</b> Joe's Pizza slices are a few dollars each. Moynihan Train Hall food hall for dinner.</div><p class="note" style="margin:0">It's a long day: about 6½ hours on trains. Book Amtrak once the flights are booked. The cheaper fares charge a fee to cancel.</p></div></aside></div>
+   <div class="pager"><a class="btn" href="#day-9">← Day 9</a><a class="btn" href="#budget">Budget →</a></div></div>`;
+}
+
+function viewBook(){
+  const done = store.get("booked") || {};
+  return `<div class="view">
+  <div class="hero" style="padding-bottom:6px"><div class="eyebrow">Live prices checked 14 Nov 2026 · all free to cancel</div>
+    <h1>Book these now</h1>
+    <p class="lede">These can all be cancelled for free, so booking now locks in today's prices at no risk. Each button opens the live price with our dates already filled in. Tick each one off as you book it (the ticks are saved on this device).</p></div>
+  <div class="book">${BOOK.map((b,i)=>`<article class="bk" style="--leg:${LEGS[b.leg].c}">
+    <div><div class="when">${esc(b.when)}</div><h3>${esc(b.name)}</h3><p style="margin:6px 0">${esc(b.what)}</p><p class="note" style="margin:0">✓ ${esc(b.cancel)} · ${esc(b.note)}</p></div>
+    <div class="livep">${esc(b.price)}<small>${esc(b.per)}</small><span class="live">live</span></div>
+    ${(BOOK_PICS[i]||[]).length?`<div class="bkimg">${BOOK_PICS[i].map(k=>`<img src="${IMG(k)}" alt="" data-cap="${esc(b.name)} · ${esc(CREDIT[k])}">`).join("")}</div>`:""}
+    <div class="links">${b.links.map(l=>`<a class="${l[2]?"primary":""}" href="${l[1]}">${esc(l[0])}</a>`).join("")}</div>
+    <label class="done" for="bk${i}"><input type="checkbox" id="bk${i}" data-k="${i}" ${done[i]?"checked":""}> Booked</label>
+  </article>`).join("")}</div>
+  <section><h2>Don't book these yet</h2><ul class="tips">
+    <li><b>Flights:</b> book in the late January / early February sales. See <a href="#flights">Flights</a> for target prices.</li>
+    <li><b>Busch Gardens:</b> tickets are for a set date and can't be refunded. Buy in February or March when spring offers appear.</li>
+    <li><b>Spy Museum, Adventure Park, dolphin cruise:</b> book 4–6 weeks before.</li>
+    <li><b>Air and Space Museum and National Zoo passes:</b> free, but grab them as soon as they're released.</li>
+    <li><b>ESTAs:</b> apply in February. They cost $40.62 each and last 2 years.</li>
+  </ul></section></div>`;
+}
+
+function viewFlights(){
+  const gf = "https://www.google.com/travel/flights?q=Flights%20to%20IAD%20from%20LHR%20on%202027-05-31%20through%202027-06-09%20nonstop%202%20adults%202%20children&curr=GBP&hl=en-GB&gl=GB";
+  const rows = [["Virgin Atlantic","17:10 → 20:40","8 h 30 m direct","£2,037","Cheapest. Lands late, but Day 1 is just the hotel."],["British Airways","12:35 → 15:50","8 h 15 m direct","£2,141","Best timing: arrive mid-afternoon."],["British Airways","14:00 → 17:25","8 h 25 m direct","£2,141","Good alternative."],["British Airways","17:05 → 20:20","8 h 15 m direct","£2,141","Late arrival."],["United","12:15 → 15:30","8 h 15 m direct","£2,775","Dearest for these dates."]];
+  return `<div class="view">
+  <div class="hero" style="padding-bottom:6px"><div class="eyebrow">Heathrow ⇄ Washington Dulles · Mon 31 May → Wed 9 Jun 2027 · 2 adults + 2 children</div>
+    <h1>Flights: what to aim for</h1>
+    <p class="lede">Live direct fares today, for all four of you, return. These are the cheapest fare types, which usually don't include a checked bag. Add one bag each way per pair, or choose the next fare up.</p></div>
+  <div class="target">
+    <div class="t1"><small>Book straight away if you see</small><b>under £2,300</b><small>for 4, incl. bags</small></div>
+    <div class="t2"><small>Good price</small><b>£2,300–£2,600</b><small>this is what the budget allows</small></div>
+    <div class="t3"><small>Wait, or try other dates</small><b>over £2,800</b><small>shift a day either side</small></div>
+  </div>
+  <div class="tablewrap"><table class="flt"><thead><tr><th>Airline</th><th>Outbound</th><th>Flight</th><th style="text-align:right">Return for 4</th><th>Notes</th></tr></thead>
+  <tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="p">${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody></table></div>
+  <p style="margin:16px 0"><a class="btn" href="${gf}">Open this search on Google Flights →</a></p>
+  <section><h2>How to get the best price</h2><ol class="steps">
+    <li><b>Track it now:</b> open the search above and switch on "Track prices". Google emails you when the price moves.</li>
+    <li><b>Our pick: BA 12:35.</b> It lands at 15:50, so you have an easy evening. Virgin is about £100 cheaper but lands at 20:40.</li>
+    <li><b>Late January / early February:</b> BA and Virgin run their big sales. Book when you see your target price.</li>
+    <li><b>Safety net:</b> flights to or from the US booked at least 7 days ahead can usually be cancelled free within 24 hours, so you can book and double-check.</li>
+    <li><b>Seats:</b> pay to sit together if it isn't included. It's worth it with children.</li>
+  </ol></section></div>`;
+}
+
+const picked = new Set();
+function viewBudget(){
+  const t=totals();
+  const rows=BUDGET.map((g,gi)=>`<tr class="grp"><td>${esc(g.group)}</td><td class="n">${gbp(t.groups[gi].lo)}–${gbp(t.groups[gi].hi)}</td></tr>`+g.items.map(it=>{const f=v=>it[1]==="GBP"?gbp(v):usd(v);const r=it[3]===0?"Free":`${f(it[2])}–${f(it[3])}`;const c=it[1]==="USD"&&it[3]>0?`<br><span style="color:var(--muted);font-weight:600">≈ ${gbp(it[2]/FX)}–${gbp(it[3]/FX)}</span>`:"";return `<tr><td>${esc(it[0])}${it[4]?'<span class="live">live</span>':""}</td><td class="n">${r}${c}</td></tr>`;}).join("")).join("");
+  return `<div class="view">
+  <div class="hero" style="padding-bottom:6px"><div class="eyebrow">Itemised bill · 10 days · 9 nights</div><h1>What it all costs</h1>
+  <p class="lede">Items marked <span class="live">live</span> are today's real prices. Everything else is our best estimate.</p></div>
+  <div class="bigtotal"><div class="fact money"><small>All in</small><b class="num">${rng(t.lo,t.hi)}</b></div><div class="fact"><small>With the changes you tick below</small><b class="num" id="custom">${rng(t.lo,t.hi)}</b></div></div>
+  <section><h2>Change the plan</h2><div class="saves">${ADJUST.map(a=>`<label for="${a.id}"><input type="checkbox" id="${a.id}" ${picked.has(a.id)?"checked":""}><span>${esc(a.label)}</span><span class="amt ${a.gbp>0?"up":""}">${a.gbp>0?"+":"−"}${gbp(Math.abs(a.gbp))}</span></label>`).join("")}</div></section>
+  <section><h2>Itemised bill</h2><div class="tablewrap"><table class="budget num"><thead><tr><th>Item</th><th class="n">Cost</th></tr></thead><tbody>${rows}<tr class="sum"><td>Total (£)</td><td class="n">${gbp(t.lo)}–${gbp(t.hi)}</td></tr></tbody></table></div>
+  <p class="note">US costs are converted at $1.32 to £1. Food includes tax and a 20% tip. Hotel prices are Google's nightly prices including taxes.</p></section></div>`;
+}
+function updateCustom(){ const t=totals(); let s=0; ADJUST.forEach(a=>{ if(picked.has(a.id)) s+=a.gbp; }); const el=$("#custom"); if(el) el.textContent=rng(t.lo+s,t.hi+s); }
+
+function renderNav(cur){
+  $("#tripnav").innerHTML=[["overview","Plan"],["book","Book now"],["flights","Flights"],["budget","Budget"]].map(([h,l])=>`<a href="#${h}" ${cur===h?'aria-current="true"':""}>${l}</a>`).join("");
+  const items=DAYS.map(d=>({h:`day-${d.n}`,l:String(d.n),leg:d.leg,title:`Day ${d.n}: ${d.title}`})).concat([{h:"nyc",l:"NYC",leg:"nyc",title:"Optional New York day"}]);
+  $("#subbar").innerHTML=`<span class="label">Days</span><nav class="days" aria-label="Days">${items.map(i=>`<a href="#${i.h}" title="${esc(i.title)}" aria-label="${esc(i.title)}" ${cur===i.h?'aria-current="page"':""}><span class="dot" style="background:${LEGS[i.leg].c}"></span>${i.l}</a>`).join("")}</nav>`;
+}
+function route(){
+  const h=(location.hash||"#overview").slice(1); let m, html, cur=h;
+  if((m=h.match(/^day-(\d+)$/))) html=viewDay(+m[1]);
+  else if(h==="nyc") html=viewNyc(); else if(h==="book") html=viewBook(); else if(h==="flights") html=viewFlights(); else if(h==="budget") html=viewBudget();
+  else { html=viewOverview(); cur="overview"; }
+  $("#app").innerHTML=html; renderNav(cur); if(h==="budget") updateCustom(); window.scrollTo(0,0);
+}
+document.addEventListener("change", e=>{ const i=e.target;
+  if(i.matches(".saves input")){ i.checked?picked.add(i.id):picked.delete(i.id); updateCustom(); }
+  if(i.matches(".done input")){ const d=store.get("booked")||{}; d[i.dataset.k]=i.checked; store.set("booked",d); }
+});
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
