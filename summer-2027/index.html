@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Family Holiday 2027</title>
+<meta name="description" content="Five shortlisted Center Parcs and Eurocamp holidays for summer 2027, with scores, costs, a dates poll and a vote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf7f0; --surface:#ffffff; --ink:#1b2333; --muted:#5d6676; --line:#e6ded0; --soft:#f3ece0;
+  --accent:#d9572b; --good:#23875a;
+  --garda:#1673a3; --cambrils:#d4561f; --paris:#2f7d4a; --brittany:#2b4f9a; --longleat:#8a5a24;
+  --c:var(--accent);
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#12161f; --surface:#1b2130; --ink:#eef1f6; --muted:#a3acbb; --line:#2c3446; --soft:#222a3b;
+  --accent:#f08a5d; --good:#4cc08a;
+  --garda:#5fb3e0; --cambrils:#f58b55; --paris:#6cc58b; --brittany:#8aa9ec; --longleat:#d6a463; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#12161f; --surface:#1b2130; --ink:#eef1f6; --muted:#a3acbb; --line:#2c3446; --soft:#222a3b;
+  --accent:#f08a5d; --good:#4cc08a;
+  --garda:#5fb3e0; --cambrils:#f58b55; --paris:#6cc58b; --brittany:#8aa9ec; --longleat:#d6a463; color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:var(--c)}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+@media (min-width:700px){.wrap{padding:0 24px}}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.eyebrow{font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;color:var(--c)}
+
+/* top bar + tabs */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tbar{display:flex;align-items:center;gap:12px;padding-top:10px}
+.brand{font-family:var(--display);font-weight:900;font-size:19px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.brand span{color:var(--accent)}
+.themebtn{margin-left:auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:10px 0 0;margin:0 -4px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:700;font-size:14.5px;padding:8px 12px 10px;border-bottom:3px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:7px}
+nav.tabs a .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11.5px;background:var(--soft);color:var(--ink)}
+nav.tabs a[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--tc,var(--accent))}
+nav.tabs a[aria-selected="true"] .n{background:var(--tc,var(--accent));color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.tabs a[aria-selected="true"] .n{color:#111}}
+:root[data-theme="dark"] nav.tabs a[aria-selected="true"] .n{color:#111}
+
+.view{display:none}
+.view.on{display:block}
+@media (prefers-reduced-motion:no-preference){.view.on{animation:fade .3s ease-out}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+
+/* hero */
+.hero{position:relative;min-height:440px;display:flex;align-items:flex-end;color:#fff;background:linear-gradient(135deg,var(--c),#1b2333);overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,22,.05) 20%,rgba(10,14,22,.78) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-top:80px;padding-bottom:34px;width:100%}
+.hero .eyebrow{color:#fff;opacity:.92}
+.hero h1{font-size:clamp(38px,7vw,76px);font-weight:900;letter-spacing:-.015em;margin:10px 0 10px;max-width:15ch}
+.hero p{font-size:clamp(17px,2.2vw,21px);max-width:58ch;margin:0;opacity:.95}
+.hero .credit{position:absolute;right:10px;bottom:6px;z-index:2;font-size:11px;opacity:.75;color:#fff}
+.hero .credit a{color:#fff}
+.badge{display:inline-block;background:#ffcf3f;color:#1b2333;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.08em;padding:4px 10px;border-radius:6px;margin-bottom:6px}
+
+section.blk{padding:40px 0 8px}
+section.blk > h2,.h2{font-size:clamp(26px,3.6vw,36px);margin:4px 0 10px}
+p.lede{font-size:19px;max-width:66ch;margin:0 0 18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px}
+.card h3{font-size:20px;margin-bottom:4px}
+.card p{margin:6px 0 0;font-size:16px}
+.card ul{margin:8px 0 0;padding-left:18px;font-size:16px}
+.card li{margin:3px 0}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);margin:3px 4px 0 0}
+
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:-30px;position:relative;z-index:3}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 16px;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.fact small{display:block;color:var(--muted);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.fact b{font-size:19px;font-weight:800;line-height:1.3}
+
+/* families */
+.fam{border-top:5px solid var(--fc)}
+.fam .who{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.person{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:3px 11px 3px 4px;font-weight:600;font-size:15px}
+.person i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--fc);color:#fff;font-size:12px;font-weight:800}
+
+/* comparison table */
+.tblwrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{padding:11px 12px;text-align:left;border-top:1px solid var(--line);vertical-align:middle}
+thead th{border-top:0;font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700;white-space:nowrap}
+td.r,th.r{text-align:right}
+tbody tr:hover{background:var(--soft)}
+.placecell{display:flex;align-items:center;gap:10px;min-width:210px}
+.placecell .dot{width:12px;height:12px;border-radius:50%;flex:none}
+.placecell a{font-weight:800;color:var(--ink);text-decoration:none}
+.placecell a:hover{text-decoration:underline}
+.placecell small{display:block;color:var(--muted);font-size:13px}
+.sc{display:inline-grid;place-items:center;min-width:34px;height:28px;border-radius:8px;font-weight:800;font-size:14.5px}
+.overall{font-family:var(--display);font-weight:900;font-size:22px}
+tr.total td{font-weight:800;background:var(--soft)}
+
+/* score bars */
+.scores{display:grid;gap:9px}
+.srow{display:grid;grid-template-columns:minmax(120px,190px) 1fr 42px;gap:10px;align-items:center;font-size:15.5px}
+.bar{height:12px;background:var(--soft);border-radius:999px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--c);border-radius:999px}
+.srow b{text-align:right;font-variant-numeric:tabular-nums}
+.bigscore{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.bigscore b{font-family:var(--display);font-size:54px;font-weight:900;color:var(--c);line-height:1}
+
+/* split layout */
+.split{display:grid;gap:18px;grid-template-columns:1fr}
+@media (min-width:900px){.split{grid-template-columns:1.25fr 1fr}}
+
+/* why list */
+.why{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.why li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-size:16.5px}
+.why li .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);font-size:18px}
+.why li b{display:block}
+
+/* gallery */
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+figure .ph{aspect-ratio:4/3;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));position:relative}
+figure .ph img{width:100%;height:100%;object-fit:cover}
+figure .ph .fb{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--display);font-size:22px;padding:16px;text-align:center}
+figure .ph img + .fb{display:none}
+figcaption{padding:10px 13px 12px;font-size:15px}
+figcaption b{display:block;font-size:16px}
+figcaption .cr{display:block;font-size:11.5px;color:var(--muted);margin-top:3px}
+figcaption .cr a{color:var(--muted)}
+
+/* audience cards */
+.aud .card{border-top:4px solid var(--c)}
+.aud .card .em{font-size:28px;line-height:1}
+
+/* days out */
+.days{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.day{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;align-items:flex-start}
+.day .t{flex:none;font-weight:800;font-size:13px;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:8px;padding:4px 8px;white-space:nowrap;min-width:64px;text-align:center}
+.day b{display:block;font-size:16px}
+.day span{font-size:15px;color:var(--muted)}
+.day.kart{border-color:var(--c);border-width:2px}
+
+/* weather */
+.wx{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.wxc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.wxc .t{font-family:var(--display);font-size:40px;font-weight:900;line-height:1;color:var(--c)}
+.wxc small{color:var(--muted);font-size:14px}
+
+/* toggle */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.callout{background:color-mix(in srgb,var(--c) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:14px;padding:14px 16px;font-size:16px}
+.callout b{color:var(--ink)}
+.small{font-size:14px}
+
+/* day plan */
+.plan{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.plan .card h4{font-family:var(--body);font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--c);font-weight:800}
+
+/* next/prev */
+.pager{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:36px 0 50px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;background:var(--c);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#111}}
+:root[data-theme="dark"] .btn:not(.ghost){color:#111}
+
+/* forms */
+.form{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.field{display:grid;gap:5px;margin-bottom:14px}
+.field label,.lbl{font-weight:700;font-size:15px}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px;width:100%;font-size:16px}
+.field textarea{min-height:70px;resize:vertical}
+.dopt{display:grid;grid-template-columns:1fr;gap:8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:var(--paper)}
+@media (min-width:640px){.dopt{grid-template-columns:1fr auto;align-items:center}}
+.dopt b{display:block}
+.dopt small{color:var(--muted)}
+.tri{display:inline-flex;gap:6px;flex-wrap:wrap}
+.tri button{border:1.5px solid var(--line);background:var(--surface);border-radius:10px;padding:7px 12px;font-weight:700;font-size:14.5px;cursor:pointer;min-width:74px}
+.tri button[aria-pressed="true"][data-v="yes"]{background:var(--good);border-color:var(--good);color:#fff}
+.tri button[aria-pressed="true"][data-v="maybe"]{background:#e3a21a;border-color:#e3a21a;color:#1b2333}
+.tri button[aria-pressed="true"][data-v="no"]{background:#9aa3b2;border-color:#9aa3b2;color:#1b2333}
+.status{margin-top:10px;font-weight:700;font-size:15px;min-height:1.4em}
+.status.ok{color:var(--good)}
+.status.err{color:#c0392b}
+.notice{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px;color:var(--muted);margin-bottom:14px}
+
+/* results */
+.res td .y{color:var(--good);font-weight:800}
+.res td .m{color:#b47e0c;font-weight:800}
+.res td .x{color:var(--muted)}
+.best{outline:2px solid var(--good);outline-offset:-2px}
+.vbar{display:grid;grid-template-columns:minmax(130px,220px) 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:15.5px}
+.vbar .bar{height:16px}
+
+/* vote cards */
+.vgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));margin-bottom:16px}
+.vcard{position:relative;border:2px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);cursor:pointer;text-align:left;padding:0}
+.vcard .ph{aspect-ratio:16/10;background:linear-gradient(135deg,var(--vc),#1b2333)}
+.vcard .ph img{width:100%;height:100%;object-fit:cover}
+.vcard .tx{padding:10px 12px 12px}
+.vcard .tx b{display:block;font-size:16.5px}
+.vcard .tx small{color:var(--muted);font-size:13.5px}
+.vcard[aria-pressed="true"]{border-color:var(--vc);box-shadow:0 0 0 3px color-mix(in srgb,var(--vc) 30%,transparent)}
+.vcard .pick{position:absolute;top:8px;left:8px;background:var(--vc);color:#fff;font-weight:800;font-size:12.5px;padding:3px 9px;border-radius:999px;display:none}
+.vcard[aria-pressed="true"] .pick{display:block}
+
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:14px;color:var(--muted)}
+@media print{header.top,.pager{display:none}.view{display:block!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="tbar">
+      <a class="brand" href="#overview">Big Family Holiday <span>2027</span></a>
+      <button class="themebtn" id="themebtn" type="button" aria-label="Switch light or dark theme">◐ Theme</button>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"></nav>
+  </div>
+</header>
+
+<main id="main"></main>
+
+<footer>
+  <div class="wrap">
+    <p>All prices are <b>estimates in GBP for 7 nights in 2027</b>, based on typical prices for similar weeks. Book early (Eurocamp and Center Parcs release 2027 dates in autumn 2026) and check live prices before anyone pays. Weather figures are long-term averages. Photos are from Wikimedia Commons and credited under each one.</p>
+    <p><a href="../">← Our Virginia &amp; D.C. trip plan</a></p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="img/credits.js"></script>
+<script>
+/* ---------------- DATA ---------------- */
+const FAMILIES = [
+  {id:"nick",   name:"Nick & Katrina's family", color:"#d9572b", people:[["Nick"],["Katrina"],["Thomas",11],["Sophie",9]], seats:4, infants:0, unit:"3"},
+  {id:"karen",  name:"Karen & Jon's family",    color:"#7a4fb5", people:[["Karen"],["Jon"],["Honey",14],["Dolly",9]],   seats:4, infants:0, unit:"3"},
+  {id:"matt",   name:"Matt & Chamonix",         color:"#1d8a8a", people:[["Matt"],["Chamonix",11]],                      seats:2, infants:0, unit:"2"},
+  {id:"nikki",  name:"Nikki & Darren's family", color:"#c23a6b", people:[["Nikki"],["Darren"],["Holly"],["Jack",4],["Rory","18m"]], seats:4, infants:1, unit:"3"},
+];
+
+const CRIT = [
+  ["kids","Fun for the kids","Kids' fun"],["things","Things to do on site","On site"],["accom","Accommodation","Accom"],
+  ["outside","Days out & adult fun","Days out"],["weather","Weather","Weather"],["food","Food (on site & nearby)","Food"],["travel","Getting there","Travel"]
+];
+
+/* Costs: accom per unit per week (GBP), ht = May half term, jul = late July.
+   fly = return per seat; infant = under-2 lap fare; local = car hire / transfers per family for the week.
+   drive = per car return: crossing + fuel + tolls (+ overnight stops where needed). */
+const PLACES = [
+ {id:"garda", n:2, color:"var(--garda)", hex:"#1673a3", pick:true,
+  name:"Bella Italia, Lake Garda", short:"Lake Garda", brand:"Eurocamp", country:"Italy",
+  tagline:"Sunshine, a lakeside beach, Italy's biggest theme park next door and pizza every night.",
+  where:"Peschiera del Garda, on the south shore of Lake Garda",
+  getting:"Fly to Verona (about 2 hrs), then 25 mins by car",
+  drivetime:"About 14 hrs from Calais, so 2 days each way",
+  best:"Sun, theme parks, lake life",
+  scores:{kids:10,things:10,accom:8,outside:10,weather:9,food:9,travel:8},
+  accom:{ht:{"2":850,"3":1150},jul:{"2":1700,"3":2150}},
+  fly:{ht:190,jul:265}, infant:60, local:300,
+  drive:{ht:1250,jul:1400}, driveNote:"Eurotunnel, fuel, French/Swiss/Italian tolls and 2 hotel stops",
+  why:[
+   ["☀️","Proper summer weather","Late May is around 25°C and July around 30°C, with about 6 rainy days a month. A world away from Eindhoven."],
+   ["🎢","Gardaland is next door","Italy's number-one theme park is minutes away, with Sea Life and the Movieland and Caneva water parks close by."],
+   ["🏖️","A beach on the lake","The parc has its own lakeside beach plus a big pool complex with slides, and you can walk into pretty Peschiera."],
+   ["✈️","Easy to fly","Lots of UK airports fly to Verona. Short transfer, no long drives with a toddler."]
+  ],
+  aud:[
+   ["🧸","Rory & Jack","Splash pools and toddler play areas, gentle Gardaland kiddie rides, Sea Life aquarium and a beach for digging. Cots and high chairs can be hired."],
+   ["🎠","Sophie, Dolly, Thomas & Chamonix","Waterslides, Gardaland coasters, kids' clubs, pedalos and the Parco Natura Viva safari. Plus gelato."],
+   ["🎧","Honey","Gardaland's big rides, a teen club and evening entertainment. She can wander the lakefront and Peschiera with mates while still on site."],
+   ["🏎️","The grown-ups","A karting race at South Garda Karting, a world-class circuit with hire karts. Then Lugana wine tasting, a Verona day out or a boat trip to Sirmione."]
+  ],
+  days:[
+   ["5 min","Gardaland & Sea Life","Italy's top theme park, with rides for every age.",0],
+   ["15 min","Movieland & Caneva Aquapark","Film-themed park and a big water park in one complex.",0],
+   ["20 min","Parco Natura Viva","Safari drive and zoo, a hit with the little ones.",0],
+   ["20 min","Sirmione","Castle on the water, Roman villa ruins, boat trips.",0],
+   ["25 min","South Garda Karting, Lonato","Famous international kart circuit with hire karts. Grand prix for the dads!",1],
+   ["30 min","Verona","The Roman Arena, Juliet's balcony, piazzas and shopping.",0],
+   ["1 hr","Malcesine & Monte Baldo","A rotating cable car up the mountain with views over the whole lake.",0],
+   ["1 hr 20 by train","Venice","A long but unforgettable day: gondolas and St Mark's Square.",0]
+  ],
+  food:"On site: a restaurant, pizzeria, bars and a supermarket. Nearby: Peschiera's old town is full of trattorias, pizza is about €8–10 and gelato is everywhere. Locally there's Lugana and Bardolino wine and fresh lake fish. Kids will eat happily every night.",
+  wx:{ht:[25,9],jul:[30,6],sun:"9–10 hrs sun a day"},
+  plan:[["Morning","Kids' club or the pool slides while the grown-ups have coffee on the terrace."],["Afternoon","Gardaland for the big kids, the lake beach for the little ones. Everyone meets for ice cream."],["Evening","All 15 of us at one long table in Peschiera for pizza and a sunset over the lake."]],
+  watch:"July can top 30°C, so plan the middle of the day around the pool and shade (late May is cooler). Driving is a 2-day trip each way, so flying makes most sense. Gardaland gets busy at weekends, so go midweek.",
+  photos:[["garda-hero","Lake Garda from Sirmione"],["garda-gardaland","Gardaland"],["garda-peschiera","Peschiera del Garda"],["garda-verona","Verona's Roman Arena"],["garda-malcesine","Malcesine"]]
+ },
+ {id:"cambrils", n:3, color:"var(--cambrils)", hex:"#d4561f",
+  name:"Cambrils Park, Costa Dorada", short:"Costa Dorada", brand:"Eurocamp", country:"Spain",
+  tagline:"The sunniest choice: a five-star resort pool, a sandy beach and PortAventura around the corner.",
+  where:"Cambrils, near Salou, south of Barcelona",
+  getting:"Fly to Reus (about 2¼ hrs), 15 mins away. Or Barcelona, 1 hr 20",
+  drivetime:"About 12 hrs from Calais, so 1–2 days each way",
+  best:"Guaranteed sun, beach, coasters",
+  scores:{kids:10,things:9,accom:8,outside:9,weather:10,food:8,travel:8},
+  accom:{ht:{"2":800,"3":1050},jul:{"2":1800,"3":2250}},
+  fly:{ht:175,jul:255}, infant:60, local:280,
+  drive:{ht:1100,jul:1250}, driveNote:"Eurotunnel, fuel, French/Spanish tolls and 1–2 hotel stops",
+  why:[
+   ["🌞","The best weather on the list","Barely 2–3 rainy days a month and 10+ hours of sunshine a day. You'll pack suncream, not raincoats."],
+   ["🎢","PortAventura & Ferrari Land","One of Europe's best resorts is 10 minutes away: Shambhala, Red Force, and a Sesame Street area for little ones."],
+   ["🏊","A resort with a huge pool","Cambrils Park has a large lagoon pool complex with slides, sports courts and evening shows."],
+   ["🏖️","Beach on the doorstep","Cambrils' sandy beach and harbour are walkable, with Salou's promenade next along."]
+  ],
+  aud:[
+   ["🧸","Rory & Jack","Shallow splash pools, a sandy beach, the SésamoAventura kids' area at PortAventura and lots of shady playgrounds."],
+   ["🎠","Sophie, Dolly, Thomas & Chamonix","Waterslides all day, PortAventura and Caribe Aquatic Park, and beach football. The holiday they'll talk about for years."],
+   ["🎧","Honey","Ferrari Land's 180 km/h Red Force, Shambhala and Salou's lively seafront. Plenty of teens around at the resort."],
+   ["🏎️","The grown-ups","Karting in Salou or Cambrils, Roman Tarragona, Barcelona for a day, then wine in the Priorat or cava on the harbour."]
+  ],
+  days:[
+   ["10 min","PortAventura Park","Six themed worlds with rides for toddlers to thrill-seekers.",0],
+   ["10 min","Ferrari Land & Caribe Aquatic Park","Europe's tallest launch coaster plus a big water park.",0],
+   ["10 min","Karting Salou / Cambrils","Outdoor tracks with fast adult karts and junior karts too.",1],
+   ["Walk","Cambrils harbour & beaches","Fishing boats, seafood restaurants, long sandy beaches.",0],
+   ["25 min","Tarragona","Roman amphitheatre on the sea and a lovely old town.",0],
+   ["35 min","Aquopolis Costa Daurada","Another water park with a dolphin show.",0],
+   ["1 hr 20","Barcelona","Sagrada Família, Camp Nou, La Rambla and the beach.",0],
+   ["1 hr","Ebro Delta","Rice fields, flamingos, bike rides and empty beaches.",0]
+  ],
+  food:"On site: several restaurants and bars, takeaway and a supermarket. Nearby: Cambrils harbour is famous for seafood, paella and tapas are cheap and brilliant, and Salou has every kind of family restaurant. Spanish late dinners suit long, warm evenings.",
+  wx:{ht:[26,4],jul:[30,2],sun:"10–11 hrs sun a day"},
+  plan:[["Morning","Beach first thing while it's cool, with a churros stop on the way back."],["Afternoon","Siesta by the pool. The thrill-seekers head to PortAventura for the evening when it's quieter."],["Evening","Tapas and paella on Cambrils harbour, kids running about the promenade."]],
+  watch:"It's the hottest option (30°C+ in July), so think about Rory and plan shade and siestas. Late May is gorgeous and much cheaper. PortAventura tickets add about £50–60 per person per day.",
+  photos:[["cambrils-hero","Cambrils harbour"],["cambrils-pa","PortAventura Park"],["cambrils-ferrari","Ferrari Land"],["cambrils-salou","Salou beach"],["cambrils-tarragona","Tarragona's Roman amphitheatre"]]
+ },
+ {id:"paris", n:4, color:"var(--paris)", hex:"#2f7d4a",
+  name:"Villages Nature Paris", short:"Disneyland Paris", brand:"Center Parcs", country:"France",
+  tagline:"A Center Parcs-style eco village with a warm outdoor lagoon, ten minutes from Disneyland.",
+  where:"Marne-la-Vallée, east of Paris, next door to Disneyland Paris",
+  getting:"Drive: Eurotunnel then about 3¼ hrs. Or Eurostar to Paris and the RER",
+  drivetime:"About 3¼ hrs from Calais, an easy one-day drive",
+  best:"Disney magic, drive-or-train flexibility",
+  scores:{kids:10,things:9,accom:9,outside:10,weather:7,food:7,travel:9},
+  accom:{ht:{"2":1100,"3":1500},jul:{"2":1600,"3":2200}},
+  fly:{ht:150,jul:175}, infant:0, local:80,
+  drive:{ht:480,jul:560}, driveNote:"Eurotunnel, fuel and French tolls. No overnight stop needed",
+  why:[
+   ["🏰","Disneyland Paris next door","Both parks, including Disney Adventure World with its new World of Frozen, are about 10 minutes away."],
+   ["🚗","Drive or take the train","Families can drive in a day or hop on the Eurostar, so everyone picks their own way."],
+   ["🌊","Aqualagon","A huge indoor water park plus a heated outdoor lagoon, so rainy days are covered."],
+   ["🏡","Smart, modern cottages","Newer than most Center Parcs, with lakeside cottages and apartments close together."]
+  ],
+  aud:[
+   ["🧸","Rory & Jack","Meeting Mickey, Fantasyland rides, the farm with animals to feed at Villages Nature and toddler pools at Aqualagon."],
+   ["🎠","Sophie, Dolly, Thomas & Chamonix","Disney's coasters, Aqualagon slides, a treetop adventure, bikes and the adventure playground."],
+   ["🎧","Honey","Disney Adventure World's thrill rides, a day in Paris shopping and Val d'Europe mall nearby."],
+   ["🏎️","The grown-ups","Karting near Marne-la-Vallée, a day in Paris, Fontainebleau château, and French wine and cheese on the terrace."]
+  ],
+  days:[
+   ["10 min","Disneyland Park","Sleeping Beauty's castle, Big Thunder Mountain and the parades.",0],
+   ["10 min","Disney Adventure World","The revamped Studios park, with World of Frozen and Marvel rides.",0],
+   ["10 min","Val d'Europe","Big shopping centre with a Sea Life aquarium and outlet village.",0],
+   ["25 min","Karting tracks","Several outdoor and indoor karting circuits around eastern Paris.",1],
+   ["25 min","Parc des Félins","Big cats such as lions, tigers and snow leopards in huge enclosures.",0],
+   ["40 min by RER","Paris","Eiffel Tower, a Seine boat trip, the Louvre and crêpes.",0],
+   ["45 min","Fontainebleau","Royal palace and forest with bouldering and bike trails.",0],
+   ["1 hr","Parc Astérix","France's other big theme park, with great coasters.",0]
+  ],
+  food:"On site: restaurants and a market hall around the lake, plus cottage kitchens for barbecues. Nearby: Val d'Europe has dozens of restaurants, there are boulangeries for morning croissants, and Paris is 40 minutes away. Food inside Disney is pricey, so take picnics.",
+  wx:{ht:[22,8],jul:[26,7],sun:"7–8 hrs sun a day"},
+  plan:[["Morning","Rope drop at Disneyland to beat the queues while Rory naps in the buggy."],["Afternoon","Back to Villages Nature for the outdoor lagoon and the farm."],["Evening","Barbecue on the cottage terraces, then the Disney fireworks for anyone still awake."]],
+  watch:"The weather is warmer than Eindhoven but showers are still possible. Disney tickets add up, at around £80–110 per person per day, so budget £400–700 per family for 1–2 park days. Villages Nature is more \"nature\" than \"subtropical dome\", but the water park is excellent.",
+  photos:[["vn-hero","Villages Nature"],["vn-castle","Sleeping Beauty Castle"],["vn-studios","Disney Adventure World (Studios)"],["vn-eiffel","Paris"],["vn-fontainebleau","Château de Fontainebleau"]]
+ },
+ {id:"brittany", n:5, color:"var(--brittany)", hex:"#2b4f9a",
+  name:"Domaine des Ormes, Brittany", short:"Brittany", brand:"Eurocamp", country:"France",
+  tagline:"A château estate with a water park, treetop trails and golf. Take the ferry and arrive for breakfast.",
+  where:"Epiniac, between Saint-Malo and Mont-Saint-Michel",
+  getting:"Overnight ferry Portsmouth to Saint-Malo, then 25 mins. Or fly to Dinard/Rennes",
+  drivetime:"Ferry docks 25 mins away. Or Eurotunnel then about 4½ hrs",
+  best:"Easy drive, best value, adventure",
+  scores:{kids:9,things:9,accom:7,outside:9,weather:6,food:8,travel:9},
+  accom:{ht:{"2":650,"3":850},jul:{"2":1450,"3":1850}},
+  fly:{ht:120,jul:175}, infant:40, local:300,
+  drive:{ht:600,jul:800}, driveNote:"Brittany Ferries overnight with a cabin, plus fuel. Eurotunnel is about £150 cheaper",
+  why:[
+   ["⛴️","The easiest journey","Board the overnight ferry, sleep in a cabin and wake up 25 minutes from the parc with your own car."],
+   ["🌲","Huge, activity-packed estate","An indoor and outdoor water park, treetop adventure course, zip wire, horse riding, an 18-hole golf course and even a cricket pitch."],
+   ["💷","Best value on the list","Much cheaper than the sunny options, and very cheap in May half term."],
+   ["🏰","Fantastic days out","Mont-Saint-Michel, walled Saint-Malo, Dinan and Brittany's beaches are all within 30 minutes."]
+  ],
+  aud:[
+   ["🧸","Rory & Jack","Toddler splash zones in the Aquaparc, pony rides, beaches with rock pools and the Cobac Parc kids' rides nearby."],
+   ["🎠","Sophie, Dolly, Thomas & Chamonix","The treetop course and zip wire, waterslides, bikes everywhere, horse riding and crabbing in Saint-Malo."],
+   ["🎧","Honey","The high ropes, paddleboarding, the teen club and Saint-Malo's shops and beaches."],
+   ["🏎️","The grown-ups","Golf on site, karting near Saint-Malo, oysters in Cancale, cider and crêpes, and Mont-Saint-Michel at sunset."]
+  ],
+  days:[
+   ["On site","Aquaparc & treetop adventure","Indoor and outdoor pools with slides, high ropes and zip lines.",0],
+   ["15 min","Cobac Parc","Family theme park and water park, perfect for under-10s.",0],
+   ["25 min","Saint-Malo","Walled pirate city, huge beaches and the Grand Aquarium.",0],
+   ["25 min","Karting near Saint-Malo","Outdoor karting tracks around Saint-Malo and Dinard.",1],
+   ["30 min","Mont-Saint-Michel","The famous island abbey. Walk across the sands with a guide.",0],
+   ["30 min","Dinan","Medieval town with cobbles, ramparts and a river port.",0],
+   ["30 min","Cancale","Oyster stalls on the harbour, very French.",0],
+   ["35 min","Dinard","Belle-époque seaside resort with a sandy beach.",0]
+  ],
+  food:"On site: a restaurant and bar in the château grounds, a crêperie, takeaway pizza and a bakery for morning croissants. Nearby: galettes and crêpes, moules-frites, Saint-Malo seafood and Cancale oysters. There are also big French supermarkets for self-catering.",
+  wx:{ht:[20,7],jul:[23,6],sun:"7–8 hrs sun a day"},
+  plan:[["Morning","Fresh croissants, then the treetop adventure course for the big kids."],["Afternoon","The beach and the aquarium at Saint-Malo, with ice creams on the ramparts."],["Evening","Galettes and cider back at the domaine while the kids play football."]],
+  watch:"The weather is better than the Netherlands but still northern-France changeable, around 22°C in July. Choose the newer, premium Eurocamp holiday homes (some have hot tubs). It's the cheapest option, which leaves budget for days out.",
+  photos:[["ormes-hero","Domaine des Ormes"],["ormes-msm","Mont-Saint-Michel"],["ormes-stmalo","Saint-Malo"],["ormes-dinan","Dinan"],["ormes-cancale","Cancale"]]
+ },
+ {id:"longleat", n:6, color:"var(--longleat)", hex:"#8a5a24",
+  name:"Center Parcs Longleat Forest", short:"Longleat (UK)", brand:"Center Parcs", country:"England",
+  tagline:"No passports, no flights. Classic Center Parcs in the woods with the safari park next door.",
+  where:"Near Warminster, Wiltshire",
+  getting:"Drive only: about 2 hrs from London, 2½ from the Midlands",
+  drivetime:"A few hours from home, no crossing",
+  best:"Zero hassle, familiar, rain-proof",
+  scores:{kids:9,things:8,accom:8,outside:8,weather:5,food:7,travel:10},
+  accom:{ht:{"2":2000,"3":2600},jul:{"2":2500,"3":3200}},
+  fly:null, infant:0, local:0,
+  drive:{ht:120,jul:120}, driveNote:"Fuel only, about 200 miles each way",
+  why:[
+   ["🚗","Easiest by far","Everyone just drives. No airports, no passports, no tolls, and a car full of toys and bikes."],
+   ["🏝️","Subtropical Swimming Paradise","The famous dome with rapids, slides and a wave pool. Rain or shine, it's 29.5°C inside."],
+   ["🦁","Longleat Safari next door","Lions, monkeys on the car and the Longleat House maze."],
+   ["🏡","Lodges side by side","Center Parcs lets you request neighbouring lodges, so families stay close."]
+  ],
+  aud:[
+   ["🧸","Rory & Jack","The toddler pools, ducks, soft play, Pirate Ship playgrounds and the safari animals."],
+   ["🎠","Sophie, Dolly, Thomas & Chamonix","Bikes everywhere, rapids, aerial adventure, archery, laser combat and pedalos on the lake."],
+   ["🎧","Honey","Freedom to bike around with friends, the rapids, high ropes and climbing."],
+   ["🏎️","The grown-ups","Karting at Castle Combe circuit, a spa afternoon at Aqua Sana, and Bath, Stonehenge or Cheddar Gorge for a day."]
+  ],
+  days:[
+   ["15 min","Longleat Safari & House","Drive-through safari, maze and adventure park.",0],
+   ["20 min","Stourhead","National Trust lake gardens, lovely for a walk.",0],
+   ["40 min","Stonehenge","The famous stones, with a good visitor centre.",0],
+   ["40 min","Bath","Roman Baths, the Royal Crescent and great shopping.",0],
+   ["45 min","Castle Combe Karting","Outdoor kart track at the famous race circuit.",1],
+   ["45 min","Cheddar Gorge & Caves","Cliffs, caves and the cheese.",0],
+   ["1 hr","Bristol","SS Great Britain, Aquarium and We The Curious.",0],
+   ["On site","Aqua Sana spa","Grown-ups' half-day escape.",0]
+  ],
+  food:"On site: plenty of familiar chain restaurants, the Pancake House, cafés and a supermarket. Lodges have full kitchens and barbecues. Nearby: Wiltshire and Somerset pubs and farm shops. Everything is easy and familiar, if not exciting.",
+  wx:{ht:[19,8],jul:[22,8],sun:"6–7 hrs sun a day"},
+  plan:[["Morning","Bikes to the Subtropical Swimming Paradise for the rapids before it gets busy."],["Afternoon","Safari at Longleat, with monkeys climbing on Karen's car (hopefully)."],["Evening","Barbecues on the lodge patios while the kids cycle round in packs."]],
+  watch:"It's the most expensive per night by a long way, and UK peak summer prices are steep. The weather is a gamble again, like De Kempervennen, though the pool dome doesn't care. Activities are extra and need booking early.",
+  photos:[["longleat-hero","Center Parcs Longleat"],["longleat-house","Longleat House"],["longleat-stonehenge","Stonehenge"],["longleat-cheddar","Cheddar Gorge"],["longleat-bath","The Roman Baths, Bath"]]
+ }
+];
+
+const DATES = (window.HOLIDAY_CONFIG && window.HOLIDAY_CONFIG.dates) || [];
+const ENDPOINT = (window.HOLIDAY_CONFIG && window.HOLIDAY_CONFIG.endpoint) || "";
+const CREDITS = window.PHOTO_CREDITS || {};
+
+/* ---------------- HELPERS ---------------- */
+const $ = (s,el=document)=>el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "£" + (Math.round(n/10)*10).toLocaleString("en-GB");
+const avg = p => CRIT.reduce((s,[k])=>s+p.scores[k],0)/CRIT.length;
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+function imgTag(key, alt, cls=""){
+  return `<img ${cls?`class="${cls}"`:""} src="img/${key}.jpg" alt="${esc(alt)}" loading="lazy" onerror="this.remove()">`;
+}
+function credit(key){
+  const c = CREDITS[key]; if(!c) return "";
+  return `Photo: <a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.artist||"Wikimedia Commons")}</a>, ${esc(c.license)}`;
+}
+function famCost(p, f, period){
+  const accom = p.accom[period][f.unit];
+  const fly = p.fly ? p.fly[period]*f.seats + p.infant*f.infants + p.local : null;
+  const drive = p.drive[period];
+  return {accom, fly, drive};
+}
+function groupCost(p, period, mode){
+  return FAMILIES.reduce((s,f)=>{ const c=famCost(p,f,period); const t = mode==="fly" ? (c.fly ?? c.drive) : c.drive; return s + c.accom + t; },0);
+}
+function scColor(v){ const pct = v/10; return `background:color-mix(in srgb,var(--good) ${Math.round(pct*pct*80)}%,var(--soft));`; }
+
+/* ---------------- TABS ---------------- */
+const TABS = [{id:"overview",label:"Overview & dates",n:1,color:"var(--accent)"}]
+  .concat(PLACES.map(p=>({id:p.id,label:p.short,n:p.n,color:p.color})))
+  .concat([{id:"vote",label:"Vote",n:7,color:"var(--accent)"}]);
+
+$("#tabs").innerHTML = TABS.map(t=>`<a href="#${t.id}" role="tab" id="tab-${t.id}" aria-controls="${t.id}" style="--tc:${t.color}"><span class="n">${t.n}</span>${esc(t.label)}</a>`).join("");
+
+/* ---------------- OVERVIEW ---------------- */
+function overviewHTML(){
+  const ranked = PLACES.slice().sort((a,b)=>avg(b)-avg(a));
+  return `
+  <section class="hero" style="--c:var(--accent)">
+    ${imgTag("garda-hero","Lake Garda on a sunny day","bg")}
+    <div class="wrap">
+      <div class="eyebrow">Summer 2027 · 15 of us · 4 homes · 1 brilliant week</div>
+      <h1>The Big Family Holiday</h1>
+      <p>Last time De Kempervennen was a blast but it rained every single day. This time we're chasing the sun. Here are five places where every family gets their own home, close together, with plenty for everyone from Rory (18 months) to Honey (14) and the grown-ups.</p>
+    </div>
+    <span class="credit">${credit("garda-hero")}</span>
+  </section>
+
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><small>Who</small><b>4 families · 15 people</b></div>
+      <div class="fact"><small>When</small><b>May half term or late July</b></div>
+      <div class="fact"><small>Where we stay</small><b>Center Parcs or Eurocamp</b></div>
+      <div class="fact"><small>How</small><b>Drive or fly, your choice</b></div>
+    </div>
+
+    <section class="blk">
+      <div class="eyebrow">Step 1</div>
+      <h2>Who's coming</h2>
+      <div class="grid">
+        ${FAMILIES.map(f=>`<div class="card fam" style="--fc:${f.color}">
+          <h3>${esc(f.name)}</h3>
+          <div class="who">${f.people.map(([n,a])=>`<span class="person"><i>${esc(n[0])}</i>${esc(n)}${a!==undefined?` <span class="muted">(${esc(a)})</span>`:""}</span>`).join("")}</div>
+          <p class="muted small" style="margin-top:10px">Own ${f.unit}-bedroom home · ${f.seats} seat${f.seats>1?"s":""}${f.infants?` + ${f.infants} infant`:""}</p>
+        </div>`).join("")}
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>What we're looking for</h2>
+      <div class="grid">
+        <div class="card"><h3>☀️ Better weather</h3><p>A sunnier spot than the Netherlands. Our favourites are late May to July in Italy and Spain.</p></div>
+        <div class="card"><h3>🏡 Close, but our own space</h3><p>Separate homes side by side (both companies let you request neighbouring plots), so families can do their own thing and meet up for dinners.</p></div>
+        <div class="card"><h3>🚗✈️ Drive or fly</h3><p>Somewhere families can reach their own way. Some like the car, some want a quick flight.</p></div>
+        <div class="card"><h3>🎒 School holidays</h3><p>May half term (late May to early June) or the start of the summer holidays in late July. Nick's away in San Francisco at the end of June.</p></div>
+      </div>
+    </section>
+
+    <section class="blk" id="dates-poll">
+      <div class="eyebrow">Step 2 · Have your say</div>
+      <h2>Which dates work for your family?</h2>
+      <p class="lede">Pop your name in and tell us which weeks you can do. One answer per family is perfect, but anyone can answer. You can come back and change it any time by using the same name.</p>
+      <div class="split">
+        <div class="form" id="dateform"></div>
+        <div>
+          <h3 style="font-size:22px;margin-bottom:10px">Who can do what so far</h3>
+          <div id="dateresults"><p class="muted">Loading answers…</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <div class="eyebrow">Step 3</div>
+      <h2>The shortlist at a glance</h2>
+      <p class="lede">Each place is scored out of 10 on what matters to us. Click a name for the full brochure, with photos, days out, food, weather and costs for each family.</p>
+      <div class="tblwrap"><table class="num">
+        <thead><tr><th>Holiday</th>${CRIT.map(([,l,sh])=>`<th class="r" title="${esc(l)}">${esc(sh)}</th>`).join("")}<th class="r">Overall</th></tr></thead>
+        <tbody>${ranked.map(p=>`<tr>
+          <td><div class="placecell"><span class="dot" style="background:${p.color}"></span><div><a href="#${p.id}">${esc(p.name)}</a><small>${esc(p.brand)} · ${esc(p.country)}${p.pick?" · ⭐ top pick":""}</small></div></div></td>
+          ${CRIT.map(([k])=>`<td class="r"><span class="sc" style="${scColor(p.scores[k])}">${p.scores[k]}</span></td>`).join("")}
+          <td class="r"><span class="overall">${avg(p).toFixed(1)}</span></td></tr>`).join("")}</tbody>
+      </table></div>
+    </section>
+
+    <section class="blk">
+      <h2>Weather and cost side by side</h2>
+      <div class="seg" role="group" aria-label="Choose dates" id="ovseg">
+        <button type="button" data-p="ht" aria-pressed="false">May half term</button>
+        <button type="button" data-p="jul" aria-pressed="true">Late July</button>
+      </div>
+      <div class="tblwrap" style="margin-top:12px"><table class="num" id="ovcost"></table></div>
+      <p class="muted small">"Typical family of 4" = a 3-bed home plus travel for 4. The group total covers all 4 families: three 3-bed homes and one 2-bed. Prices are estimates; see each tab for the breakdown. For comparison, Eindhoven averages about 23°C and 9 rainy days in July.</p>
+    </section>
+
+    <section class="blk">
+      <h2>My recommendation</h2>
+      <div class="grid">
+        <div class="card" style="border-top:5px solid var(--garda)"><span class="badge">1st choice</span><h3>Lake Garda, Italy</h3><p>The best all-rounder: hot and sunny, Gardaland on the doorstep, a lake beach, Verona and karting for the dads, and the best food. Fly to Verona.</p></div>
+        <div class="card" style="border-top:5px solid var(--cambrils)"><span class="badge" style="background:#ffe1cf">If sun is everything</span><h3>Costa Dorada, Spain</h3><p>Almost guaranteed sunshine plus PortAventura. Ideal if the kids are thrill-seekers. Hot in July, perfect in late May.</p></div>
+        <div class="card" style="border-top:5px solid var(--paris)"><span class="badge" style="background:#d6f2df">If some must drive</span><h3>Villages Nature, Paris</h3><p>Drive there in a day or take the Eurostar, and Disney is next door. The best option if families want to travel differently.</p></div>
+      </div>
+      <div class="callout" style="margin-top:14px;--c:var(--accent)"><b>Money tip:</b> May half term is roughly <b>40–50% cheaper</b> than late July at the Eurocamp parcs, and it's not as scorching for Rory and Jack. If everyone can do half term, Garda or Cambrils in late May is the sweet spot.</div>
+    </section>
+
+    <div class="pager"><span></span><a class="btn" href="#garda">Start the tour: Lake Garda →</a></div>
+  </div>`;
+}
+
+function renderOvCost(period){
+  const rows = PLACES.map(p=>{
+    const f4 = {seats:4,infants:0,unit:"3"};
+    const c = famCost(p,f4,period);
+    const best = c.fly!==null ? Math.min(c.fly,c.drive) : c.drive;
+    const [hi,rain] = p.wx[period];
+    return `<tr><td><div class="placecell"><span class="dot" style="background:${p.color}"></span><div><a href="#${p.id}">${esc(p.short)}</a><small>${esc(p.brand)}</small></div></div></td>
+      <td class="r"><b>${hi}°C</b></td><td class="r">${rain}</td>
+      <td class="r">${money(c.accom)}</td>
+      <td class="r">${c.fly!==null?money(c.fly):"—"}</td><td class="r">${money(c.drive)}</td>
+      <td class="r"><b>${money(c.accom+best)}</b></td>
+      <td class="r">${money(groupCost(p,period,"fly"))}</td></tr>`;
+  }).join("");
+  $("#ovcost").innerHTML = `<thead><tr><th>Holiday</th><th class="r">Avg high</th><th class="r">Rainy days/mo</th><th class="r">3-bed home</th><th class="r">Fly (4)</th><th class="r">Drive (1 car)</th><th class="r">Typical family of 4</th><th class="r">Whole group</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+/* ---------------- PLACE PAGES ---------------- */
+function placeHTML(p, i){
+  const prev = i===0 ? {id:"overview",short:"Overview"} : PLACES[i-1];
+  const next = PLACES[i+1] || {id:"vote",short:"Vote"};
+  const total = avg(p);
+  return `
+  <section class="hero" style="--c:${p.color}">
+    ${imgTag(p.photos[0][0], p.photos[0][1], "bg")}
+    <div class="wrap">
+      ${p.pick?`<span class="badge">⭐ Top pick</span>`:""}
+      <div class="eyebrow">Option ${p.n-1} · ${esc(p.brand)} · ${esc(p.country)}</div>
+      <h1>${esc(p.name)}</h1>
+      <p>${esc(p.tagline)}</p>
+    </div>
+    <span class="credit">${credit(p.photos[0][0])}</span>
+  </section>
+  <div class="wrap" style="--c:${p.color}">
+    <div class="facts">
+      <div class="fact"><small>Where</small><b>${esc(p.where)}</b></div>
+      <div class="fact"><small>Fly or train</small><b>${esc(p.getting)}</b></div>
+      <div class="fact"><small>Drive</small><b>${esc(p.drivetime)}</b></div>
+      <div class="fact"><small>Best for</small><b>${esc(p.best)}</b></div>
+    </div>
+
+    <section class="blk">
+      <div class="split">
+        <div>
+          <div class="eyebrow">Why it's on the list</div>
+          <h2 class="h2">Why we'd love it</h2>
+          <ul class="why">${p.why.map(([ic,t,d])=>`<li><span class="ic" aria-hidden="true">${ic}</span><div><b>${esc(t)}</b>${esc(d)}</div></li>`).join("")}</ul>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Our scorecard</div>
+          <div class="bigscore"><b class="num">${total.toFixed(1)}</b><span class="muted">/ 10 overall</span></div>
+          <div class="scores">${CRIT.map(([k,l])=>`<div class="srow"><span>${esc(l)}</span><div class="bar" role="img" aria-label="${esc(l)} ${p.scores[k]} out of 10"><span style="width:${p.scores[k]*10}%"></span></div><b>${p.scores[k]}</b></div>`).join("")}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>Picture it</h2>
+      <div class="gallery">${p.photos.slice(1).map(([k,cap])=>`<figure><div class="ph">${imgTag(k,cap)}<div class="fb">${esc(cap)}</div></div><figcaption><b>${esc(cap)}</b><span class="cr">${credit(k)}</span></figcaption></figure>`).join("")}</div>
+    </section>
+
+    <section class="blk aud">
+      <h2>Something for everyone</h2>
+      <div class="grid">${p.aud.map(([em,who,txt])=>`<div class="card"><div class="em" aria-hidden="true">${em}</div><h3 style="margin-top:8px">${esc(who)}</h3><p>${esc(txt)}</p></div>`).join("")}</div>
+    </section>
+
+    <section class="blk">
+      <h2>A day here could look like…</h2>
+      <div class="plan">${p.plan.map(([t,d])=>`<div class="card"><h4>${esc(t)}</h4><p>${esc(d)}</p></div>`).join("")}</div>
+    </section>
+
+    <section class="blk">
+      <h2>Days out beyond the parc</h2>
+      <div class="days">${p.days.map(([t,n,d,k])=>`<div class="day${k?" kart":""}"><span class="t">${esc(t)}</span><div><b>${k?"🏁 ":""}${esc(n)}</b><span>${esc(d)}</span></div></div>`).join("")}</div>
+    </section>
+
+    <section class="blk">
+      <div class="split">
+        <div>
+          <h2 class="h2">Food</h2>
+          <p style="margin:0">${esc(p.food)}</p>
+          <h2 class="h2" style="margin-top:26px">Good to know</h2>
+          <div class="callout">${esc(p.watch)}</div>
+        </div>
+        <div>
+          <h2 class="h2">Weather</h2>
+          <div class="wx">
+            <div class="wxc"><small>Late May / early June</small><div class="t">${p.wx.ht[0]}°</div><small>avg high · ${p.wx.ht[1]} rainy days a month</small></div>
+            <div class="wxc"><small>Late July</small><div class="t">${p.wx.jul[0]}°</div><small>avg high · ${p.wx.jul[1]} rainy days a month</small></div>
+          </div>
+          <p class="muted small">${esc(p.wx.sun)} in summer. Eindhoven, for comparison, is about 23°C with 9 rainy days in July.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk">
+      <h2>What it would cost</h2>
+      <p class="lede" style="font-size:17px">7 nights in a good-standard home (Eurocamp's premium range or a Center Parcs lodge), plus getting there. ${p.fly?`Flying includes ${money(p.local)} per family for car hire or transfers.`:"This one is drive-only."} Driving: ${esc(p.driveNote)}.</p>
+      <div class="seg" role="group" aria-label="Choose dates" data-place="${p.id}">
+        <button type="button" data-p="ht" aria-pressed="false">May half term</button>
+        <button type="button" data-p="jul" aria-pressed="true">Late July</button>
+      </div>
+      <div class="tblwrap" style="margin-top:12px"><table class="num" id="cost-${p.id}"></table></div>
+    </section>
+
+    <div class="pager">
+      <a class="btn ghost" href="#${prev.id}">← ${esc(prev.short)}</a>
+      <a class="btn" href="#${next.id}">${next.id==="vote"?"Cast your vote →":`Next: ${esc(next.short)} →`}</a>
+    </div>
+  </div>`;
+}
+
+function renderCost(p, period){
+  let tA=0,tF=0,tD=0;
+  const rows = FAMILIES.map(f=>{
+    const c = famCost(p,f,period); tA+=c.accom; tF+=(c.fly??0); tD+=c.drive;
+    return `<tr><td><b>${esc(f.name)}</b><br><span class="muted small">${f.unit}-bed · ${f.people.length} people</span></td>
+      <td class="r">${money(c.accom)}</td>
+      <td class="r">${c.fly!==null?money(c.fly):"—"}</td><td class="r">${money(c.drive)}</td>
+      <td class="r"><b>${money(c.accom+(c.fly!==null?c.fly:c.drive))}</b>${c.fly!==null?`<br><span class="muted small">or ${money(c.accom+c.drive)} driving</span>`:""}</td></tr>`;
+  }).join("");
+  $("#cost-"+p.id).innerHTML = `<thead><tr><th>Family</th><th class="r">Accommodation</th><th class="r">Flying</th><th class="r">Driving</th><th class="r">Total</th></tr></thead>
+   <tbody>${rows}<tr class="total"><td>Whole group</td><td class="r">${money(tA)}</td><td class="r">${p.fly?money(tF):"—"}</td><td class="r">${money(tD)}</td><td class="r">${money(groupCost(p,period,"fly"))}</td></tr></tbody>`;
+}
+
+/* ---------------- VOTE ---------------- */
+function voteHTML(){
+  return `
+  <section class="hero" style="--c:var(--accent);min-height:340px">
+    ${imgTag("cambrils-pa","PortAventura","bg")}
+    <div class="wrap">
+      <div class="eyebrow">The final step</div>
+      <h1>Cast your vote</h1>
+      <p>Everyone gets a vote, kids included! Pick your favourite and, if you like, a second choice. Most points wins: 2 for a first choice and 1 for a second.</p>
+    </div>
+    <span class="credit">${credit("cambrils-pa")}</span>
+  </section>
+  <div class="wrap">
+    <section class="blk">
+      <div class="form" id="voteform">
+        <div id="votenotice"></div>
+        <div class="field" style="max-width:420px"><label for="vname">Your name</label><input id="vname" maxlength="40" autocomplete="given-name" placeholder="e.g. Dolly"></div>
+        <p class="lbl">Your favourite</p>
+        <div class="vgrid" id="vfirst">${PLACES.map(p=>`<button type="button" class="vcard" data-id="${p.id}" aria-pressed="false" style="--vc:${p.color}"><div class="ph">${imgTag(p.photos[0][0],p.short)}</div><span class="pick">★ Favourite</span><div class="tx"><b>${esc(p.short)}</b><small>${esc(p.brand)} · ${avg(p).toFixed(1)}/10</small></div></button>`).join("")}</div>
+        <div class="field" style="max-width:420px"><label for="vsecond">Second choice (optional)</label><select id="vsecond"><option value="">No second choice</option>${PLACES.map(p=>`<option value="${p.id}">${esc(p.short)}</option>`).join("")}</select></div>
+        <div class="field"><label for="vwhy">Why? (optional)</label><textarea id="vwhy" maxlength="300" placeholder="Gardaland!!"></textarea></div>
+        <button class="btn" id="vsubmit" type="button" style="--c:var(--accent)">Submit my vote</button>
+        <div class="status" id="vstatus" role="status"></div>
+      </div>
+    </section>
+    <section class="blk">
+      <h2>The results so far</h2>
+      <div class="card" id="voteresults"><p class="muted">Loading votes…</p></div>
+    </section>
+    <div class="pager"><a class="btn ghost" href="#longleat">← Longleat</a><a class="btn ghost" href="#overview">Back to the overview</a></div>
+  </div>`;
+}
+
+/* ---------------- RESPONSES (shared via Google Sheet; local fallback) ---------------- */
+let RESP = {dates:[], votes:[]};
+function latestBy(list){ const m=new Map(); list.forEach(r=>{ const k=String(r.name||"").trim().toLowerCase(); if(!k) return; const prev=m.get(k); if(!prev || String(r.ts)>=String(prev.ts)) m.set(k,r); }); return [...m.values()]; }
+function localResp(){ return store.get("bfh27-local") || {dates:[],votes:[]}; }
+async function loadResponses(){
+  if(!ENDPOINT){ RESP = localResp(); return; }
+  try{
+    const r = await fetch(ENDPOINT+"?t="+Date.now());
+    const j = await r.json();
+    const rows = Array.isArray(j.rows)?j.rows:[];
+    RESP = {
+      dates: rows.filter(x=>x.type==="dates").map(x=>({ts:x.ts,name:x.name,...(x.data||{})})),
+      votes: rows.filter(x=>x.type==="vote").map(x=>({ts:x.ts,name:x.name,...(x.data||{})}))
+    };
+  }catch(e){ RESP = localResp(); RESP._err = true; }
+}
+async function submitResponse(type, name, data){
+  const ts = new Date().toISOString();
+  const local = localResp(); (type==="dates"?local.dates:local.votes).push({ts,name,...data}); store.set("bfh27-local",local);
+  if(!ENDPOINT) return "local";
+  await fetch(ENDPOINT,{method:"POST",body:JSON.stringify({type,name,data})}); // text/plain: no CORS preflight
+  return "sent";
+}
+function whatsappLink(text){ return "https://wa.me/?text="+encodeURIComponent(text); }
+function noticeHTML(){
+  if(ENDPOINT && !RESP._err) return "";
+  if(RESP._err) return `<div class="notice">Couldn't reach the shared answers just now. Your answer is still saved, so try refreshing in a minute.</div>`;
+  return `<div class="notice">Shared answers aren't switched on yet, so your answer is only saved on this device. After you submit, tap "Send on WhatsApp" so Nick gets it.</div>`;
+}
+
+/* dates form */
+let dsel = {};
+function renderDateForm(){
+  const el = $("#dateform"); if(!el) return;
+  el.innerHTML = `<div id="dnotice"></div>
+    <div class="field"><label for="dname">Your name</label><input id="dname" maxlength="40" autocomplete="given-name" placeholder="e.g. Karen"></div>
+    <div class="field"><label for="dfam">Answering for</label><select id="dfam"><option value="">Just me</option>${FAMILIES.map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join("")}</select></div>
+    <p class="lbl">Can you do…</p>
+    ${DATES.map(d=>`<div class="dopt"><div><b>${esc(d.label)}</b><small>${esc(d.range)}${d.note?` · ${esc(d.note)}`:""}</small></div>
+      <div class="tri" role="group" aria-label="${esc(d.label)}" data-d="${esc(d.id)}">
+        <button type="button" data-v="yes" aria-pressed="false">✓ Yes</button><button type="button" data-v="maybe" aria-pressed="false">? Maybe</button><button type="button" data-v="no" aria-pressed="false">✗ No</button>
+      </div></div>`).join("")}
+    <div class="field"><label for="dnote">Anything else? Other dates, school dates, flights… (optional)</label><textarea id="dnote" maxlength="300"></textarea></div>
+    <button class="btn" type="button" id="dsubmit" style="--c:var(--accent)">Send my dates</button>
+    <div class="status" id="dstatus" role="status"></div>`;
+  el.querySelectorAll(".tri").forEach(g=>g.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    dsel[g.dataset.d]=b.dataset.v; g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  }));
+  const saved = store.get("bfh27-me"); if(saved){ $("#dname").value=saved.name||""; $("#dfam").value=saved.fam||""; }
+  $("#dsubmit").addEventListener("click", async ()=>{
+    const st=$("#dstatus"); const name=$("#dname").value.trim();
+    if(!name){ st.className="status err"; st.textContent="Please add your name."; $("#dname").focus(); return; }
+    if(!DATES.some(d=>dsel[d.id])){ st.className="status err"; st.textContent="Tap Yes, Maybe or No for at least one week."; return; }
+    const fam=$("#dfam").value; const note=$("#dnote").value.trim().slice(0,300);
+    store.set("bfh27-me",{name,fam});
+    const btn=$("#dsubmit"); btn.disabled=true; st.className="status"; st.textContent="Sending…";
+    try{
+      const how = await submitResponse("dates",name,{family:fam,answers:{...dsel},note});
+      st.className="status ok";
+      if(how==="local"){
+        const txt = `Holiday dates from ${name}${fam?` (${FAMILIES.find(f=>f.id===fam).name})`:""}:\n`+DATES.map(d=>`${d.label} (${d.range}): ${dsel[d.id]||"-"}`).join("\n")+(note?`\nNote: ${note}`:"");
+        st.innerHTML = `Saved on this device. <a href="${whatsappLink(txt)}" target="_blank" rel="noopener">Send on WhatsApp →</a>`;
+      } else st.textContent = "Thanks! Your dates are in. 🎉";
+      await loadResponses(); renderDateResults();
+    }catch(e){ st.className="status err"; st.textContent="Couldn't send. Please try again."; }
+    btn.disabled=false;
+  });
+}
+function renderDateResults(){
+  const el=$("#dateresults"); if(!el) return;
+  const list = latestBy(RESP.dates);
+  if(!list.length){ el.innerHTML = `<div class="card"><p class="muted" style="margin:0">No answers yet. Be the first!</p></div>`; return; }
+  const tally = DATES.map(d=>{ let y=0,m=0,n=0; list.forEach(r=>{ const v=(r.answers||{})[d.id]; if(v==="yes")y++; else if(v==="maybe")m++; else if(v==="no")n++; }); return {d,y,m,n,score:y*2+m-n*3}; });
+  const best = tally.reduce((a,b)=>b.score>a.score?b:a, tally[0]);
+  const sym = v => v==="yes"?`<span class="y">✓</span>`:v==="maybe"?`<span class="m">?</span>`:v==="no"?`<span class="x">✗</span>`:`<span class="x">·</span>`;
+  el.innerHTML = `
+   <div class="grid" style="margin-bottom:12px">${tally.map(t=>`<div class="card ${t===best&&t.y?"best":""}" style="padding:12px 14px"><b>${esc(t.d.label)}</b><div class="muted small">${esc(t.d.range)}</div><div style="margin-top:6px;font-weight:700"><span style="color:var(--good)">${t.y} yes</span> · <span style="color:#b47e0c">${t.m} maybe</span> · <span class="muted">${t.n} no</span></div>${t===best&&t.y?`<div class="small" style="color:var(--good);font-weight:800;margin-top:4px">★ Front-runner</div>`:""}</div>`).join("")}</div>
+   <div class="tblwrap"><table class="res"><thead><tr><th>Name</th>${DATES.map(d=>`<th class="r">${esc(d.short||d.label)}</th>`).join("")}</tr></thead>
+   <tbody>${list.map(r=>{ const f=FAMILIES.find(x=>x.id===r.family); return `<tr><td><b>${esc(r.name)}</b>${f?`<br><span class="muted small">for ${esc(f.name)}</span>`:""}${r.note?`<br><span class="small">“${esc(r.note)}”</span>`:""}</td>${DATES.map(d=>`<td class="r" style="font-size:20px">${sym((r.answers||{})[d.id])}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div>`;
+}
+
+/* vote form */
+let vfirst = "";
+function bindVote(){
+  $("#votenotice").innerHTML = noticeHTML();
+  const saved = store.get("bfh27-me"); if(saved) $("#vname").value=saved.name||"";
+  $("#vfirst").addEventListener("click",e=>{
+    const b=e.target.closest(".vcard"); if(!b) return; vfirst=b.dataset.id;
+    document.querySelectorAll("#vfirst .vcard").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  });
+  $("#vsubmit").addEventListener("click", async ()=>{
+    const st=$("#vstatus"); const name=$("#vname").value.trim(); const second=$("#vsecond").value; const why=$("#vwhy").value.trim().slice(0,300);
+    if(!name){ st.className="status err"; st.textContent="Please add your name."; $("#vname").focus(); return; }
+    if(!vfirst){ st.className="status err"; st.textContent="Tap a picture to choose your favourite."; return; }
+    const s2 = second===vfirst?"":second;
+    const prev = store.get("bfh27-me")||{}; store.set("bfh27-me",{...prev,name});
+    const btn=$("#vsubmit"); btn.disabled=true; st.className="status"; st.textContent="Sending…";
+    try{
+      const how = await submitResponse("vote",name,{first:vfirst,second:s2,why});
+      st.className="status ok";
+      if(how==="local"){
+        const P = id=>PLACES.find(p=>p.id===id)?.short||"";
+        const txt = `Holiday vote from ${name}: 1st ${P(vfirst)}${s2?`, 2nd ${P(s2)}`:""}${why?` (${why})`:""}`;
+        st.innerHTML = `Saved on this device. <a href="${whatsappLink(txt)}" target="_blank" rel="noopener">Send on WhatsApp →</a>`;
+      } else st.textContent = "Vote counted, thank you! 🗳️";
+      await loadResponses(); renderVoteResults();
+    }catch(e){ st.className="status err"; st.textContent="Couldn't send. Please try again."; }
+    btn.disabled=false;
+  });
+}
+function renderVoteResults(){
+  const el=$("#voteresults"); if(!el) return;
+  const list = latestBy(RESP.votes);
+  if(!list.length){ el.innerHTML=`<p class="muted" style="margin:0">No votes yet. Go on, be first!</p>`; return; }
+  const pts = PLACES.map(p=>({p, pts:list.reduce((s,v)=>s+(v.first===p.id?2:0)+(v.second===p.id?1:0),0), firsts:list.filter(v=>v.first===p.id)})).sort((a,b)=>b.pts-a.pts);
+  const max = Math.max(1,...pts.map(x=>x.pts));
+  el.innerHTML = `<p class="muted" style="margin-top:0">${list.length} vote${list.length>1?"s":""} so far</p>`+
+   pts.map((x,i)=>`<div class="vbar"><span><b>${i===0&&x.pts?"🏆 ":""}${esc(x.p.short)}</b></span><div class="bar"><span style="width:${x.pts/max*100}%;background:${x.p.color}"></span></div><b class="num" style="text-align:right">${x.pts} pt${x.pts===1?"":"s"}</b></div>
+     ${x.firsts.length?`<div class="small muted" style="margin:-4px 0 10px">Favourite for: ${x.firsts.map(v=>esc(v.name)).join(", ")}</div>`:""}`).join("")+
+   (list.some(v=>v.why)?`<h3 style="font-size:18px;margin:18px 0 6px">What people said</h3>`+list.filter(v=>v.why).map(v=>`<p class="small" style="margin:4px 0">“${esc(v.why)}”, <b>${esc(v.name)}</b></p>`).join(""):"");
+}
+
+/* ---------------- MOUNT ---------------- */
+const main = $("#main");
+main.innerHTML =
+  `<div class="view" id="overview" role="tabpanel" aria-labelledby="tab-overview">${overviewHTML()}</div>` +
+  PLACES.map((p,i)=>`<div class="view" id="${p.id}" role="tabpanel" aria-labelledby="tab-${p.id}">${placeHTML(p,i)}</div>`).join("") +
+  `<div class="view" id="vote" role="tabpanel" aria-labelledby="tab-vote">${voteHTML()}</div>`;
+
+function bindSeg(seg, fn){
+  seg.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+    seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b))); fn(b.dataset.p); });
+}
+bindSeg($("#ovseg"), renderOvCost); renderOvCost("jul");
+PLACES.forEach(p=>{ bindSeg($(`.seg[data-place="${p.id}"]`), per=>renderCost(p,per)); renderCost(p,"jul"); });
+
+function show(){
+  const id = (location.hash||"#overview").slice(1);
+  const known = TABS.some(t=>t.id===id);
+  const target = known ? id : (document.getElementById(id)?.closest(".view")?.id || "overview");
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on", v.id===target));
+  document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-selected", String(a.getAttribute("href")==="#"+target)));
+  const t = TABS.find(t=>t.id===target);
+  document.querySelector("#tab-"+target)?.scrollIntoView({block:"nearest",inline:"center"});
+  if(known) window.scrollTo(0,0); else document.getElementById(id)?.scrollIntoView();
+  document.title = (target==="overview"?"":t.label+" · ")+"Big Family Holiday 2027";
+}
+window.addEventListener("hashchange", show); show();
+
+(async ()=>{ renderDateForm(); bindVote(); await loadResponses(); $("#dnotice").innerHTML = noticeHTML(); renderDateResults(); renderVoteResults(); $("#votenotice").innerHTML = noticeHTML(); })();
+
+/* theme toggle */
+(function(){
+  const root=document.documentElement, k="bfh27-theme"; const s=store.get(k); if(s) root.dataset.theme=s;
+  $("#themebtn").addEventListener("click",()=>{ const dark = root.dataset.theme ? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches; root.dataset.theme = dark?"light":"dark"; store.set(k,root.dataset.theme); });
+})();
+</script>
+</body>
+</html>
