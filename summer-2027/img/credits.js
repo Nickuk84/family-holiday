@@ -82,5 +82,53 @@ window.PHOTO_CREDITS={
   "artist": "Benh LIEU SONG",
   "license": "CC BY 2.5",
   "url": "https://commons.wikimedia.org/wiki/File:MSM_sunset_02.JPG"
+ },
+ "cambrils-hero": {
+  "title": "File:Velero pequeño Cambrils - panoramio.jpg",
+  "artist": "Jorge Cámara",
+  "license": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Velero_peque%C3%B1o_Cambrils_-_panoramio.jpg"
+ },
+ "ormes-stmalo": {
+  "title": "File:Saint Malo Intra Muros 02.jpg",
+  "artist": "Juliette Jourdan",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Saint_Malo_Intra_Muros_02.jpg"
+ },
+ "ormes-cancale": {
+  "title": "File:00 3503 Cancale, Bretagne, Frankreich.jpg",
+  "artist": "W. Bulach",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:00_3503_Cancale,_Bretagne,_Frankreich.jpg"
+ },
+ "longleat-hero": {
+  "title": "File:Corsley , Center Parcs Longleat Forest - geograph.org.uk - 7579226.jpg",
+  "artist": "Lewis Clarke",
+  "license": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Corsley_,_Center_Parcs_Longleat_Forest_-_geograph.org.uk_-_7579226.jpg"
+ },
+ "longleat-house": {
+  "title": "File:Longleat House 2012.jpg",
+  "artist": "Saffron Blaze",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Longleat_House_2012.jpg"
+ },
+ "longleat-stonehenge": {
+  "title": "File:Stonehenge from the north.jpg",
+  "artist": "Sumit Surai",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Stonehenge_from_the_north.jpg"
+ },
+ "longleat-cheddar": {
+  "title": "File:Cheddar gorge from aircraft arp.jpg",
+  "artist": "Adrian Pingstone (Arpingstone)",
+  "license": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Cheddar_gorge_from_aircraft_arp.jpg"
+ },
+ "longleat-bath": {
+  "title": "File:Roman Baths in Bath Spa, England - July 2006.jpg",
+  "artist": "Diliff",
+  "license": "CC BY 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Roman_Baths_in_Bath_Spa,_England_-_July_2006.jpg"
  }
 };
