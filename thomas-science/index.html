@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Legends: Science Quest</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:radial-gradient(circle at 50% 0%,#4b2f9a,#1a1040 60%,#0e0826);color:#fff;min-height:100vh;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 120px}
+h1,h2,h3{margin:.2em 0}
+.hidden{display:none!important}
+.card{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.13);border-radius:20px;padding:14px;margin:12px 0}
+.row{display:flex;gap:10px;align-items:center}
+.between{justify-content:space-between}
+.btn{border:none;border-radius:16px;padding:14px 18px;font-size:1.1rem;font-weight:800;font-family:inherit;cursor:pointer;background:linear-gradient(#ffe066,#fab005);color:#3a2600;box-shadow:0 5px 0 #b87400;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b87400}
+.btn.blue{background:linear-gradient(#74c0fc,#339af0);color:#fff;box-shadow:0 5px 0 #1c64b0}
+.btn.green{background:linear-gradient(#8ce99a,#40c057);color:#0b3d17;box-shadow:0 5px 0 #237a35}
+.btn.purple{background:linear-gradient(#d0bfff,#9775fa);color:#fff;box-shadow:0 5px 0 #5f3dc4}
+.btn.red{background:linear-gradient(#ffa8a8,#fa5252);color:#fff;box-shadow:0 5px 0 #b02525}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:none;font-size:.95rem;padding:10px 14px}
+.btn.small{font-size:.95rem;padding:10px 12px}
+.btn[disabled]{opacity:.45;filter:grayscale(.7)}
+.wide{width:100%}
+/* header */
+.top{display:flex;align-items:center;gap:12px}
+.lvl{width:62px;height:62px;border-radius:50%;background:conic-gradient(#ffd43b var(--p),rgba(255,255,255,.15) 0);display:grid;place-items:center;flex:none}
+.lvl span{width:50px;height:50px;border-radius:50%;background:#2a1a66;display:grid;place-items:center;font-weight:900;font-size:1.3rem;line-height:1}
+.lvl small{display:block;font-size:.55rem;opacity:.8}
+.bar{height:14px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}
+.bar>div{height:100%;border-radius:9px;background:linear-gradient(90deg,#ffd43b,#ff922b);transition:width .8s}
+.chip{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-weight:800;white-space:nowrap}
+.countdown{background:linear-gradient(90deg,#f76707,#e64980);border-radius:16px;padding:10px 14px;font-weight:800;text-align:center}
+/* creatures */
+.critgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.critgrid{grid-template-columns:1fr 1fr 1fr}}
+.crit-card{border-radius:20px;padding:12px;text-align:center;position:relative;border:3px solid rgba(255,255,255,.2)}
+.crit-card .name{font-size:1.25rem;font-weight:900}
+.crit-card .topic{font-size:.85rem;opacity:.9}
+.crit-card svg{width:120px;height:120px}
+.crit-card .btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+.crit-card .btns .btn{padding:10px 4px;font-size:.9rem}
+svg.crit{overflow:visible}
+svg.crit .bob{animation:bob 2.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes bob{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.03,.98)}}
+svg.crit .aura{animation:pulse 1.6s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.12);opacity:.6}}
+.mini{font-size:.8rem;opacity:.85;margin:4px 0}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{width:64px;text-align:center;font-size:.62rem;line-height:1.1}
+.badge .ic{font-size:1.9rem;width:52px;height:52px;margin:0 auto 3px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#ffe066,#f59f00);box-shadow:0 0 12px #ffd43b88}
+.badge.locked .ic{background:rgba(255,255,255,.1);filter:grayscale(1);opacity:.4;box-shadow:none}
+/* quiz */
+.qtop{display:flex;align-items:center;gap:10px}
+.dots{display:flex;gap:5px;flex:1}
+.dots i{flex:1;height:10px;border-radius:5px;background:rgba(255,255,255,.18)}
+.dots i.ok{background:#51cf66}.dots i.no{background:#ff8787}.dots i.now{background:#ffd43b}
+.combo{font-weight:900;color:#ffd43b;min-width:70px;text-align:right}
+.qcard{background:#fff;color:#22184a;border-radius:22px;padding:18px;margin-top:12px;box-shadow:0 8px 0 rgba(0,0,0,.25);animation:popin .35s}
+@keyframes popin{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.qtype{font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#7950f2}
+.qtext{font-size:1.3rem;font-weight:800;margin:6px 0 12px;line-height:1.3}
+.opt{display:block;width:100%;text-align:left;border:3px solid #e5dbff;background:#f8f5ff;color:#22184a;border-radius:16px;padding:13px 14px;margin:9px 0;font-size:1.08rem;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:0 4px 0 #d0bfff;transition:transform .08s}
+.opt:active{transform:translateY(3px)}
+.opt.correct{background:#d3f9d8;border-color:#40c057;box-shadow:0 4px 0 #2f9e44;animation:bounce .4s}
+.opt.wrong{background:#ffe3e3;border-color:#fa5252;box-shadow:0 4px 0 #c92a2a;animation:shake .4s}
+.opt[disabled]{cursor:default}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf .opt{text-align:center;font-size:1.3rem}
+@keyframes bounce{50%{transform:scale(1.05)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.gapline{font-size:1.3rem;font-weight:800;line-height:1.6;margin:6px 0 12px}
+.gapbox{display:inline-block;min-width:110px;border-bottom:4px dashed #9775fa;color:#7950f2;text-align:center;padding:0 6px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{border:3px solid #e5dbff;background:#f3f0ff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:1.05rem;font-family:inherit;color:#22184a;cursor:pointer;box-shadow:0 4px 0 #d0bfff}
+.tile.correct{background:#d3f9d8;border-color:#40c057}.tile.wrong{background:#ffe3e3;border-color:#fa5252;animation:shake .4s}
+.match{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+.match .tile{width:100%;text-align:left;font-size:.95rem;padding:9px 10px;margin:0}
+.match .tile.sel{background:#ffe066;border-color:#fab005}
+.match .tile.done{background:#d3f9d8;border-color:#40c057;opacity:.55;cursor:default}
+.diagram{width:100%;max-height:300px;display:block;margin:0 auto 8px;background:#f8f9fa;border-radius:14px}
+.marker{animation:mark 1s ease-in-out infinite}
+@keyframes mark{50%{opacity:.35}}
+.calcrow{display:flex;gap:8px;align-items:center;margin:8px 0}
+.calcrow input{flex:1;font-size:1.5rem;font-weight:800;padding:12px;border-radius:14px;border:3px solid #d0bfff;font-family:inherit;min-width:0;color:#22184a}
+.calcrow .unit{font-size:1.4rem;font-weight:900;color:#7950f2}
+/* feedback */
+.fb{position:fixed;left:0;right:0;bottom:0;padding:16px 16px 22px;border-radius:24px 24px 0 0;z-index:30;animation:slideup .25s;box-shadow:0 -6px 30px rgba(0,0,0,.4)}
+.fb .inner{max-width:760px;margin:0 auto}
+.fb.good{background:#2b8a3e}.fb.bad{background:#d9480f}
+.fb h2{font-size:1.6rem}
+.fb p{margin:6px 0 12px;font-size:1.05rem;line-height:1.35}
+@keyframes slideup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.floatxp{position:fixed;font-weight:900;font-size:1.8rem;color:#ffd43b;text-shadow:0 3px 0 #000;pointer-events:none;z-index:60;animation:floatup 1.1s forwards}
+@keyframes floatup{to{transform:translateY(-90px);opacity:0}}
+.banner{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);font-size:2.6rem;font-weight:900;color:#ffd43b;text-shadow:0 4px 0 #c2255c,0 0 30px #ff6b6b;z-index:70;pointer-events:none;white-space:nowrap;animation:zoom 1.3s forwards}
+@keyframes zoom{0%{transform:translate(-50%,-50%) scale(.2);opacity:0}25%{transform:translate(-50%,-50%) scale(1.15);opacity:1}75%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(-50%,-50%) scale(1.4);opacity:0}}
+.screenshake{animation:shake .4s}
+/* boss */
+.bossbox{display:flex;align-items:center;gap:10px;margin-top:10px}
+.bossbox svg{width:80px;height:80px;flex:none}
+.bossbox .hp{height:18px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}
+.bossbox .hp div{height:100%;background:linear-gradient(90deg,#fa5252,#e64980);transition:width .5s}
+.hit{animation:shake .4s;filter:brightness(2)}
+.hearts{font-size:1.4rem;letter-spacing:2px}
+/* overlay */
+.ov{position:fixed;inset:0;background:rgba(10,5,30,.88);z-index:50;display:grid;place-items:center;padding:20px;animation:fadein .3s}
+@keyframes fadein{from{opacity:0}}
+.ovbox{background:linear-gradient(#5f3dc4,#3b1f8f);border:4px solid #ffd43b;border-radius:26px;padding:24px;text-align:center;max-width:420px;width:100%;box-shadow:0 0 60px #ffd43b66}
+.ovbox .big{font-size:4rem;line-height:1.1}
+.ovbox svg{width:170px;height:170px}
+.evo svg{animation:evo 2.4s}
+@keyframes evo{0%{filter:brightness(1)}20%,60%{filter:brightness(5) drop-shadow(0 0 30px #fff)}40%{filter:brightness(5);transform:scale(.6)}80%{transform:scale(1.2)}100%{filter:brightness(1);transform:scale(1)}}
+.stars{font-size:3rem;letter-spacing:6px}
+.stars span{display:inline-block;animation:popin .5s backwards}
+/* flashcards */
+.flash{perspective:900px;height:260px;cursor:pointer;margin:12px 0}
+.flash .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.flash .f,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:grid;place-items:center;padding:20px;text-align:center;font-weight:800}
+.flash .f{background:#fff;color:#22184a;font-size:2rem}
+.flash .b{background:#ffe066;color:#3a2600;transform:rotateY(180deg);font-size:1.3rem;line-height:1.35}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:80}
+.center{text-align:center}
+.muted{opacity:.75}
+input.name{font-size:1.2rem;padding:10px;border-radius:12px;border:none;font-family:inherit;font-weight:800}
+
+.mission{margin-top:12px;background:linear-gradient(135deg,#ffd43b,#ff922b);color:#3a2600;border-radius:20px;padding:14px 16px;cursor:pointer;position:relative;box-shadow:0 6px 0 #c76a00;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 6px 0 #c76a00,0 0 26px #ffd43b}}
+.mission .mtxt{font-size:1.2rem;font-weight:900;padding-right:60px}.mission .go{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:900;font-size:1.2rem}
+.lessonmap{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.ltile{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.1);border:3px solid;border-radius:18px;padding:12px;cursor:pointer}
+.ltile.done{background:rgba(81,207,102,.18)}.ltile .lic{font-size:2.2rem}.ltile .lt{font-weight:900;font-size:1.1rem}.ltile .go{font-size:1.4rem;font-weight:900}
+.bar.thin{height:8px;margin-top:4px}
+.lessonbox{background:#fff;border-radius:20px;padding:10px;color:#22184a;margin:10px 0}
+.widget{background:#f8f5ff;border-radius:16px;padding:10px;margin:8px 0;color:#22184a}
+.wtitle{font-weight:900;margin-bottom:8px;font-size:1rem}
+.wrow{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap;font-weight:700}
+.slider{flex:1;min-width:120px;accent-color:#7950f2;height:28px}
+.wread{font-size:1.1rem;margin:6px 0}.wnote{background:#fff3bf;border-radius:12px;padding:8px 10px;margin-top:6px;font-weight:700;line-height:1.35}
+.simcv{width:100%;border-radius:12px;display:block}
+.statepill{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:900;color:#fff}.statepill.solid{background:#1971c2}.statepill.liquid{background:#0ca678}.statepill.gas{background:#f76707}
+.gauge{height:16px;border-radius:8px;background:#e9ecef;overflow:hidden}.gauge div{height:100%;background:linear-gradient(90deg,#51cf66,#fab005,#fa5252);transition:width .3s}
+.btn.dark{color:#22184a;background:#e5dbff}
+.chip.dark{background:#e5dbff;color:#5f3dc4}
+.bigcalc{font-size:1.15rem;font-weight:900;background:#fff;border-radius:12px;padding:10px;margin:6px 0}.bigcalc span{font-size:1.05rem}
+.bars .barline{height:14px;background:#e9ecef;border-radius:7px;overflow:hidden}.bars .barline div{height:100%;transition:width .4s}
+circle.hot{fill:rgba(255,212,59,.35);stroke:#f59f00;stroke-width:3;cursor:pointer;animation:hotp 1.4s ease-in-out infinite}
+circle.hot.got{fill:rgba(81,207,102,.35);stroke:#2f9e44;animation:none}
+@keyframes hotp{50%{fill:rgba(255,212,59,.75)}}
+.infobox{background:#fff;border:3px solid #d0bfff;border-radius:14px;padding:10px;font-size:1.05rem;min-height:56px;line-height:1.35}
+.factcard .fact,.whyfacts .fact{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:1.08rem;line-height:1.4;animation:popin .35s}
+.whyfacts .fact{background:rgba(255,255,255,.12);text-align:left;font-size:.98rem}
+.trick{background:linear-gradient(135deg,#fff3bf,#ffe066);color:#3a2600;border-radius:18px;padding:14px;margin:12px 0;font-size:1.1rem;line-height:1.4;border:3px dashed #f59f00}
+.ovbox.why{max-width:560px;max-height:88vh;overflow:auto;text-align:left}.ovbox.why h2{text-align:center}
+.ovbox.why .diagram{background:#fff}
+.ovbox.why svg{width:100%;height:auto}
+.retry{background:rgba(255,255,255,.18);border-radius:12px;padding:8px 10px;margin-bottom:10px;font-weight:800}
+.olist{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.oslot{border:3px dashed #d0bfff;border-radius:12px;padding:8px 10px;font-weight:700;min-height:42px}.oslot.fill{border-style:solid;background:#f3f0ff}.oslot b{color:#7950f2;margin-right:6px}
+.oslot.right{background:#d3f9d8;border-color:#40c057}.oslot.wrongslot{background:#ffe3e3;border-color:#fa5252}
+.sortcard{background:linear-gradient(135deg,#7950f2,#be4bdb);color:#fff;font-size:1.6rem;font-weight:900;text-align:center;border-radius:18px;padding:22px 12px;margin:6px 0 4px;animation:popin .3s}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.bins .opt{text-align:center;font-size:1.15rem}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.statgrid div{background:rgba(255,255,255,.1);border-radius:14px;padding:10px;text-align:center}.statgrid b{display:block;font-size:1.5rem;color:#ffd43b}.statgrid span{font-size:.8rem;opacity:.85}
+.chart{display:flex;align-items:flex-end;gap:4px;height:150px;margin-top:8px}.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.chart .b{width:100%;background:linear-gradient(#ffd43b,#ff922b);border-radius:6px 6px 0 0;min-height:2px}.chart .v{font-size:.65rem;font-weight:800}.chart .d{font-size:.65rem;opacity:.8;margin-top:3px}
+.mrow{display:grid;grid-template-columns:1.4fr 1fr 44px;gap:8px;align-items:center;margin:6px 0;cursor:pointer;font-size:.92rem}.mrow .bar{margin:0}
+.hrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}.hk{font-size:1.5rem}.hx{font-weight:900;color:#ffd43b}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap" id="app"></div>
+<script>
+const BANK=[];
+function mcq(t,q,a,w,e){BANK.push({t,type:'mcq',q,a,w,e})}
+function tf(t,q,a,e){BANK.push({t,type:'tf',q,a,e})}
+function gap(t,q,a,w,e){BANK.push({t,type:'gap',q,a,w,e})}
+function calc(t,q,a,unit,e){BANK.push({t,type:'calc',q,a,unit,e})}
+const GLOSSARY={C:[],B:[],P:[]};
+const DIAGRAMS=[];
+/* =========================================================
+   CONTENT: matched to St Thomas More Y7 resources (Activate):
+   knowledge organisers, glossaries, student checklists, DIRT sheets,
+   practice question sheets and Activate textbook pages.
+   ========================================================= */
+let CUR='';function L(id){CUR=id}
+const _mcq=mcq,_tf=tf,_gap=gap,_calc=calc;
+mcq=(t,q,a,w,e)=>{_mcq(t,q,a,w,e);BANK[BANK.length-1].l=CUR};
+tf=(t,q,a,e)=>{_tf(t,q,a,e);BANK[BANK.length-1].l=CUR};
+gap=(t,q,a,w,e)=>{_gap(t,q,a,w,e);BANK[BANK.length-1].l=CUR};
+calc=(t,q,a,u,e)=>{_calc(t,q,a,u,e);BANK[BANK.length-1].l=CUR};
+function order(t,q,items,e){BANK.push({t,type:'order',q,items,e,l:CUR})}
+function sort(t,q,bins,items,e){BANK.push({t,type:'sort',q,bins,items,e,l:CUR})}
+const LESSONS=[];
+function lesson(o){LESSONS.push(o)}
+const P_=(cx,cy,c)=>`<circle cx="${cx}" cy="${cy}" r="7" fill="${c||'#4dabf7'}" stroke="#1864ab" stroke-width="1.5"/>`;
+const arrow=(x1,y1,x2,y2,c,w)=>{const a=Math.atan2(y2-y1,x2-x1),h=12;return `<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(a)*h*.7}" y2="${y2-Math.sin(a)*h*.7}" stroke="${c}" stroke-width="${w||6}"/><polygon points="${x2},${y2} ${x2-h*Math.cos(a-.5)},${y2-h*Math.sin(a-.5)} ${x2-h*Math.cos(a+.5)},${y2-h*Math.sin(a+.5)}" fill="${c}"/>`};
+const txt=(x,y,s,o)=>`<text x="${x}" y="${y}" font-size="${(o&&o.fs)||11}" font-weight="700" fill="${(o&&o.c)||'#212529'}" text-anchor="${(o&&o.a)||'middle'}" font-family="Trebuchet MS,sans-serif">${s}</text>`;
+
+/* ================= C1.1 PARTICLES AND THEIR BEHAVIOUR ================= */
+GLOSSARY.C=[
+ ['particle','The tiny things that materials are made from.'],
+ ['substance','A material that is not a mixture. It has the same properties all the way through.'],
+ ['mixture','A material whose properties are not the same all the way through.'],
+ ['property','A quality of a substance that describes its appearance or how it behaves.'],
+ ['states of matter','The three forms a substance can exist in: solid, liquid and gas.'],
+ ['solid','Cannot be compressed and cannot flow.'],
+ ['liquid','Can flow but cannot be compressed.'],
+ ['gas','Can flow and can also be compressed.'],
+ ['change of state','The process by which a substance changes from one state to another.'],
+ ['melting','The change of state from solid to liquid.'],
+ ['freezing','The change of state from liquid to solid.'],
+ ['boiling','Liquid to gas, with bubbles of gas forming throughout the liquid.'],
+ ['evaporate','Liquid to gas when particles leave the surface only. Can happen at any temperature.'],
+ ['condense','The change of state from gas to liquid.'],
+ ['sublime','The change of state from solid straight to gas.'],
+ ['melting point','The temperature at which a substance melts.'],
+ ['boiling point','The temperature at which a substance boils.'],
+ ['diffusion','Movement of liquid or gas particles from high concentration to low concentration.'],
+ ['collide','To bump into, or hit, a particle or surface.']
+];
+
+lesson({id:'C1',t:'C',title:'The particle model',icon:'🔬',
+ visual:`<svg viewBox="0 0 300 150" class="diagram"><rect x="20" y="60" width="70" height="50" rx="20" fill="#f783ac" stroke="#a61e4d" stroke-width="3"/>${txt(55,128,'lump of clay')}${arrow(98,85,140,85,'#495057',4)}<circle cx="210" cy="78" r="62" fill="#fff0f6" stroke="#495057" stroke-width="5"/>${[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>`<circle cx="${178+c*16}" cy="${46+r*16}" r="7.5" fill="#f783ac" stroke="#a61e4d" stroke-width="1.5"/>`).join('')).join('')}<line x1="255" y1="122" x2="285" y2="145" stroke="#495057" stroke-width="9" stroke-linecap="round"/>${txt(210,12,'zoom in a LOT...',{fs:12})}</svg>`,
+ points:['🧱 Everything is made of tiny <b>particles</b>, far too small to see.','🧪 A <b>substance</b> has the <b>same</b> properties all the way through. All its particles are the same.','🍲 A <b>mixture</b> has different types of particle, so its properties are not the same all the way through.','🔍 Particles of <b>different</b> substances are different. That is why materials have different <b>properties</b> (how they look and behave).','✂️ Cut clay in half again and again and you will never get down to one particle. They are microscopic, and one particle on its own would not behave like clay.'],
+ trick:'<b>S</b>ubstance = <b>S</b>ame all the way through. <b>M</b>ixture = <b>M</b>ixed up particles.'});
+L('C1');
+gap('C','Materials are made up of ___.','particles',['practicals','cells','atoms of air'],'Everything is made of tiny particles.');
+gap('C','A substance has the ___ properties all the way through.','same',['different','changing','mixed'],'A substance is not a mixture, so it is the same everywhere.');
+gap('C','In a substance, all the particles are the ___.','same',['different','biggest','hottest'],'One substance = one type of particle.');
+gap('C','The particles of different substances are ___.','different',['the same','invisible to microscopes','always solid'],'That is why different materials have different properties.');
+mcq('C','What is a mixture?','A material whose properties are not the same all the way through',['A material with only one type of particle','A material that is always a liquid','A material that cannot be compressed'],'A mixture contains different types of particle.');
+mcq('C','Tom keeps cutting a lump of clay in half. Why will he never get just one particle?','Particles are far too small to see',['Clay has no particles','Particles get bigger when cut','The clay turns into a gas'],'Particles are microscopic. Even a tiny crumb has billions of them.');
+mcq('C','What does the "property" of a substance mean?','A quality that describes how it looks or behaves',['The place it was made','Its price','How many particles it has'],'For example: hard, shiny, runny, or melting point.');
+DIAGRAMS.push({id:'mix',t:'C',l:'C1',vb:'0 0 300 120',prompt:'Is the box with the flashing red circle a substance or a mixture?',
+ svg:'<rect x="20" y="15" width="110" height="95" rx="6" fill="#fff" stroke="#495057" stroke-width="3"/><rect x="170" y="15" width="110" height="95" rx="6" fill="#fff" stroke="#495057" stroke-width="3"/>'+[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>P_(38+c*18,40+r*18,'#69db7c')).join('')).join('')+[0,1,2,3].map(r=>[0,1,2,3,4].map(c=>P_(188+c*18,40+r*18,(r*5+c)%3===0?'#ff8787':'#69db7c')).join('')).join(''),
+ parts:[{name:'Substance',x:75,y:12,desc:'All the particles are the same, so it is a substance.'},{name:'Mixture',x:225,y:12,desc:'There are two types of particle, so it is a mixture.'}]});
+
+lesson({id:'C2',t:'C',title:'States of matter',icon:'🧊',widget:'states',
+ points:['🧊 <b>Solid</b>: particles touching in a regular pattern. They do not move around, they <b>vibrate on the spot</b>. Cannot be compressed (no space). Cannot flow.','💧 <b>Liquid</b>: particles touching but they can <b>slide over each other</b>. Cannot be compressed (particles touching). Can flow.','💨 <b>Gas</b>: particles <b>spread out</b> far from each other, moving quickly in all directions. Can be compressed (space between). Can flow.','⚠️ Particles never change size. Only their arrangement and movement change.','🕳️ Between gas particles there is <b>nothing</b>, just empty space (not air!).'],
+ trick:'<b>S</b>olids <b>S</b>hake, <b>L</b>iquids <b>L</b>ap over each other, <b>G</b>ases <b>G</b>o everywhere!'});
+L('C2');
+mcq('C','How do the particles in a solid move?','They vibrate on the spot',['They slide over each other','They move quickly in all directions','They do not move at all'],'Solid particles are held in a pattern but they still vibrate.');
+mcq('C','How do the particles in a liquid move?','They slide over each other',['They vibrate on the spot only','They move quickly, far apart','They do not move'],'Liquid particles touch but can move around each other, so liquids flow.');
+mcq('C','Why can a gas be compressed?','There is space between the particles',['The particles are touching','The particles get smaller','The particles are in a pattern'],'Squashing a gas pushes the particles closer into the empty space.');
+mcq('C','Why can\'t a liquid be compressed?','The particles are touching their neighbours',['The particles are far apart','There is air between the particles','The particles are in rows'],'There is no space to squash the particles into.');
+mcq('C','Why can\'t a solid flow?','The particles can\'t move around',['The particles are far apart','The particles are too small','The particles have no energy'],'Solid particles stay in their fixed places.');
+mcq('C','Why can a liquid flow?','The particles can slide over each other',['The particles are far apart','The particles are in a fixed pattern','The particles get bigger'],'Sliding particles let the liquid pour and take the shape of its container.');
+mcq('C','Which state of matter can be compressed?','Gas',['Solid','Liquid','All of them'],'Only gases have space between their particles.');
+mcq('C','Which states of matter can flow?','Liquids and gases',['Only solids','Only gases','Solids and liquids'],'In both, the particles can move around.');
+mcq('C','What is between the particles in a gas?','Nothing (empty space)',['Air','Water','More particles'],'There is nothing at all in the gaps. "Air" is a very common wrong answer!');
+mcq('C','Which state has its particles arranged in a regular pattern?','Solid',['Liquid','Gas','None of them'],'Solid particles are lined up in rows.');
+tf('C','Particles in a gas get bigger when they are heated.',false,'Particles never change size. They move faster and spread out.');
+tf('C','Particles in a solid are completely still.',false,'They are always vibrating on the spot.');
+tf('C','Particles in a liquid are touching each other.',true,'Touching, but jumbled and able to slide.');
+tf('C','Solids have a fixed shape.',true,'The particles are held in fixed positions.');
+gap('C','In a gas, the particles are ___ apart and move quickly in all directions.','far',['close','touching','fixed'],'Gas particles are spread out.');
+gap('C','In a solid, the particles are in ___ positions.','fixed',['random','far apart','moving'],'From the school DIRT sheet: solids have fixed positions and fixed shapes.');
+sort('C','Sort each fact into the right state of matter!',['Solid','Liquid','Gas'],[['Vibrate on the spot',0],['Slide over each other',1],['Far apart, move quickly',2],['Can be compressed',2],['Fixed shape',0],['Flows but cannot be compressed',1],['Fills the whole container',2],['Regular pattern',0]],'Solids shake, liquids lap, gases go!');
+DIAGRAMS.push({id:'states',t:'C',l:'C2',vb:'0 0 300 120',prompt:'Which state of matter is in the box with the flashing red circle?',
+ svg:'<rect x="8" y="15" width="88" height="90" rx="6" fill="#fff" stroke="#495057" stroke-width="3"/><rect x="106" y="15" width="88" height="90" rx="6" fill="#fff" stroke="#495057" stroke-width="3"/><rect x="204" y="15" width="88" height="90" rx="6" fill="#fff" stroke="#495057" stroke-width="3"/>'+[[22,30],[70,40],[40,60],[80,85],[25,92],[58,28]].map(([x,y])=>P_(x,y)).join('')+[0,1,2,3,4].map(r=>[0,1,2,3,4].map(c=>P_(122+c*14,42+r*14)).join('')).join('')+[[218,97],[232,95],[247,98],[261,96],[276,97],[224,84],[239,83],[254,85],[269,84],[231,71],[246,72],[262,70],[279,82]].map(([x,y])=>P_(x,y)).join(''),
+ parts:[{name:'Gas',x:52,y:12,desc:'Gas particles are far apart and move quickly in all directions.'},{name:'Solid',x:150,y:12,desc:'Solid particles touch in a regular pattern.'},{name:'Liquid',x:248,y:12,desc:'Liquid particles touch but are jumbled, not in a pattern.'}]});
+
+const curveSVG=`<rect x="0" y="0" width="300" height="200" fill="#fff"/><line x1="40" y1="170" x2="290" y2="170" stroke="#212529" stroke-width="2"/><line x1="40" y1="170" x2="40" y2="10" stroke="#212529" stroke-width="2"/>${txt(165,192,'Time →')}${txt(14,95,'Temp °C',{fs:10})}${txt(32,154,'0',{a:'end'})}${txt(32,64,'100',{a:'end'})}<polyline points="45,175 70,150 120,150 180,60 235,60 280,25" fill="none" stroke="#e8590c" stroke-width="5" stroke-linejoin="round"/><line x1="40" y1="150" x2="120" y2="150" stroke="#adb5bd" stroke-dasharray="4"/><line x1="40" y1="60" x2="180" y2="60" stroke="#adb5bd" stroke-dasharray="4"/>`;
+lesson({id:'C3',t:'C',title:'Melting and freezing',icon:'🫠',
+ visual:`<svg viewBox="0 0 300 200" class="diagram">${curveSVG}${txt(95,142,'MELTING',{c:'#1971c2'})}${txt(208,52,'BOILING',{c:'#1971c2'})}${txt(62,182,'solid',{fs:9,c:'#868e96'})}${txt(162,120,'liquid',{fs:9,c:'#868e96'})}${txt(268,46,'gas',{fs:9,c:'#868e96'})}</svg>`,
+ points:['🔥 <b>Melting</b> (solid → liquid): particles gain energy from the surroundings, vibrate faster, and break out of their places in the pattern.','❄️ <b>Freezing</b> (liquid → solid): particles lose energy to the surroundings, move slower and take a fixed place in a pattern.','🌡️ <b>Melting point</b> = the temperature a substance melts at. Pure water (ice) melts at <b>0°C</b>.','📈 On a heating graph, melting shows as a <b>flat line</b>. The temperature stays the same because the energy is being used to break the particles out of the pattern.','🧪 A flat line means the substance is <b>pure</b> (one type of particle). An <b>impure</b> substance (mixture) does not give a flat line: it melts over a range of temperatures.'],
+ trick:'<b>F</b>lat line = <b>F</b>ine, pure substance! No flat line = mixture.'});
+L('C3');
+mcq('C','What happens to the particles when a solid melts?','They gain energy, vibrate faster and break out of the pattern',['They lose energy and slow down','They get bigger','They join together into one big particle'],'Melting needs energy from the surroundings.');
+mcq('C','What happens to the particles when a liquid freezes?','They lose energy, slow down and take fixed places in a pattern',['They gain energy and speed up','They get smaller','They spread far apart'],'Freezing gives energy out to the surroundings.');
+mcq('C','What is the melting point of pure water (ice)?','0°C',['100°C','10°C','−10°C'],'Pure ice melts at 0°C, and pure water freezes at 0°C.');
+mcq('C','On a heating graph, why is there a flat line while ice is melting?','The energy is being used to break particles out of their pattern',['The thermometer has broken','The ice has stopped getting energy','The particles are getting bigger'],'The temperature only goes up again once all the ice has melted.');
+mcq('C','A substance gives a flat line on its heating graph when it melts. What does this tell you?','It is pure (only one type of particle)',['It is a mixture','It is a gas','It has no melting point'],'Pure substances melt at one exact temperature.');
+mcq('C','How would the heating graph be different for an impure substance?','There would be no flat line',['The flat line would be longer','The line would go down','It would look exactly the same'],'A mixture melts over a range of temperatures, so the line keeps sloping.');
+mcq('C','Lead melts at 327°C. It is put in an oven at 250°C. What state is it in?','Solid',['Liquid','Gas','Half liquid'],'250°C is lower than lead\'s melting point, so it stays solid.');
+mcq('C','Chlorine melts at −101°C and boils at −35°C. What state is chlorine at −66°C?','Liquid',['Solid','Gas','It disappears'],'−66°C is above its melting point but below its boiling point, so it is a liquid.');
+mcq('C','Would a puddle of pure water freeze at −5°C?','Yes, because −5°C is below its melting point',['No, because it is above 0°C','No, water never freezes','Only if it is windy'],'Below 0°C pure water freezes into ice.');
+tf('C','To be a solid, a substance must be at a temperature below its melting point.',true,'Between melting and boiling point it is liquid. Above boiling point it is a gas.');
+DIAGRAMS.push({id:'curve',t:'C',l:'C3',prompt:'This is a heating graph for water. What is happening at the flashing red circle?',svg:curveSVG,
+ parts:[{name:'Ice warming up (solid)',x:57,y:162,desc:'Before 0°C the water is solid ice getting warmer.'},{name:'Melting',x:95,y:150,desc:'The flat line at 0°C is melting. The temperature stays the same.'},{name:'Water warming up (liquid)',x:150,y:105,desc:'Between 0°C and 100°C the water is a liquid getting hotter.'},{name:'Boiling',x:208,y:60,desc:'The flat line at 100°C is boiling.'},{name:'Steam warming up (gas)',x:262,y:42,desc:'Above 100°C the water is a gas (steam) getting hotter.'}]});
+
+lesson({id:'C4',t:'C',title:'Boiling',icon:'♨️',
+ visual:`<svg viewBox="0 0 300 170" class="diagram"><path d="M70 50 L70 140 Q70 155 85 155 L215 155 Q230 155 230 140 L230 50" fill="#d0ebff" stroke="#495057" stroke-width="4"/><rect x="72" y="70" width="156" height="83" fill="#74c0fc"/>${[[100,130,9],[150,110,7],[190,135,10],[125,95,6],[175,85,8],[110,145,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"><animate attributeName="cy" from="${y}" to="72" dur="${1+r/8}s" repeatCount="indefinite"/></circle>`).join('')}<rect x="60" y="158" width="180" height="8" fill="#495057"/>${[90,130,170,210].map(x=>`<path d="M${x} 168 q6 -8 0 -14" stroke="#f76707" stroke-width="3" fill="none"/>`).join('')}<rect x="244" y="20" width="8" height="120" rx="4" fill="#fff" stroke="#495057" stroke-width="2"/><rect x="246" y="40" width="4" height="98" fill="#fa5252"/>${txt(276,40,'100°C',{fs:12})}${txt(150,30,'bubbles of gas form THROUGHOUT the liquid',{fs:11})}</svg>`,
+ points:['♨️ <b>Boiling</b>: liquid → gas, with bubbles of gas forming <b>throughout</b> the liquid.','⚡ Particles gain more energy, move faster and pull completely away from each other.','🌡️ <b>Boiling point</b> = the temperature a substance boils at. Pure water boils at <b>100°C</b>.','🔬 Different substances boil at different temperatures because the forces holding their particles together are different strengths.','🧪 To find a boiling point: heat the liquid and record the temperature with a <b>thermometer</b> every 30 seconds. The flat part of the graph is the boiling point.'],
+ trick:'<b>B</b>oiling = <b>B</b>ubbles in the <b>B</b>ody of the liquid (not just the surface).'});
+L('C4');
+mcq('C','What is the boiling point of pure water?','100°C',['0°C','50°C','212°C'],'Pure water boils at 100°C.');
+mcq('C','What happens to particles when a liquid boils?','They gain energy, move faster and pull completely away from each other',['They lose energy and slow down','They join together','They get bigger'],'In the gas they are far apart and moving fast.');
+mcq('C','Why do different substances boil at different temperatures?','The forces between their particles are different strengths',['Some substances have no particles','The thermometer is different','They are all the same really'],'Stronger forces need more energy (a higher temperature) to pull the particles apart.');
+mcq('C','Which equipment do you need to measure the boiling point of a liquid?','A thermometer',['A newtonmeter','A ruler','A microscope'],'Heat the liquid and measure the temperature regularly.');
+tf('C','When water boils, bubbles of water vapour form inside the liquid.',true,'Bubbles form all through the liquid, not just at the surface.');
+tf('C','All substances boil at 100°C.',false,'Only pure water boils at 100°C. Every substance has its own boiling point.');
+gap('C','The temperature at which a liquid boils is called its ___ point.','boiling',['melting','freezing','dew'],'Pure water: 100°C.');
+
+const cycleSVG=`<rect x="10" y="85" width="70" height="34" rx="8" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>${txt(45,107,'SOLID',{fs:13})}<rect x="115" y="85" width="70" height="34" rx="8" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>${txt(150,107,'LIQUID',{fs:13})}<rect x="220" y="85" width="70" height="34" rx="8" fill="#d0ebff" stroke="#1971c2" stroke-width="3"/>${txt(255,107,'GAS',{fs:13})}${arrow(80,92,113,92,'#e8590c',4)}${arrow(113,113,82,113,'#1971c2',4)}${arrow(185,92,218,92,'#e8590c',4)}${arrow(218,113,187,113,'#1971c2',4)}<path d="M45 83 L45 40 L250 40 L250 70" fill="none" stroke="#e8590c" stroke-width="4"/>${arrow(250,60,250,82,'#e8590c',4)}<path d="M255 121 L255 165 L50 165 L50 135" fill="none" stroke="#1971c2" stroke-width="4"/>${arrow(50,145,50,123,'#1971c2',4)}`;
+lesson({id:'C5',t:'C',title:'More changes of state',icon:'☁️',
+ visual:`<svg viewBox="0 0 300 180" class="diagram">${cycleSVG}${txt(97,80,'melting',{fs:9})}${txt(97,132,'freezing',{fs:9})}${txt(202,80,'boiling/',{fs:9})}${txt(202,70,'evaporating',{fs:8})}${txt(202,132,'condensing',{fs:9})}${txt(150,34,'SUBLIMATION (solid → gas)',{fs:10,c:'#e8590c'})}${txt(150,178,'DEPOSITION (gas → solid)',{fs:10,c:'#1971c2'})}</svg>`,
+ points:['🌞 <b>Evaporation</b>: liquid → gas from the <b>surface only</b>. It can happen at <b>any temperature</b> (puddles drying, washing on a line).','♨️ <b>Boiling</b> only happens at the boiling point, with bubbles all through the liquid. That is the difference!','🪞 <b>Condensation</b>: gas → liquid. Particles lose energy, move slower and come close together (steam on a cold mirror).','💨 <b>Sublimation</b>: solid → gas without becoming a liquid. Solid carbon dioxide (dry ice) and iodine do this. Water can\'t.','❄️ <b>Deposition</b>: gas → solid (the reverse of sublimation).','🔥 Orange arrows = particles <b>gain</b> energy. 🧊 Blue arrows = particles <b>lose</b> energy.'],
+ trick:'<b>E</b>vaporation = <b>E</b>dges only, <b>E</b>very temperature. <b>S</b>ublimation = <b>S</b>kip the liquid!'});
+L('C5');
+mcq('C','What is it called when a gas turns into a liquid?','Condensation',['Evaporation','Sublimation','Melting'],'Like steam turning back into water on a cold window.');
+mcq('C','What is it called when a solid turns straight into a gas?','Sublimation',['Condensation','Evaporation','Freezing'],'It skips the liquid state. Dry ice does this.');
+mcq('C','What is the difference between evaporation and boiling?','Evaporation only happens at the surface and at any temperature',['Evaporation only happens at 100°C','Boiling only happens at the surface','There is no difference'],'Boiling happens throughout the liquid, at the boiling point.');
+mcq('C','Puddles dry up on a sunny day. Which change of state is this?','Evaporation',['Boiling','Condensation','Melting'],'The puddle never reaches 100°C. Particles escape from the surface.');
+mcq('C','Water droplets appear on a cold bathroom mirror. Which change of state is this?','Condensation',['Evaporation','Melting','Sublimation'],'Water vapour cools on the mirror and turns back to liquid.');
+mcq('C','During condensation, what happens to the particles?','They lose energy, move slower and come close together',['They gain energy and spread out','They get bigger','They break out of a pattern'],'Gas particles slowing down and clumping together = liquid.');
+mcq('C','What is it called when a gas turns straight into a solid?','Deposition',['Sublimation','Melting','Evaporation'],'Deposition is the reverse of sublimation.');
+mcq('C','Wally leaves water in a glass on a hot windowsill. The next day it has gone. Where did it go?','It evaporated and the particles spread out into the air',['It was destroyed','It soaked into the glass','It turned into a solid'],'The particles still exist, they just spread out as a gas.');
+mcq('C','Changes of state are what kind of change?','A physical change that can be reversed',['A chemical reaction','A change that makes a new substance','A change that can never be undone'],'No new substance is made. Heat or cool it and it changes back.');
+tf('C','Evaporation can happen at room temperature.',true,'That is why washing dries even on a cool day.');
+tf('C','Water can sublime.',false,'The school DIRT sheet says water is not able to sublime. Dry ice and iodine can.');
+tf('C','When ice melts, its mass stays the same.',true,'No particles are lost or made.');
+gap('C','A liquid turning into a gas at the surface only is called ___.','evaporation',['boiling','condensation','melting'],'It can happen at any temperature.');
+order('C','Put these in order as an ice cube is heated in a pan until it has all gone.',['Ice is a solid','Melting','Water is a liquid','Boiling','Steam is a gas'],'Solid → melting → liquid → boiling → gas.');
+DIAGRAMS.push({id:'cycle',t:'C',l:'C5',vb:'0 0 300 180',prompt:'Which change of state does the arrow with the flashing red circle show?',svg:cycleSVG,
+ parts:[{name:'Melting',x:97,y:92,desc:'Solid to liquid is melting.'},{name:'Freezing',x:97,y:113,desc:'Liquid to solid is freezing.'},{name:'Boiling / evaporating',x:202,y:92,desc:'Liquid to gas is boiling or evaporating.'},{name:'Condensing',x:202,y:113,desc:'Gas to liquid is condensing.'},{name:'Sublimation',x:150,y:40,desc:'Solid straight to gas is sublimation.'},{name:'Deposition',x:150,y:165,desc:'Gas straight to solid is deposition.'}]});
+
+lesson({id:'C6',t:'C',title:'Diffusion',icon:'🌫️',widget:'diffusion',
+ points:['🌫️ <b>Diffusion</b>: particles move about <b>randomly</b> in liquids and gases and spread out, from where there are <b>lots</b> (high concentration) to where there are <b>few</b> (low concentration).','👃 Example: you can smell perfume across a room because the perfume particles diffuse through the air.','💨 Fast in <b>gases</b> (particles far apart and fast). 💧 Slow in <b>liquids</b>. 🧊 Doesn\'t happen in <b>solids</b>.','🔥 Faster at <b>higher temperatures</b> because the particles move faster.','🐘 Slower with <b>larger, heavier</b> particles.'],
+ trick:'Fast diffusion = <b>H</b>ot, <b>S</b>mall, <b>G</b>as. "<b>H</b>ot <b>S</b>nacks <b>G</b>o fast!"'});
+L('C6');
+mcq('C','What is diffusion?','Particles spreading out from high concentration to low concentration',['Particles getting bigger','A gas turning into a liquid','Particles stopping still'],'Particles move randomly and spread out.');
+mcq('C','In which state is diffusion fastest?','Gas',['Liquid','Solid','It is the same in all of them'],'Gas particles are far apart and move fastest.');
+mcq('C','Why does diffusion not happen in solids?','The particles can only vibrate on the spot',['Solids have no particles','Solid particles are too far apart','Solids are too cold'],'The particles can\'t move around, so they can\'t spread out.');
+mcq('C','Why is diffusion faster at higher temperatures?','The particles move faster',['The particles get bigger','The particles stick together','There are fewer particles'],'More energy = faster particles = quicker spreading.');
+mcq('C','How does particle size affect diffusion?','Larger, heavier particles diffuse more slowly',['Larger particles diffuse faster','Size makes no difference','Small particles don\'t diffuse'],'Heavier particles move more slowly.');
+mcq('C','Someone sprays perfume. Soon you can smell it across the room. Why?','Perfume particles diffuse through the air',['The perfume condenses','The air particles stop moving','The perfume freezes'],'They move randomly and spread out.');
+mcq('C','Why does diffusion happen faster in a gas than in a liquid?','Gas particles are far apart, so they travel a long way before hitting another particle',['Gas particles are bigger','Liquid particles don\'t move','Gases are always hot'],'This is the answer from the school DIRT teacher notes.');
+tf('C','Diffusion happens quickly in solids.',false,'It does not happen in solids.');
+sort('C','Will this make diffusion FASTER or SLOWER?',['Faster','Slower'],[['Higher temperature',0],['Bigger, heavier particles',1],['In a gas instead of a liquid',0],['Colder',1],['Smaller, lighter particles',0],['In a liquid instead of a gas',1]],'Hot, small, gas = fast!');
+gap('C','The spreading out and mixing of particles is called ___.','diffusion',['condensation','pressure','sublimation'],'High concentration → low concentration.');
+
+lesson({id:'C7',t:'C',title:'Gas pressure',icon:'🎈',widget:'pressure',
+ points:['🎈 Gas particles move around and <b>collide</b> with the walls of their container. This causes a force called <b>gas pressure</b>.','🔥 <b>Hotter</b> → more pressure: particles move faster, so they collide with the walls more often (and harder).','➕ <b>More particles</b> → more pressure: more particles hitting the walls (blowing up a balloon, pumping a tyre).','📦 <b>Bigger container</b> → less pressure: particles have more space, so they hit the walls less often.'],
+ trick:'More pressure = <b>M</b>ore particles, <b>H</b>otter, <b>S</b>maller box. "<b>M</b>ore <b>H</b>ot <b>S</b>quash!"'});
+L('C7');
+mcq('C','What causes gas pressure?','Gas particles colliding with the walls of the container',['Gas particles getting bigger','Gas particles sticking to the walls','Gas particles stopping'],'Each collision is a tiny push. Billions of them make the pressure.');
+mcq('C','A sealed container of gas is heated. What happens to the pressure?','It increases',['It decreases','It stays the same','It becomes zero'],'Faster particles collide with the walls more often.');
+mcq('C','You blow more air into a balloon. Why does the pressure inside increase?','There are more particles colliding with the rubber',['The particles get bigger','The particles slow down','The rubber gets colder'],'More particles = more collisions with the walls.');
+mcq('C','The same gas is moved into a bigger container. What happens to the pressure?','It decreases',['It increases','It stays the same','It doubles'],'The particles have more space so they hit the walls less often.');
+mcq('C','In a blown-up balloon, are particles more or less likely to bump into the sides than in a flat balloon?','More likely',['Less likely','Exactly the same','They never touch the sides'],'More particles means more bumps. From the school DIRT sheet.');
+tf('C','Gas pressure is caused by particles colliding with the container walls.',true,'Collisions exert a force on the walls.');
+gap('C','Gas pressure is caused by particles ___ with the walls of the container.','colliding',['sticking','melting','growing'],'Collide = bump into.');
+sort('C','Will this make gas pressure go UP or DOWN?',['Up','Down'],[['Heating the gas',0],['Adding more particles',0],['Using a bigger container',1],['Cooling the gas',1],['Letting some gas out',1],['Squashing it into a smaller box',0]],'More particles, hotter, smaller box = more pressure.');
+
+/* ================= B1.1 CELLS ================= */
+GLOSSARY.B=[
+ ['cells','The smallest functional units in an organism: the building blocks of life.'],
+ ['organisms','Living things.'],
+ ['microscope','An optical instrument used to magnify objects, so small details can be seen clearly.'],
+ ['observation','Carefully looking at an object or process.'],
+ ['nucleus','The cell component that controls the cell and contains genetic material.'],
+ ['cell membrane','Controls what goes in and out of the cell.'],
+ ['cytoplasm','Jelly-like part of the cell where chemical reactions happen.'],
+ ['mitochondria','Where respiration happens, transferring energy.'],
+ ['cell wall','The plant cell component that surrounds the cell, providing support.'],
+ ['chloroplasts','The plant cell component where photosynthesis takes place.'],
+ ['vacuole','The plant cell component that contains cell sap and helps keep the cell firm.'],
+ ['specialised cell','A cell whose shape and structure enable it to perform a particular function.'],
+ ['root hair cell','A plant cell that takes in water and minerals from the soil.'],
+ ['leaf cell','Plant cells that contain chloroplasts, where photosynthesis takes place.'],
+ ['red blood cell','An animal cell that transports oxygen around the body.'],
+ ['nerve cell','An animal cell that transmits electrical impulses around the body.'],
+ ['sperm cell','A cell containing male genetic material.'],
+ ['concentration','A measure of the number of particles of a substance in a given volume.'],
+ ['diffusion','Movement of liquid or gas particles from high concentration to low concentration.'],
+ ['unicellular','Consisting of just one cell.'],
+ ['amoeba','A unicellular organism.'],
+ ['euglena','A unicellular organism that performs photosynthesis.'],
+ ['flagellum','A tail-like structure that allows euglenas to move.']
+];
+const microSVG='<rect x="70" y="190" width="160" height="18" rx="6" fill="#495057"/><path d="M186 192 L186 70 Q186 40 160 40 L145 40" stroke="#868e96" stroke-width="18" fill="none"/><rect x="108" y="28" width="34" height="80" rx="4" fill="#adb5bd" stroke="#495057" stroke-width="2"/><rect x="113" y="6" width="24" height="24" rx="3" fill="#343a40"/><rect x="110" y="108" width="11" height="20" fill="#495057"/><rect x="127" y="108" width="11" height="26" fill="#212529"/><rect x="72" y="140" width="125" height="9" rx="2" fill="#343a40"/><rect x="102" y="136" width="44" height="4" fill="#99e9f2"/><circle cx="125" cy="172" r="10" fill="#ffd43b" stroke="#f08c00" stroke-width="2"/><rect x="118" y="182" width="14" height="8" fill="#495057"/><circle cx="200" cy="92" r="15" fill="#343a40" stroke="#212529" stroke-width="2"/><circle cx="200" cy="92" r="5" fill="#868e96"/><circle cx="200" cy="128" r="9" fill="#495057" stroke="#212529" stroke-width="2"/>';
+const MICRO_PARTS=[{name:'Eyepiece lens',x:125,y:17,desc:'You look through the eyepiece lens. It magnifies the image.'},{name:'Objective lens',x:132,y:124,desc:'The objective lenses sit just above the slide. Switch between them for low or high magnification.'},{name:'Stage',x:85,y:144,desc:'The slide goes on the stage.'},{name:'Lamp (light)',x:125,y:172,desc:'The lamp shines light up through the thin specimen so you can see it.'},{name:'Coarse focus knob',x:200,y:92,desc:'The big coarse focus knob moves things a lot, to find your object.'},{name:'Fine focus knob',x:200,y:128,desc:'The small fine focus knob makes small changes to get a sharp, clear image.'}];
+lesson({id:'B1',t:'B',title:'Observing cells',icon:'🔬',explore2:[{name:'Microscope',vb:'0 0 300 215',svg:microSVG,parts:MICRO_PARTS}],
+ points:['🧬 All living organisms are made of <b>cells</b>: the building blocks of life and the smallest units in an organism. Bacteria are just one cell. You are millions!','🔬 Cells are too small to see without a <b>microscope</b>. It magnifies using lenses.','🌳 About 350 years ago <b>Robert Hooke</b> looked at a thin slice of <b>cork</b> and saw tiny room-like boxes. He called them <b>cells</b>.','💡 The specimen must be <b>thin</b> so light can pass through. A <b>dye (stain)</b> can make it easier to see.','✖️ <b>Total magnification = eyepiece lens × objective lens</b>. ×10 eyepiece and ×20 objective = ×200.','📋 Steps: 1 stage to lowest position, 2 slide on stage, 3 lowest power objective lens, 4 look through eyepiece and turn <b>coarse</b> focus slowly, 5 <b>fine</b> focus until clear, 6 repeat with a higher magnification lens.'],
+ trick:'Microscope steps: "<b>S</b>ome <b>S</b>illy <b>L</b>lamas <b>C</b>an <b>F</b>ly <b>H</b>igher" = Stage down, Slide on, Lowest lens, Coarse, Fine, Higher lens.'});
+L('B1');
+mcq('B','What are all living organisms made of?','Cells',['Atoms of air','Tissues only','Water only'],'Cells are the building blocks of life.');
+mcq('B','What did Robert Hooke see when he looked at cork with a microscope?','Tiny room-like structures that he called cells',['Bacteria swimming','Atoms','Blood cells'],'Cork is tree bark, so they were plant cells.');
+mcq('B','Why must the specimen on a slide be very thin?','So light can pass through it',['So it doesn\'t fall off','So it dries quicker','So it weighs less'],'Light shines up from the lamp through the specimen.');
+mcq('B','Why is a dye (stain) sometimes added to a specimen?','To make it easier to see',['To kill it','To make it bigger','To keep it warm'],'Many cell parts are see-through until they are stained.');
+mcq('B','How do you work out total magnification?','Eyepiece lens × objective lens',['Eyepiece + objective','Objective − eyepiece','Eyepiece ÷ objective'],'For example ×10 × ×20 = ×200.');
+mcq('B','Which objective lens should you start with?','The one with the lowest magnification',['The one with the highest magnification','It doesn\'t matter','No lens'],'Start low to find your object, then move up.');
+mcq('B','Which knob do you use first to find your object?','The coarse focus knob',['The fine focus knob','The lamp switch','The stage clip'],'Coarse first to find it, then fine to make it sharp.');
+mcq('B','What is a scientific observation?','Carefully looking at an object or process',['Guessing an answer','Drawing a cartoon','Reading a book'],'From the school glossary.');
+mcq('B','Which part of the microscope do you look through?','Eyepiece lens',['Objective lens','Stage','Lamp'],'It is at the top.');
+order('B','Put the steps for using a microscope in the right order.',['Move the stage to its lowest position','Place the slide on the stage','Select the objective lens with the lowest magnification','Look through the eyepiece and turn the coarse focus knob slowly','Turn the fine focus knob until the object is in focus','Repeat with a higher magnification lens'],'Some Silly Llamas Can Fly Higher!');
+calc('B','Eyepiece lens ×10, objective lens ×20. What is the total magnification?',200,'×','10 × 20 = 200 (the textbook example).');
+calc('B','Eyepiece lens ×10, objective lens ×50. What is the total magnification?',500,'×','10 × 50 = 500');
+calc('B','Eyepiece lens ×10, objective lens ×40. What is the total magnification?',400,'×','10 × 40 = 400');
+calc('B','Eyepiece lens ×5, objective lens ×10. What is the total magnification?',50,'×','5 × 10 = 50');
+calc('B','Total magnification is ×100 and the eyepiece is ×10. What is the objective lens?',10,'×','100 ÷ 10 = 10');
+DIAGRAMS.push({id:'micro',t:'B',l:'B1',vb:'0 0 300 215',prompt:'What is the part of the microscope with the flashing red circle?',svg:microSVG,parts:MICRO_PARTS});
+
+const animalSVG='<ellipse cx="150" cy="100" rx="130" ry="80" fill="#ffe3ec" stroke="#d6336c" stroke-width="4"/><circle cx="130" cy="95" r="28" fill="#b197fc" stroke="#5f3dc4" stroke-width="3"/><circle cx="136" cy="90" r="7" fill="#7048e8"/><g fill="#ffa94d" stroke="#d9480f" stroke-width="2"><ellipse cx="210" cy="125" rx="22" ry="10"/><ellipse cx="95" cy="150" rx="18" ry="8" transform="rotate(-20 95 150)"/><ellipse cx="200" cy="60" rx="16" ry="7" transform="rotate(25 200 60)"/></g><path d="M192 125 q4 -6 8 0 t8 0 t8 0 t8 0" stroke="#d9480f" stroke-width="1.5" fill="none"/>';
+const ANIMAL_PARTS=[{name:'Nucleus',x:130,y:95,desc:'Nucleus: controls the cell and contains genetic material.'},{name:'Cell membrane',x:263,y:60,desc:'Cell membrane: controls what goes in and out of the cell.'},{name:'Cytoplasm',x:65,y:85,desc:'Cytoplasm: jelly where chemical reactions happen.'},{name:'Mitochondria',x:210,y:125,desc:'Mitochondria: where respiration happens, transferring energy.'}];
+const plantSVG='<rect x="20" y="15" width="260" height="170" rx="10" fill="#d3f9d8" stroke="#2b8a3e" stroke-width="9"/><rect x="31" y="26" width="238" height="148" rx="6" fill="#ebfbee" stroke="#f08c00" stroke-width="2.5"/><rect x="110" y="48" width="122" height="102" rx="30" fill="#a5d8ff" stroke="#1971c2" stroke-width="3"/><circle cx="70" cy="60" r="20" fill="#b197fc" stroke="#5f3dc4" stroke-width="3"/><g fill="#40c057" stroke="#2b8a3e" stroke-width="2"><ellipse cx="60" cy="132" rx="12" ry="7"/><ellipse cx="85" cy="157" rx="12" ry="7"/><ellipse cx="252" cy="62" rx="7" ry="12"/><ellipse cx="252" cy="140" rx="7" ry="12"/></g><g fill="#ffa94d" stroke="#d9480f" stroke-width="2"><ellipse cx="205" cy="163" rx="13" ry="6"/></g>';
+const PLANT_PARTS=[{name:'Cell wall',x:150,y:15,desc:'Cell wall: surrounds the cell and provides support. Made of cellulose. Plant cells only.'},{name:'Cell membrane',x:130,y:174,desc:'Cell membrane: just inside the wall. Controls what goes in and out.'},{name:'Vacuole',x:171,y:99,desc:'Vacuole: contains cell sap and keeps the cell firm. Plant cells only.'},{name:'Nucleus',x:70,y:60,desc:'Nucleus: controls the cell and contains genetic material.'},{name:'Chloroplast',x:60,y:132,desc:'Chloroplast: where photosynthesis happens. Plant cells only.'},{name:'Cytoplasm',x:62,y:100,desc:'Cytoplasm: where chemical reactions happen.'},{name:'Mitochondria',x:205,y:163,desc:'Mitochondria: where respiration happens. Plants have them too!'}];
+lesson({id:'B2',t:'B',title:'Plant and animal cells',icon:'🌱',explore2:[{name:'Animal cell',svg:animalSVG,parts:ANIMAL_PARTS},{name:'Plant cell',svg:plantSVG,parts:PLANT_PARTS}],
+ points:['🐾🌱 <b>Both</b> plant and animal cells have: <b>nucleus</b>, <b>cell membrane</b>, <b>cytoplasm</b>, <b>mitochondria</b>.','🌱 Plant cells <b>also</b> have: <b>cell wall</b>, <b>vacuole</b>, <b>chloroplasts</b>.','🧠 Nucleus = control centre with genetic material. Membrane = the gatekeeper (in and out).','⚡ Mitochondria = respiration (energy). ☀️ Chloroplasts = photosynthesis.','🧱 Cell wall = support. 💧 Vacuole = cell sap, keeps the cell firm.'],
+ trick:'Parts in BOTH: "<b>M</b>y <b>C</b>at <b>N</b>eeds <b>C</b>uddles" (Mitochondria, Cell membrane, Nucleus, Cytoplasm). Plant extras: "<b>V</b>ery <b>C</b>ool <b>W</b>alls" (Vacuole, Chloroplasts, Wall).'});
+L('B2');
+mcq('B','Which part controls the cell and contains genetic material?','Nucleus',['Cytoplasm','Cell membrane','Vacuole'],'The nucleus is the control centre.');
+mcq('B','Where does respiration happen?','Mitochondria',['Nucleus','Chloroplasts','Vacuole'],'Mitochondria transfer energy by respiration.');
+mcq('B','Where does photosynthesis happen?','Chloroplasts',['Mitochondria','Nucleus','Cell membrane'],'Chloroplasts trap energy from the Sun.');
+mcq('B','Which part is found in plant cells but NOT animal cells?','Cell wall',['Nucleus','Cell membrane','Mitochondria'],'Plant extras: Very Cool Walls (vacuole, chloroplasts, wall).');
+mcq('B','What does the cell membrane do?','Controls what goes in and out of the cell',['Makes food','Transfers energy','Stores genetic material'],'It is the gatekeeper.');
+mcq('B','What does the vacuole do?','Contains cell sap and keeps the cell firm',['Controls the cell','Transfers energy','Makes the wall'],'Cell sap is a watery liquid.');
+mcq('B','What does the cell wall do?','Surrounds the cell and provides support',['Controls the cell','Makes food','Lets the cell swim'],'It is made of cellulose.');
+mcq('B','Where do chemical reactions happen in a cell?','Cytoplasm',['Cell wall','Vacuole','Cell membrane'],'The cytoplasm is jelly-like.');
+mcq('B','Which four parts do BOTH plant and animal cells have?','Nucleus, cell membrane, cytoplasm, mitochondria',['Cell wall, vacuole, chloroplasts, nucleus','Nucleus, chloroplasts, cytoplasm, cell wall','Vacuole, cytoplasm, mitochondria, cell wall'],'My Cat Needs Cuddles!');
+tf('B','Animal cells have a cell wall.',false,'Only plant cells have one.');
+tf('B','Plant cells have mitochondria.',true,'Plants respire too! Lots of people get this wrong.');
+tf('B','Animal cells have chloroplasts.',false,'Only plant cells photosynthesise.');
+gap('B','Mitochondria are where ___ happens.','respiration',['photosynthesis','diffusion','digestion'],'Respiration transfers energy.');
+sort('B','Is this part found in BOTH plant and animal cells, or in PLANT cells only?',['Both','Plant only'],[['Nucleus',0],['Cell wall',1],['Mitochondria',0],['Chloroplast',1],['Cell membrane',0],['Vacuole',1],['Cytoplasm',0]],'Both: My Cat Needs Cuddles. Plant only: Very Cool Walls.');
+DIAGRAMS.push({id:'animal',t:'B',l:'B2',prompt:'This is an ANIMAL cell. What is the part with the flashing red circle?',svg:animalSVG,parts:ANIMAL_PARTS});
+DIAGRAMS.push({id:'plant',t:'B',l:'B2',prompt:'This is a PLANT cell. What is the part with the flashing red circle?',svg:plantSVG,parts:PLANT_PARTS});
+
+const specSVG=`<svg viewBox="0 0 300 250" class="diagram">
+<g><path d="M20 35 L70 35 L70 25 L120 22 L120 30 L70 45 L20 45 Z" fill="#d8f5a2" stroke="#5c940d" stroke-width="2"/><circle cx="35" cy="40" r="4" fill="#7048e8"/>${txt(70,62,'Root hair cell',{fs:10})}</g>
+<g><rect x="175" y="10" width="34" height="58" rx="8" fill="#b2f2bb" stroke="#2b8a3e" stroke-width="2"/>${[0,1,2,3,4,5].map(i=>`<ellipse cx="${184+(i%2)*15}" cy="${20+Math.floor(i/2)*17}" rx="5" ry="3.5" fill="#2f9e44"/>`).join('')}${txt(250,40,'Leaf cell',{fs:10})}</g>
+<g><ellipse cx="60" cy="110" rx="30" ry="22" fill="#ff6b6b" stroke="#c92a2a" stroke-width="2"/><ellipse cx="60" cy="110" rx="13" ry="8" fill="#ff8787"/>${txt(60,148,'Red blood cell',{fs:10})}</g>
+<g><path d="M150 110 L270 110" stroke="#fab005" stroke-width="5"/><circle cx="150" cy="110" r="13" fill="#ffe066" stroke="#e67700" stroke-width="2"/><circle cx="150" cy="110" r="4" fill="#7048e8"/>${[[-18,-12],[-20,6],[-6,-20],[-6,18]].map(([a,b])=>`<line x1="150" y1="110" x2="${150+a}" y2="${110+b}" stroke="#fab005" stroke-width="3"/>`).join('')}${[[0,-10],[8,-6],[8,6],[0,10]].map(([a,b])=>`<line x1="270" y1="110" x2="${280+a}" y2="${110+b}" stroke="#fab005" stroke-width="3"/>`).join('')}${txt(210,135,'Nerve cell',{fs:10})}</g>
+<g><ellipse cx="40" cy="200" rx="13" ry="9" fill="#e5dbff" stroke="#7048e8" stroke-width="2"/><path d="M53 200 q15 -10 30 0 t30 0 t30 0" stroke="#7048e8" stroke-width="3" fill="none"/>${txt(85,228,'Sperm cell',{fs:10})}</g>
+<g><circle cx="230" cy="195" r="34" fill="#fff3bf" stroke="#f08c00" stroke-width="2"/><circle cx="230" cy="195" r="8" fill="#7048e8"/>${txt(230,244,'Egg cell',{fs:10})}</g></svg>`;
+lesson({id:'B3',t:'B',title:'Specialised cells',icon:'🦸',visual:specSVG,
+ points:['🦸 A <b>specialised cell</b> has a shape and structure that help it do a particular job.','🌱 <b>Root hair cell</b>: absorbs water and nutrients (minerals) from soil. Root hair = <b>large surface area</b>. <b>No chloroplasts</b> (no light underground).','🍃 <b>Leaf cell</b>: photosynthesis. Found at the top of leaves, <b>packed with chloroplasts</b>, thin with a large surface area to absorb more light.','🩸 <b>Red blood cell</b>: carries oxygen. Contains <b>haemoglobin</b> (joins to oxygen), <b>no nucleus</b> (more room), <b>disc shaped</b> (bigger surface area).','⚡ <b>Nerve cell</b>: carries electrical impulses around the body. <b>Long and thin</b> with connections at each end.','🏊 <b>Sperm cell</b>: carries male genetic material. <b>Streamlined head</b>, <b>long tail</b>, <b>lots of mitochondria</b> to transfer energy for swimming.','🥚 <b>Egg cell</b>: much bigger, with nutrients (fat stores) in its cytoplasm.'],
+ trick:'Job → feature: <b>Root</b> = Reach (big surface), <b>Red</b> = Room for oxygen (no nucleus), <b>Nerve</b> = Network wire (long), <b>Sperm</b> = Swimmer (tail + mitochondria).'});
+L('B3');
+mcq('B','What is a specialised cell?','A cell whose shape and structure help it do a particular job',['Any cell in a plant','A cell with no nucleus','A cell you can see with your eyes'],'From the school glossary.');
+mcq('B','Why does a root hair cell have a long "hair"?','To give a large surface area to absorb water and nutrients',['To swim','To carry oxygen','To catch light'],'More surface area = more water absorbed.');
+mcq('B','Why do root hair cells have no chloroplasts?','There is no light underground',['They are animal cells','They are too small','They don\'t need water'],'No light means no photosynthesis.');
+mcq('B','Why are leaf cells packed with chloroplasts?','To carry out lots of photosynthesis',['To swim faster','To absorb water from soil','To carry oxygen'],'They are near the top of the leaf to catch the light.');
+mcq('B','Why does a red blood cell have no nucleus?','To have more room to carry oxygen',['So it can swim','So it can make food','To be stronger'],'It is full of haemoglobin, which joins to oxygen.');
+mcq('B','What substance in red blood cells joins to oxygen?','Haemoglobin',['Chlorophyll','Cellulose','Cell sap'],'Haemoglobin makes blood red.');
+mcq('B','How is a nerve cell adapted to its job?','It is long and thin with connections at each end',['It has a tail','It has chloroplasts','It has no nucleus'],'It carries electrical impulses around the body.');
+mcq('B','Why does a sperm cell have lots of mitochondria?','To transfer energy so the tail can swim',['To make food','To carry oxygen','To absorb water'],'Mitochondria = respiration = energy.');
+mcq('B','Which specialised cell carries electrical impulses around the body?','Nerve cell',['Red blood cell','Sperm cell','Root hair cell'],'Also called a neurone.');
+mcq('B','Which cell has a streamlined head and a long tail?','Sperm cell',['Egg cell','Nerve cell','Leaf cell'],'It swims to the egg.');
+order('B','Put these in order from SMALLEST to LARGEST.',['Mitochondrion','Sperm cell','Egg cell','Embryo'],'A mitochondrion is inside a cell. An egg is much bigger than a sperm. An embryo is made of many cells.');
+sort('B','Is this a specialised PLANT cell or ANIMAL cell?',['Plant','Animal'],[['Root hair cell',0],['Red blood cell',1],['Leaf cell',0],['Nerve cell',1],['Sperm cell',1]],'Root hair and leaf cells are plant cells.');
+
+lesson({id:'B4',t:'B',title:'Movement of substances',icon:'↔️',widget:'diffusion',
+ visual:`<svg viewBox="0 0 300 150" class="diagram"><rect x="5" y="20" width="110" height="110" rx="10" fill="#ffe3e3" stroke="#fa5252" stroke-width="3"/>${txt(60,40,'BLOOD',{fs:12,c:'#c92a2a'})}<ellipse cx="225" cy="75" rx="70" ry="55" fill="#fff0f6" stroke="#d6336c" stroke-width="4"/>${txt(225,40,'BODY CELL',{fs:12,c:'#a61e4d'})}${arrow(110,65,170,65,'#1971c2',5)}${txt(140,57,'oxygen',{fs:10})}${arrow(110,90,170,90,'#e67700',5)}${txt(140,104,'glucose',{fs:10})}${arrow(170,120,110,120,'#495057',5)}${txt(140,140,'carbon dioxide',{fs:10})}</svg>`,
+ points:['↔️ Substances move into and out of cells by <b>diffusion</b>: particles spread from <b>high concentration</b> to <b>low concentration</b>.','🔢 <b>Concentration</b> = the number of particles of a substance in a given volume.','➡️ <b>Glucose</b> and <b>oxygen</b> move from the blood <b>into</b> cells (needed for respiration).','⬅️ <b>Carbon dioxide</b> moves <b>out of</b> cells into the blood.','💧 Water diffuses into plants through root hair cells. The diffusion of water is called <b>osmosis</b>.','🥀 Plants <b>wilt</b> without water: the vacuole shrinks, cells go floppy, and the plant can\'t stand upright.'],
+ trick:'Into cells: <b>G</b>lucose + <b>O</b>xygen... they <b>GO</b> in! Carbon dioxide is the waste that comes out.'});
+L('B4');
+mcq('B','How do substances move into and out of cells?','By diffusion',['By photosynthesis','By condensation','By magnetism'],'High concentration → low concentration.');
+mcq('B','Name two substances that move INTO a body cell.','Glucose and oxygen',['Carbon dioxide and water','Blood and bones','Chlorophyll and cellulose'],'Both are needed for respiration. GO in!');
+mcq('B','Which substance moves OUT of a body cell?','Carbon dioxide',['Oxygen','Glucose','Haemoglobin'],'It is a waste product of respiration.');
+mcq('B','What does concentration mean?','The number of particles of a substance in a given volume',['How hard you are thinking','The size of a cell','The colour of a liquid'],'From the school glossary.');
+mcq('B','Why do plants wilt?','Without enough water the vacuole shrinks and the cells go floppy',['They get too much light','Their cell walls melt','Their chloroplasts fall out'],'A full vacuole pushes on the cell wall and keeps the plant upright.');
+mcq('B','In diffusion, particles move from...','High concentration to low concentration',['Low concentration to high concentration','Small cells to big cells','Cold places only'],'They spread out from where there are lots to where there are few.');
+tf('B','Oxygen moves from the blood into cells by diffusion.',true,'Lots of oxygen in blood, less in the cell.');
+gap('B','The diffusion of water is called ___.','osmosis',['respiration','condensation','photosynthesis'],'Water enters root hair cells by osmosis.');
+
+const amoebaSVG='<path d="M60 40 Q110 20 140 50 Q175 55 160 95 Q170 140 120 135 Q90 160 60 130 Q20 120 35 85 Q15 55 60 40 Z" fill="#e3fafc" stroke="#0c8599" stroke-width="3"/><path d="M160 95 Q190 92 195 105 Q185 118 165 112" fill="#e3fafc" stroke="#0c8599" stroke-width="3"/><circle cx="95" cy="85" r="18" fill="#b197fc" stroke="#5f3dc4" stroke-width="2"/><circle cx="130" cy="110" r="10" fill="#ffe066" stroke="#e67700" stroke-width="2"/><circle cx="60" cy="110" r="9" fill="#a5d8ff" stroke="#1971c2" stroke-width="2"/>';
+const AMOEBA_PARTS=[{name:'Nucleus',x:95,y:85,desc:'The nucleus controls growth and reproduction.'},{name:'Pseudopod',x:185,y:104,desc:'A pseudopod ("false foot"): the amoeba moves by pushing out part of its body.'},{name:'Food vacuole',x:130,y:110,desc:'Food vacuoles hold the food the amoeba has engulfed (bacteria, algae).'},{name:'Contractile vacuole',x:60,y:110,desc:'The contractile vacuole removes water and waste.'},{name:'Cell membrane',x:100,y:28,desc:'The cell membrane surrounds the amoeba.'}];
+const euglenaSVG='<path d="M60 100 Q60 55 150 50 Q230 55 240 100 Q230 145 150 150 Q60 145 60 100 Z" fill="#ebfbee" stroke="#2b8a3e" stroke-width="3"/><path d="M240 100 Q260 80 275 95 Q285 110 295 90" stroke="#2b8a3e" stroke-width="3" fill="none"/><circle cx="215" cy="85" r="6" fill="#fa5252"/><circle cx="130" cy="100" r="16" fill="#b197fc" stroke="#5f3dc4" stroke-width="2"/><g fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"><ellipse cx="95" cy="80" rx="10" ry="5"/><ellipse cx="170" cy="125" rx="10" ry="5"/><ellipse cx="100" cy="125" rx="10" ry="5"/></g><circle cx="190" cy="105" r="8" fill="#a5d8ff" stroke="#1971c2" stroke-width="2"/>';
+const EUGLENA_PARTS=[{name:'Flagellum',x:280,y:98,desc:'The flagellum is a tail-like structure that lets the euglena move towards light.'},{name:'Eye spot',x:215,y:85,desc:'The eye spot detects light.'},{name:'Chloroplast',x:95,y:80,desc:'Chloroplasts let the euglena make its own food by photosynthesis.'},{name:'Nucleus',x:130,y:100,desc:'The nucleus controls the cell.'},{name:'Contractile vacuole',x:190,y:105,desc:'The contractile vacuole removes water and waste.'}];
+lesson({id:'B5',t:'B',title:'Unicellular organisms',icon:'🦠',explore2:[{name:'Amoeba',svg:amoebaSVG,parts:AMOEBA_PARTS},{name:'Euglena',svg:euglenaSVG,parts:EUGLENA_PARTS}],
+ points:['🦠 A <b>unicellular</b> organism is made of just <b>one cell</b>, which does every life process.','🫧 <b>Amoeba</b>: no fixed shape. Moves by pushing out a <b>pseudopod</b> and the rest follows. Eats bacteria, algae and plant cells by <b>engulfing</b> them into <b>food vacuoles</b>. <b>Contractile vacuole</b> removes water and waste.','✂️ Amoebas reproduce by splitting in half: <b>binary fission</b>.','🟢 <b>Euglena</b>: lives in fresh water. Has <b>chloroplasts</b> so it makes its own food by photosynthesis. <b>Eye spot</b> detects light. <b>Flagellum</b> moves it towards the light.','🤝 Both have a nucleus, cytoplasm, cell membrane and a contractile vacuole.'],
+ trick:'<b>E</b>uglena has an <b>E</b>ye spot and acts like a plant (chloroplasts). <b>A</b>moeba is an <b>A</b>wesome blob that engulfs its food.'});
+L('B5');
+mcq('B','What does unicellular mean?','Made of just one cell',['Made of many cells','Has no cells','Lives only in water'],'Uni = one.');
+mcq('B','How does an amoeba move?','It pushes out part of its body (a pseudopod) and the rest follows',['It swims with a flagellum','It rolls','It doesn\'t move'],'Pseudopod means "false foot".');
+mcq('B','How does an amoeba feed?','It engulfs bacteria, algae and plant cells',['By photosynthesis','Through its roots','It doesn\'t need food'],'The food ends up in a food vacuole.');
+mcq('B','How does an amoeba reproduce?','By splitting in half (binary fission)',['By laying eggs','By making seeds','By growing flowers'],'One cell becomes two daughter cells.');
+mcq('B','Why can a euglena make its own food?','It has chloroplasts',['It has a pseudopod','It has a big vacuole','It has no nucleus'],'It photosynthesises like a plant.');
+mcq('B','What does the eye spot in a euglena do?','Detects light',['Digests food','Removes water','Controls the cell'],'Then its flagellum moves it towards the light.');
+mcq('B','What is the job of the contractile vacuole?','Removes water and waste',['Makes food','Detects light','Helps it swim'],'Both amoeba and euglena have one.');
+mcq('B','What does a euglena use its flagellum for?','To move towards the light',['To catch prey','To detect light','To store water'],'More light = more photosynthesis = more food.');
+tf('B','A euglena can photosynthesise.',true,'It has chloroplasts.');
+tf('B','An amoeba has a fixed shape.',false,'It has no fixed shape.');
+sort('B','Does this belong to an AMOEBA or a EUGLENA?',['Amoeba','Euglena'],[['Pseudopod',0],['Flagellum',1],['Eye spot',1],['Engulfs food',0],['Chloroplasts',1],['Food vacuole',0]],'Euglena = eye spot + chloroplasts + flagellum. Amoeba = blob with pseudopods.');
+DIAGRAMS.push({id:'amoeba',t:'B',l:'B5',prompt:'This is an AMOEBA. What is the part with the flashing red circle?',svg:amoebaSVG,parts:AMOEBA_PARTS});
+DIAGRAMS.push({id:'euglena',t:'B',l:'B5',prompt:'This is a EUGLENA. What is the part with the flashing red circle?',svg:euglenaSVG,parts:EUGLENA_PARTS});
+
+/* ================= P1.1 FORCES ================= */
+GLOSSARY.P=[
+ ['newton (N)','The unit of force, symbol N.'],
+ ['newtonmeter','A piece of equipment used to measure weight (force) in newtons.'],
+ ['contact force','A force that acts when an object is in contact with a surface, air or water.'],
+ ['non-contact force','A magnetic, electrostatic or gravitational force that acts between objects not in contact.'],
+ ['interaction pair','Two forces on two interacting objects that are the same size but in opposite directions.'],
+ ['deform','To change shape.'],
+ ['compress','To squash into a smaller space.'],
+ ['tension','A stretching force.'],
+ ['extension','The amount by which an object gets longer when a force is applied.'],
+ ["Hooke's Law",'If you double the force on an object the extension will double.'],
+ ['elastic limit','The point beyond which a spring will not return to its original length.'],
+ ['reaction','The support force provided by a solid surface like a floor.'],
+ ['friction','The force that resists movement because of contact between surfaces.'],
+ ['lubrication','A substance that reduces friction between surfaces when they rub together.'],
+ ['drag force','A force on an object moving through air or water that slows it down.'],
+ ['streamlined','Shaped to reduce resistance to motion from air or water.'],
+ ['field','A region where something feels a force.'],
+ ['gravity','A non-contact force that acts between two masses.'],
+ ['mass','The amount of matter (stuff) a thing is made of. Measured in kg.'],
+ ['weight','The force of the Earth on an object due to its mass. Measured in N.'],
+ ['balanced','Forces that are the same size but act in opposite directions.'],
+ ['unbalanced','Opposing forces on an object that are unequal.'],
+ ['equilibrium','Balanced.'],
+ ['resistive forces','Any forces that act to slow down a moving object.']
+];
+lesson({id:'P1',t:'P',title:'Introduction to forces',icon:'💪',
+ visual:`<svg viewBox="0 0 300 150" class="diagram"><circle cx="105" cy="45" r="14" fill="#ffd8a8" stroke="#495057" stroke-width="2"/><rect x="92" y="60" width="26" height="45" rx="10" fill="#4dabf7"/><circle cx="195" cy="45" r="14" fill="#ffd8a8" stroke="#495057" stroke-width="2"/><rect x="182" y="60" width="26" height="45" rx="10" fill="#f783ac"/><line x1="118" y1="75" x2="150" y2="75" stroke="#495057" stroke-width="5"/><line x1="182" y1="75" x2="150" y2="75" stroke="#495057" stroke-width="5"/>${arrow(160,120,250,120,'#e8590c')}${txt(205,140,'Sam pushes Sophie',{fs:10})}${arrow(140,120,50,120,'#1971c2')}${txt(95,140,'Sophie pushes Sam',{fs:10})}${txt(105,22,'Sam',{fs:11})}${txt(195,22,'Sophie',{fs:11})}</svg>`,
+ points:['💪 A force is a <b>push</b> or a <b>pull</b>. Measured in <b>newtons (N)</b> using a <b>newtonmeter</b>.','🔄 Forces can change an object\'s <b>speed</b>, its <b>direction</b>, or its <b>shape</b>.','🤝 <b>Contact forces</b> act when objects touch: friction, air resistance, water resistance, reaction (support) force, upthrust.','🧲 <b>Non-contact forces</b> act at a distance: <b>gravity</b>, <b>magnetic</b>, <b>electrostatic</b>.','👫 Forces always come in pairs: <b>interaction pairs</b>. Same size, opposite directions, acting on the two different objects. A book pushes down on a table, the table pushes up on the book.'],
+ trick:'Non-contact = <b>G-M-E</b>: "<b>G</b>ive <b>M</b>e <b>E</b>nergy!" (Gravity, Magnetic, Electrostatic)'});
+L('P1');
+mcq('P','What is the unit of force?','Newton (N)',['Kilogram (kg)','Metre (m)','Degree (°C)'],'Named after Isaac Newton.');
+mcq('P','What equipment measures force?','Newtonmeter',['Thermometer','Ruler','Microscope'],'It has a spring inside that stretches.');
+mcq('P','Which is a non-contact force?','Gravity',['Friction','Air resistance','Upthrust'],'Gravity, magnetic and electrostatic forces act at a distance.');
+mcq('P','Which is a contact force?','Friction',['Gravity','Magnetic force','Electrostatic force'],'Friction needs surfaces touching.');
+mcq('P','A balloon rubbed on a jumper attracts hair. What force is this?','Electrostatic force',['Friction','Upthrust','Gravity'],'It is a non-contact force between charged objects.');
+mcq('P','Which of these can a force NOT do?','Change an object\'s mass',['Change its speed','Change its direction','Change its shape'],'Forces change speed, direction and shape. Mass stays the same.');
+mcq('P','A footballer\'s boot pushes on a football. What is the other force in the interaction pair?','The football pushes on the boot',['Gravity pulls the ball down','The goal pushes the ball','The boot pulls the ball'],'Same size, opposite direction, on the other object.');
+mcq('P','A diver pushes down on a diving board. What is the interaction pair force?','The diving board pushes up on the diver',['The water pushes the diver','Gravity pulls the board','The diver pulls the board'],'From the school DIRT sheet.');
+mcq('P','What is true about the two forces in an interaction pair?','Same size, opposite directions, on different objects',['Different sizes, same direction','Both act on the same object','One is always bigger'],'From the school glossary.');
+tf('P','Gravity is a non-contact force.',true,'It acts across space.');
+sort('P','Contact force or non-contact force?',['Contact','Non-contact'],[['Friction',0],['Gravity',1],['Air resistance',0],['Magnetic force',1],['Upthrust',0],['Electrostatic force',1],['Reaction force',0],['Water resistance',0]],'Non-contact = Gravity, Magnetic, Electrostatic (Give Me Energy).');
+
+lesson({id:'P2',t:'P',title:'Squashing and stretching',icon:'🌀',widget:'spring',
+ points:['🌀 Forces can <b>deform</b> objects (change their shape): <b>compress</b> (squash) or <b>stretch</b>.','📏 <b>Extension</b> = how much longer it gets. <b>Extension = stretched length − original length.</b>','➗ <b>Hooke\'s Law</b>: double the force → the extension doubles. A force–extension graph is a straight (<b>linear</b>) line.','🛑 Past the <b>elastic limit</b>, the spring won\'t go back to its original length.','🪢 <b>Tension</b> is the stretching force that pulls a spring back.','🏠 <b>Reaction force</b>: when you stand on the floor, your weight compresses the bonds between the floor\'s particles. They push back and support you.'],
+ trick:'"<b>Double the pull, double the stretch</b>" ...until you hit the elastic limit!'});
+L('P2');
+mcq('P','What does Hooke\'s Law say?','If you double the force, the extension doubles',['Springs always break at 10 N','More force means less extension','Springs never stretch'],'Force and extension are proportional (a straight line graph).');
+mcq('P','What happens if a spring is stretched past its elastic limit?','It won\'t return to its original length',['It goes back to normal','It gets shorter','It gets stronger'],'It is permanently stretched.');
+mcq('P','What does "deform" mean?','To change shape',['To move faster','To get heavier','To float'],'Squashing or stretching deforms things.');
+mcq('P','How does the floor push you up?','Your weight compresses the bonds between particles in the floor, and they push back',['The floor is magnetic','Air comes out of the floor','Gravity pushes up from the floor'],'This support force is the reaction force.');
+mcq('P','What is tension?','A stretching force',['A squashing force','A non-contact force','A type of friction'],'From the school glossary.');
+mcq('P','What shape is a force–extension graph for a spring that obeys Hooke\'s Law?','A straight line (linear)',['A curve going down','A flat line','A zig-zag'],'Linear means a straight line through zero.');
+tf('P','A chair deforms slightly when you sit on it.',true,'Even solid objects deform a tiny bit. That is how they provide a support force.');
+calc('P','A spring is 10 cm long. When stretched it is 14 cm long. What is the extension?',4,'cm','14 − 10 = 4 cm');
+calc('P','A spring stretches 2 cm with a 1 N force. How far will it stretch with 2 N? (Hooke\'s Law)',4,'cm','Double the force, double the extension: 4 cm.');
+calc('P','A spring stretches 3 cm with a 2 N force. How far will it stretch with 4 N?',6,'cm','Double the force (2 N → 4 N), double the extension (3 cm → 6 cm).');
+calc('P','A spring stretches 5 cm with 10 N. What is the extension with 5 N?',2.5,'cm','Half the force, half the extension: 2.5 cm.');
+
+lesson({id:'P3',t:'P',title:'Drag forces and friction',icon:'🛷',
+ visual:`<svg viewBox="0 0 300 170" class="diagram"><path d="M10 70 L30 60 L45 72 L60 58 L80 70 L95 60 L110 72 L130 60 L145 70" stroke="#e8590c" stroke-width="4" fill="#ffd8a8"/><path d="M10 80 L25 90 L45 78 L60 92 L80 80 L95 92 L112 80 L130 90 L145 80 L145 110 L10 110 Z" fill="#ced4da" stroke="#495057" stroke-width="3"/>${txt(78,128,'zoomed in: ALL surfaces are rough',{fs:9})}${txt(78,45,'friction',{fs:12,c:'#e8590c'})}<rect x="160" y="20" width="135" height="60" fill="#f1f3f5" stroke="#adb5bd"/>${[[175,35],[215,68],[260,30],[280,65],[195,72]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#74c0fc"/>`).join('')}<ellipse cx="230" cy="50" rx="18" ry="10" fill="#495057"/>${txt(228,95,'gas: few particles in the way',{fs:9})}<rect x="160" y="105" width="135" height="60" fill="#d0ebff" stroke="#adb5bd"/>${[0,1,2,3,4,5,6].map(c=>[0,1,2].map(r=>`<circle cx="${170+c*19}" cy="${117+r*19}" r="5" fill="#1971c2"/>`).join('')).join('')}<ellipse cx="230" cy="136" rx="18" ry="10" fill="#495057"/>${txt(228,163,'liquid: MORE particles = more drag',{fs:9})}</svg>`,
+ points:['🛷 <b>Friction</b> is a contact force when two objects move against each other. It happens because all surfaces are a bit <b>rough</b>, even ones that look smooth.','🛢️ <b>Lubrication</b> (oil or grease) reduces friction.','👟 Friction is often useful: you need it to <b>walk</b>, and <b>bike brakes</b> need it to work.','💨 <b>Drag forces</b> = <b>air resistance</b> and <b>water resistance</b>. A moving object has to push the air or water particles out of the way.','💧 Drag is bigger in water than air: liquid particles are closer together, so there are more to push out of the way.','🐟 <b>Streamlined</b> shapes reduce drag. 🪂 Drag is useful for slowing down, like a parachute.','🧪 Friction experiment: <b>independent variable</b> = the surface you change; <b>dependent variable</b> = the force you measure with a newtonmeter; <b>control variables</b> = things kept the same (same block, same mass).'],
+ trick:'Variables: <b>I</b> change it (<b>I</b>ndependent), <b>D</b>ata I measure (<b>D</b>ependent), <b>C</b>onstant things (<b>C</b>ontrol).'});
+L('P3');
+mcq('P','Why does friction happen?','All surfaces have some roughness',['Surfaces are magnetic','Gravity pulls them together','Air gets trapped'],'Even smooth-looking surfaces are bumpy close up.');
+mcq('P','How can friction be reduced?','Add lubrication, like oil',['Add sand','Make surfaces rougher','Press harder'],'Lubricants help surfaces slide.');
+mcq('P','Which is an example of USEFUL friction?','Bike brakes slowing you down',['A squeaky door hinge','Parts wearing out in an engine','Your sledge slowing when you want speed'],'You also need friction to walk.');
+mcq('P','Why is there a drag force on an object moving through air?','It has to push the air particles out of the way',['Air is magnetic','The object gets heavier','Gravity pushes it back'],'Pushing particles aside slows it down.');
+mcq('P','Is it easier for an object to move through a liquid or a gas?','Gas',['Liquid','They are the same','Neither'],'Liquid particles are closer together, so there are more to push out of the way.');
+mcq('P','Why are racing cars and fish streamlined?','To reduce drag',['To increase friction','To be heavier','To increase drag'],'Air or water flows past more easily.');
+mcq('P','A bird dives into a lake to catch a fish. What does water resistance do?','Slows the bird down',['Speeds the bird up','Pulls the bird down','Nothing at all'],'Water resistance is a drag force acting against the motion.');
+mcq('P','A skydiver opens their parachute. What happens?','Air resistance increases, so they slow down',['Their weight increases','Air resistance decreases','Gravity stops'],'Drag is useful for slowing down.');
+mcq('P','Which direction does friction act?','Opposite to the direction of motion',['Same direction as the motion','Always up','Always down'],'It resists movement.');
+mcq('P','In a friction experiment you test different surfaces. What is the independent variable?','The type of surface',['The force measured','The mass of the block','The newtonmeter'],'The independent variable is the thing you change.');
+mcq('P','In the friction experiment, what is the dependent variable?','The force needed to pull the block',['The type of surface','The block','The room temperature'],'The dependent variable is the thing you measure.');
+mcq('P','Why should you use the same block on every surface?','It is a control variable, to make it a fair test',['To save money','Because it is heavier','It doesn\'t matter'],'Control variables are kept the same.');
+tf('P','Air resistance and water resistance are both drag forces.',true,'They both slow moving objects.');
+tf('P','A ball rolling on a bench slows down because the forces on it are balanced.',false,'Friction makes the forces unbalanced, so it slows down.');
+gap('P','A smooth shape that reduces drag is called ___.','streamlined',['rough','elastic','balanced'],'Fish, birds and fast cars are streamlined.');
+
+lesson({id:'P4',t:'P',title:'Forces at a distance',icon:'🪐',widget:'planets',
+ points:['🧲 A <b>field</b> is a region where something feels a force: masses in a <b>gravitational</b> field, magnetic materials (like iron) in a <b>magnetic</b> field, charged objects in an <b>electrostatic</b> field.','📉 The further you get from the mass, magnet or charge, the <b>weaker</b> the field.','⚖️ <b>Mass</b> = amount of stuff, in <b>kg</b>. It is the same everywhere.','⬇️ <b>Weight</b> = force of gravity on you, in <b>N</b>. <b>Weight (N) = mass (kg) × gravitational field strength (N/kg)</b>.','🌍 g on Earth is about <b>10 N/kg</b>. On the Moon it is about one sixth of that, so you weigh less (and jump higher!).','🚀 Fly away from Earth and your weight goes down (the field is weaker), but your mass stays the same.'],
+ trick:'<b>M</b>ass = <b>M</b>atter, never changes. <b>W</b>eight <b>W</b>anders: it changes from planet to planet. <b>W = m × g</b>: "<b>W</b>ow, <b>m</b>y <b>g</b>ravity!"'});
+L('P4');
+mcq('P','What is a field?','A region where something feels a force',['A large grassy area','A type of contact force','The unit of force'],'Gravitational, magnetic and electrostatic fields.');
+mcq('P','What happens to a field as you move further away?','It gets weaker',['It gets stronger','It stays the same','It turns into friction'],'True for gravity, magnets and charges.');
+mcq('P','What is mass measured in?','Kilograms (kg)',['Newtons (N)','Metres (m)','N/kg'],'Mass is the amount of stuff.');
+mcq('P','What is weight measured in?','Newtons (N)',['Kilograms (kg)','Grams (g)','Litres'],'Weight is a force.');
+mcq('P','Which equation is correct?','Weight = mass × gravitational field strength',['Weight = mass + gravitational field strength','Mass = weight × g','Weight = mass ÷ g'],'W = m × g');
+mcq('P','What is the gravitational field strength on Earth?','About 10 N/kg',['1 N/kg','100 N/kg','0 N/kg'],'Each kilogram is pulled down with about 10 N.');
+mcq('P','An astronaut goes to the Moon. What happens to their mass?','It stays the same',['It goes down','It goes up','It becomes zero'],'Mass never changes. Weight does.');
+mcq('P','An astronaut goes to the Moon. What happens to their weight?','It goes down',['It stays the same','It goes up','It becomes zero'],'g on the Moon is about one sixth of Earth\'s.');
+mcq('P','Why is your weight different on different planets?','The gravitational field strength is different',['Your mass changes','Your height changes','The air is different'],'Weight = mass × g, and g is different on each planet.');
+mcq('P','A rocket flies away from Earth. What happens to the astronaut\'s weight?','It gets less, because the gravitational field gets weaker',['It gets bigger','It stays exactly the same','Their mass changes instead'],'Their mass stays the same.');
+tf('P','Mass and weight are the same thing.',false,'Mass = stuff (kg). Weight = force of gravity (N).');
+calc('P','What is the weight of a 50 kg person on Earth? (g = 10 N/kg)',500,'N','50 × 10 = 500 N (the textbook example)');
+calc('P','What is the weight of a 5 kg bag on Earth? (g = 10 N/kg)',50,'N','5 × 10 = 50 N');
+calc('P','An object weighs 30 N on Earth. What is its mass? (g = 10 N/kg)',3,'kg','30 ÷ 10 = 3 kg');
+calc('P','What does a 10 kg rock weigh on the Moon? (g = 1.6 N/kg)',16,'N','10 × 1.6 = 16 N');
+calc('P','What is the weight of a 2 kg cat on Earth? (g = 10 N/kg)',20,'N','2 × 10 = 20 N');
+
+lesson({id:'P5',t:'P',title:'Balanced and unbalanced',icon:'⚖️',widget:'tug',
+ points:['⚖️ <b>Balanced</b> forces: the same size, opposite directions. They cancel out and the object is in <b>equilibrium</b>.','🛑 Balanced forces: a still object stays still; a moving object keeps the <b>same speed and direction</b>.','🚀 <b>Unbalanced</b> forces: the object speeds up, slows down, or changes direction.','📏 The bigger the difference between the forces, the quicker the speed changes.','🧮 <b>Resultant force</b>: same direction → add. Opposite directions → subtract.','🪑 All stationary objects are in equilibrium: a support force balances their weight (a girl on a chair, a picture on a wall, a mass hanging still on a spring).'],
+ trick:'<b>B</b>alanced = <b>B</b>oring (nothing changes). <b>U</b>nbalanced = <b>U</b>pdate: speed or direction changes!'});
+L('P5');
+mcq('P','What does it mean if forces are balanced?','They are the same size but act in opposite directions',['They are different sizes','They all point the same way','There are no forces'],'They cancel out.');
+mcq('P','What is equilibrium?','When the forces on an object are balanced',['When an object speeds up','When an object is very heavy','A type of friction'],'Glossary: equilibrium = balanced.');
+mcq('P','A car moves with balanced forces on it. What happens?','It keeps moving at the same speed in the same direction',['It speeds up','It stops','It turns around'],'Balanced forces do not change motion.');
+mcq('P','When does a car speed up?','When the driving force is bigger than the resistive forces',['When forces are balanced','When the resistive force is bigger','When there are no forces'],'The resultant force is forwards.');
+mcq('P','A driver brakes, so the resistive force becomes bigger than the driving force. What happens?','The car slows down',['The car speeds up','The car keeps the same speed','The car floats'],'The resultant force is backwards.');
+mcq('P','Which of these is NOT in equilibrium?','A car accelerating',['A girl sitting on a chair','A picture hanging on a wall','A mass hanging still from a spring'],'Accelerating means the forces are unbalanced.');
+mcq('P','A book rests on a table. Which two forces are balanced?','Its weight and the support (reaction) force',['Friction and air resistance','Gravity and magnetism','Upthrust and drag'],'Draw them as equal arrows, down and up.');
+mcq('P','What does the length of a force arrow show?','The size of the force',['How long the force lasts','The mass of the object','The colour of the force'],'Longer arrow = bigger force.');
+tf('P','If the forces on an object are balanced, it must be still.',false,'It could be moving at a steady speed in a straight line.');
+tf('P','Unbalanced forces can change the direction an object moves.',true,'Like friction making a motorbike turn a corner.');
+calc('P','A box is pushed right with 10 N and pulled left with 4 N. What is the resultant force?',6,'N','Opposite directions: subtract. 10 − 4 = 6 N right.');
+calc('P','Tug of war: 25 N left and 25 N right. What is the resultant force?',0,'N','25 − 25 = 0 N. Balanced!');
+calc('P','Two people push a car the same way with 50 N and 30 N. What is the resultant force?',80,'N','Same direction: add. 50 + 30 = 80 N.');
+calc('P','An object has 2 N pulling one way and 6 N pulling the other way. What is the resultant force?',4,'N','6 − 2 = 4 N (from the knowledge organiser picture).');
+sort('P','Balanced or unbalanced forces?',['Balanced','Unbalanced'],[['A car speeding up',1],['A book resting on a table',0],['A car moving at a steady speed',0],['A ball slowing down as it rolls',1],['A skydiver falling at a steady speed',0],['A rocket blasting off',1]],'Steady (or still) = balanced. Changing speed or direction = unbalanced.');
+DIAGRAMS.push({id:'car',t:'P',l:'P5',prompt:'Which force does the arrow with the flashing red circle show?',
+ svg:'<line x1="0" y1="138" x2="300" y2="138" stroke="#868e96" stroke-width="3"/><path d="M100 120 L100 95 Q102 85 115 84 L130 66 L172 66 L188 84 L200 88 L200 120 Z" fill="#4dabf7" stroke="#1864ab" stroke-width="3"/><rect x="134" y="71" width="16" height="12" fill="#e7f5ff"/><rect x="154" y="71" width="17" height="12" fill="#e7f5ff"/><circle cx="125" cy="124" r="13" fill="#343a40"/><circle cx="178" cy="124" r="13" fill="#343a40"/>'+arrow(202,103,285,103,'#2f9e44')+arrow(98,103,20,103,'#e8590c')+arrow(150,118,150,195,'#7048e8')+arrow(150,66,150,8,'#1971c2'),
+ parts:[{name:'Driving force',x:258,y:103,desc:'The driving force pushes the car forwards.'},{name:'Air resistance',x:42,y:103,desc:'Air resistance acts backwards, against the motion.'},{name:'Weight',x:150,y:178,desc:'Weight is gravity pulling the car down.'},{name:'Reaction force',x:150,y:24,desc:'The road pushes up on the car with a reaction (support) force.'}]});
+DIAGRAMS.push({id:'boat',t:'P',l:'P3',prompt:'Which force does the arrow with the flashing red circle show?',
+ svg:'<rect x="0" y="120" width="300" height="80" fill="#a5d8ff"/><path d="M95 105 L205 105 L190 135 L110 135 Z" fill="#e8590c" stroke="#a63c06" stroke-width="3"/><line x1="150" y1="105" x2="150" y2="55" stroke="#495057" stroke-width="3"/><polygon points="152,58 152,100 185,100" fill="#fff" stroke="#495057" stroke-width="2"/>'+arrow(207,118,285,118,'#2f9e44')+arrow(93,118,20,118,'#e64980')+arrow(140,135,140,197,'#7048e8')+arrow(120,105,120,40,'#1971c2'),
+ parts:[{name:'Driving force',x:262,y:118,desc:'The driving force from the sail or engine pushes the boat forwards.'},{name:'Water resistance',x:42,y:118,desc:'Water resistance (a drag force) acts against the motion.'},{name:'Weight',x:140,y:180,desc:'Weight is gravity pulling the boat down.'},{name:'Upthrust',x:120,y:55,desc:'Upthrust from the water pushes the boat up. It is a support force.'}]});
+
+</script>
+<script>
+/* ===================== GAME ENGINE v2 ===================== */
+const TOPICS={
+ C:{code:'C1.1',name:'Particles',full:'Particles and their behaviour',col:'#339af0',dark:'#1864ab',light:'#a5d8ff',bg:'linear-gradient(160deg,#1c7ed6,#1864ab)',crit:['Fizzlet','Vaporex','Plasmora'],boss:'The Evaporator'},
+ B:{code:'B1.1',name:'Cells',full:'Cells',col:'#51cf66',dark:'#2b8a3e',light:'#b2f2bb',bg:'linear-gradient(160deg,#37b24d,#2b8a3e)',crit:['Cellie','Mitozoa','Cytorex'],boss:'Germ Overlord'},
+ P:{code:'P1.1',name:'Forces',full:'Forces',col:'#ff922b',dark:'#d9480f',light:'#ffd8a8',bg:'linear-gradient(160deg,#f76707,#d9480f)',crit:['Nudgel','Thrustor','Gravitar'],boss:'Gravity Golem'}
+};
+const STAGE_XP=[0,150,450];
+const ROUND_LEN=8, BOSS_HITS=8, BOSS_LIVES=3, DAILY_GOAL=2;
+const TEST_START=new Date(2026,11,8), TEST_END=new Date(2026,11,16);
+
+const counters={C:0,B:0,P:0};
+BANK.forEach(q=>{q.id=q.t+(++counters[q.t])});
+DIAGRAMS.forEach(d=>d.parts.forEach(p=>BANK.push({id:'L_'+d.id+'_'+p.name,t:d.t,l:d.l,type:'label',d:d.id,part:p.name,e:p.desc})));
+const DIA=Object.fromEntries(DIAGRAMS.map(d=>[d.id,d]));
+const LES=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+
+/* ---------- save data ---------- */
+const KEY='labLegends_v1';
+const fresh=()=>({name:'Thomas',xp:0,txp:{C:0,B:0,P:0},q:{},badges:{},streak:0,lastDay:null,daily:{date:null,rounds:0},
+  stats:{correct:0,calc:0,flips:0,rounds:0},bossWins:{},bestCombo:0,sound:true,lessons:{},hist:[],xpDays:{},explored:{}});
+let S;
+try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=fresh()}
+['lessons','explored','xpDays'].forEach(k=>{if(!S[k]||typeof S[k]!=='object')S[k]={}});if(!Array.isArray(S.hist))S.hist=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dayStr=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const today=()=>dayStr();
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dayStr(d)};
+function addXP(n,t){S.xp+=n;if(t)S.txp[t]+=n;S.xpDays[today()]=(S.xpDays[today()]||0)+n}
+function logHist(kind,title,score,xp){S.hist.unshift({d:new Date().toISOString(),kind,title,score,xp});if(S.hist.length>400)S.hist.length=400}
+function markStudyDay(){if(S.lastDay!==today()){S.streak=(S.lastDay===yesterday())?S.streak+1:1;S.lastDay=today()}}
+
+function levelInfo(xp){let lvl=1,need=100,rem=xp;while(rem>=need){rem-=need;lvl++;need=100+25*(lvl-1)}return{lvl,rem,need}}
+function stageOf(t){const x=S.txp[t];return x>=STAGE_XP[2]?3:x>=STAGE_XP[1]?2:1}
+function topicQs(t){return BANK.filter(q=>q.t===t)}
+function mastery(t){const qs=topicQs(t);const m=qs.filter(q=>(S.q[q.id]||{}).st>=2).length;return Math.round(100*m/qs.length)}
+function lessonMastery(id){const qs=BANK.filter(q=>q.l===id);if(!qs.length)return 0;return Math.round(100*qs.filter(q=>(S.q[q.id]||{}).st>=2).length/qs.length)}
+function wrongList(){return BANK.filter(q=>S.q[q.id]&&S.q[q.id].st===0)}
+function weight(q){const s=S.q[q.id];if(!s)return 3;if(s.st===0)return 5;if(s.st>=3)return .5;if(s.st>=2)return 1;return 1.8}
+function weightedSample(pool,n){pool=pool.slice();const out=[];while(out.length<n&&pool.length){const tot=pool.reduce((a,q)=>a+weight(q),0);let r=Math.random()*tot,i=0;for(;i<pool.length;i++){r-=weight(pool[i]);if(r<=0)break}out.push(pool.splice(Math.min(i,pool.length-1),1)[0])}return out}
+
+const PRAISE=['Brilliant!','Nailed it!','Science genius!','Awesome!','Spot on!','Legend!','Boom! Correct!','You\'re smashing it!','Big brain move!','Perfect!','Too easy for you!','Unstoppable!'];
+const OOPS=['Nearly!','Good try!','Ooh, so close!','Not quite!','Tricky one!'];
+
+/* ---------- sound ---------- */
+let AC=null;
+function tone(f,d,type,delay,vol){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;const t=AC.currentTime+(delay||0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol||.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const sfx={
+ good:(c)=>{const b=523*Math.pow(1.06,Math.min(c||0,10));tone(b,.15,'triangle');tone(b*1.5,.25,'triangle',.09)},
+ bad:()=>{tone(220,.25,'sine');tone(185,.3,'sine',.12)},
+ win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.35,'triangle',i*.12)),
+ level:()=>[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,.3,'square',i*.09,.08)),
+ tap:()=>tone(660,.06,'sine',0,.08)
+};
+
+/* ---------- confetti ---------- */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],fxOn=false;
+function resize(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',resize);resize();
+function confetti(n,x,y){const cols=['#ffd43b','#ff6b6b','#51cf66','#339af0','#cc5de8','#ff922b'];x=x??innerWidth/2;y=y??innerHeight/3;for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*14,vy:Math.random()*-14-3,g:.35,s:Math.random()*8+5,c:pick(cols),r:Math.random()*6,vr:(Math.random()-.5)*.3,life:120});if(!fxOn){fxOn=true;requestAnimationFrame(tick)}}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life-->0&&p.y<cv.height+20);parts.forEach(p=>{p.vy+=p.g;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});if(parts.length)requestAnimationFrame(tick);else{fxOn=false;cx.clearRect(0,0,cv.width,cv.height)}}
+function burstAt(el,n){const r=el.getBoundingClientRect();confetti(n||25,r.left+r.width/2,r.top)}
+function floatText(txt,el){const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0};const d=document.createElement('div');d.className='floatxp';d.textContent=txt;d.style.left=(r.left+r.width/2-30)+'px';d.style.top=(r.top)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1200)}
+function banner(txt){const d=document.createElement('div');d.className='banner';d.textContent=txt;document.body.appendChild(d);setTimeout(()=>d.remove(),1400)}
+
+/* ---------- creature art (original) ---------- */
+function creatureSVG(t,stage,boss){
+ const T=TOPICS[t];const b=boss?'#7048e8':T.col,d=boss?'#2b1470':T.dark,l=boss?'#e599f7':T.light;
+ const r=[0,22,28,33][stage],cy=60;let s=`<svg viewBox="0 0 100 100" class="crit"><g class="bob">`;
+ if(stage===3)s+=`<circle class="aura" cx="50" cy="${cy}" r="${r+12}" fill="${l}"/>`;
+ if(stage===3)s+=`<ellipse cx="${50-r-4}" cy="${cy-8}" rx="14" ry="7" fill="${l}" stroke="${d}" stroke-width="2" transform="rotate(-30 ${50-r-4} ${cy-8})"/><ellipse cx="${50+r+4}" cy="${cy-8}" rx="14" ry="7" fill="${l}" stroke="${d}" stroke-width="2" transform="rotate(30 ${50+r+4} ${cy-8})"/>`;
+ if(t==='P'&&stage>=2){const h=stage===3?18:12;s+=`<polygon points="${50-r*.55},${cy-r*.7} ${50-r*.75},${cy-r-h} ${50-r*.2},${cy-r*.85}" fill="${l}" stroke="${d}" stroke-width="2"/><polygon points="${50+r*.55},${cy-r*.7} ${50+r*.75},${cy-r-h} ${50+r*.2},${cy-r*.85}" fill="${l}" stroke="${d}" stroke-width="2"/>`}
+ if(t==='B'&&stage>=2){s+=`<path d="M${50-8} ${cy-r+3} Q${50-14} ${cy-r-12} ${50-18} ${cy-r-14}" stroke="${d}" stroke-width="3" fill="none"/><circle cx="${50-18}" cy="${cy-r-14}" r="5" fill="${l}" stroke="${d}" stroke-width="2"/><path d="M${50+8} ${cy-r+3} Q${50+14} ${cy-r-12} ${50+18} ${cy-r-14}" stroke="${d}" stroke-width="3" fill="none"/><circle cx="${50+18}" cy="${cy-r-14}" r="5" fill="${l}" stroke="${d}" stroke-width="2"/>`}
+ s+=`<ellipse cx="${50-r*.45}" cy="${cy+r*.9}" rx="${r*.3}" ry="${r*.16}" fill="${d}"/><ellipse cx="${50+r*.45}" cy="${cy+r*.9}" rx="${r*.3}" ry="${r*.16}" fill="${d}"/>`;
+ if(stage>=2)s+=`<ellipse cx="${50-r-2}" cy="${cy+4}" rx="6" ry="9" fill="${b}" stroke="${d}" stroke-width="2.5"/><ellipse cx="${50+r+2}" cy="${cy+4}" rx="6" ry="9" fill="${b}" stroke="${d}" stroke-width="2.5"/>`;
+ s+=`<ellipse cx="50" cy="${cy}" rx="${r}" ry="${r*.93}" fill="${b}" stroke="${d}" stroke-width="3"/>`;
+ s+=`<ellipse cx="50" cy="${cy+r*.38}" rx="${r*.6}" ry="${r*.42}" fill="${l}" opacity=".8"/>`;
+ if(t==='B')s+=`<circle cx="50" cy="${cy+r*.4}" r="${r*.18}" fill="${d}" opacity=".45"/>`;
+ if(t==='P')s+=`<path d="M${50-r*.25} ${cy+r*.4} h${r*.4} l-${r*.12} -${r*.12} m${r*.12} ${r*.12} l-${r*.12} ${r*.12}" stroke="${d}" stroke-width="2.5" fill="none" opacity=".6"/>`;
+ const ex=r*.38,ey=cy-r*.18,er=r*.25;
+ [-1,1].forEach(k=>{s+=`<circle cx="${50+k*ex}" cy="${ey}" r="${er}" fill="#fff" stroke="${d}" stroke-width="1.5"/><circle cx="${50+k*ex+1}" cy="${ey+1}" r="${er*.55}" fill="${boss?'#c92a2a':'#1a1040'}"/><circle cx="${50+k*ex+er*.25}" cy="${ey-er*.3}" r="${er*.22}" fill="#fff"/>`});
+ if(boss)s+=`<path d="M${50-ex-er} ${ey-er-2} L${50-4} ${ey-er+4} M${50+ex+er} ${ey-er-2} L${50+4} ${ey-er+4}" stroke="${d}" stroke-width="4" stroke-linecap="round"/><path d="M${50-r*.3} ${cy+r*.42} Q50 ${cy+r*.25} ${50+r*.3} ${cy+r*.42}" stroke="${d}" stroke-width="3" fill="none"/>`;
+ else s+=`<path d="M${50-r*.28} ${cy+r*.22} Q50 ${cy+r*.5} ${50+r*.28} ${cy+r*.22}" stroke="${d}" stroke-width="3" fill="#ff8787" stroke-linejoin="round"/><circle cx="${50-r*.65}" cy="${cy+r*.15}" r="${r*.12}" fill="#ff8fab" opacity=".7"/><circle cx="${50+r*.65}" cy="${cy+r*.15}" r="${r*.12}" fill="#ff8fab" opacity=".7"/>`;
+ if(t==='C'&&stage>=2){const n=stage===3?4:3;for(let i=0;i<n;i++){const a=i/n*Math.PI*2-.6;s+=`<circle cx="${50+Math.cos(a)*(r+9)}" cy="${cy+Math.sin(a)*(r+9)}" r="4" fill="${l}" stroke="${d}" stroke-width="1.5"><animateTransform attributeName="transform" type="rotate" from="0 50 ${cy}" to="360 50 ${cy}" dur="6s" repeatCount="indefinite"/></circle>`}}
+ if(stage===3)s+=`<polygon points="50,${cy-r-17} 54,${cy-r-7} 64,${cy-r-9} 58,${cy-r-1} 42,${cy-r-1} 36,${cy-r-9} 46,${cy-r-7}" fill="#ffd43b" stroke="#e67700" stroke-width="2"/>`;
+ return s+'</g></svg>';
+}
+function diagramSVG(d,mark){const p=d.parts.find(x=>x.name===mark);let m='';if(p){m=`<g class="marker"><circle cx="${p.x}" cy="${p.y}" r="11" fill="none" stroke="#e03131" stroke-width="4"/><circle cx="${p.x}" cy="${p.y}" r="4" fill="#e03131"/></g>`}
+ return `<svg class="diagram" viewBox="${d.vb||'0 0 300 200'}">${d.svg}${m}</svg>`}
+
+/* ===================== INTERACTIVE WIDGETS ===================== */
+function makeCanvas(el,h){const c=document.createElement('canvas');const dpr=window.devicePixelRatio||1;c.width=300*dpr;c.height=h*dpr;c.className='simcv';el.appendChild(c);const g=c.getContext('2d');g.scale(dpr,dpr);return{c,g}}
+function loop(el,fn){function f(){if(!el.isConnected)return;fn();requestAnimationFrame(f)}requestAnimationFrame(f)}
+const WIDGETS={};
+WIDGETS.states=el=>{
+ el.innerHTML=`<div class="wtitle">🧪 Particle simulator: drag the slider to heat or cool water</div><div class="cvwrap"></div>
+ <div class="wrow"><span>❄️</span><input type="range" min="-20" max="120" value="-10" id="wt" class="slider"><span>🔥</span></div>
+ <div class="wread"><b id="wtv"></b> <span id="wst" class="statepill"></span></div><div class="wnote" id="wmsg"></div>`;
+ const {g}=makeCanvas(el.querySelector('.cvwrap'),190);const W=300,H=190,R=8.5,N=30;
+ const ps=[];for(let i=0;i<N;i++){const col=i%6,row=Math.floor(i/6);ps.push({hx:105+col*18,hy:H-12-row*18,x:105+col*18,y:H-12-row*18,vx:0,vy:0})}
+ let last='';const msgs={solid:'SOLID: particles touching in a regular pattern, vibrating on the spot. Hotter = bigger vibrations.',liquid:'LIQUID: particles still touching, but sliding over each other.',gas:'GAS: particles far apart, zooming in all directions. Notice they never get bigger!'};
+ const trans={'solid>liquid':'🫠 MELTING at 0°C! Particles gained enough energy to break out of the pattern.','liquid>solid':'🧊 FREEZING at 0°C! Particles slowed down and took fixed places.','liquid>gas':'♨️ BOILING at 100°C! Particles pulled completely away from each other.','gas>liquid':'💧 CONDENSING! Particles lost energy and came close together.'};
+ loop(el,()=>{const T=+el.querySelector('#wt').value;const st=T<0?'solid':T<100?'liquid':'gas';const e=(T+20)/140;
+  el.querySelector('#wtv').textContent=T+'°C';const pill=el.querySelector('#wst');pill.textContent=st.toUpperCase();pill.className='statepill '+st;
+  if(st!==last){el.querySelector('#wmsg').innerHTML=(last&&trans[last+'>'+st])?trans[last+'>'+st]:msgs[st];if(last&&trans[last+'>'+st])sfx.tap();last=st;
+   if(st==='gas')ps.forEach(p=>{const a=Math.random()*6.28;p.vx=Math.cos(a)*3;p.vy=Math.sin(a)*3});}
+  for(const p of ps){
+   if(st==='solid'){const amp=.4+e*3.2;p.x+=(p.hx-p.x)*.3+(Math.random()-.5)*amp;p.y+=(p.hy-p.y)*.3+(Math.random()-.5)*amp;p.vx=p.vy=0;continue}
+   if(st==='liquid'){p.vx+=(Math.random()-.5)*(.5+e*1.2);p.vy+=(Math.random()-.5)*(.5+e*1.2)+.18;p.vx*=.9;p.vy*=.9}
+   else{const sp=Math.hypot(p.vx,p.vy)||1,tgt=2+e*3;p.vx*=tgt/sp;p.vy*=tgt/sp}
+   p.x+=p.vx;p.y+=p.vy;
+   if(p.x<R){p.x=R;p.vx=Math.abs(p.vx)}if(p.x>W-R){p.x=W-R;p.vx=-Math.abs(p.vx)}if(p.y<R){p.y=R;p.vy=Math.abs(p.vy)}if(p.y>H-R){p.y=H-R;p.vy=-Math.abs(p.vy)*(st==='gas'?1:.3)}
+  }
+  if(st!=='solid')for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const a=ps[i],b=ps[j];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01;
+   if(d<2*R){const o=(2*R-d)/2,nx=dx/d,ny=dy/d;a.x-=nx*o;a.y-=ny*o;b.x+=nx*o;b.y+=ny*o;if(st==='gas'){const va=a.vx*nx+a.vy*ny,vb=b.vx*nx+b.vy*ny;a.vx+=(vb-va)*nx;a.vy+=(vb-va)*ny;b.vx+=(va-vb)*nx;b.vy+=(va-vb)*ny}}
+   else if(st==='liquid'&&d<2*R+6){const f=.03;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f}}
+  g.fillStyle=T<0?'#e7f5ff':T<100?'#d0ebff':'#fff4e6';g.fillRect(0,0,W,H);g.strokeStyle='#495057';g.lineWidth=3;g.strokeRect(1.5,1.5,W-3,H-3);
+  for(const p of ps){g.beginPath();g.arc(p.x,p.y,R,0,6.283);g.fillStyle='#4dabf7';g.fill();g.lineWidth=1.5;g.strokeStyle='#1864ab';g.stroke();g.beginPath();g.arc(p.x-2.5,p.y-2.5,2.2,0,6.283);g.fillStyle='#fff';g.fill()}
+ });
+};
+WIDGETS.pressure=el=>{
+ el.innerHTML=`<div class="wtitle">🎈 Gas pressure lab: every bump on the wall is a tiny push</div><div class="cvwrap"></div>
+ <div class="wrow">🌡️ Temperature <input type="range" min="1" max="10" value="4" id="pt" class="slider"></div>
+ <div class="wrow">🔢 Particles <input type="range" min="4" max="40" value="14" id="pn" class="slider"></div>
+ <div class="wrow">📦 Container <button class="btn small ghost dark" id="pbox">Make it BIGGER</button></div>
+ <div class="wread">Pressure (wall hits per second): <b id="pv">0</b></div><div class="gauge"><div id="pg"></div></div>`;
+ const {g}=makeCanvas(el.querySelector('.cvwrap'),170);const H=170,R=5;let big=false,ps=[],hits=[];
+ el.querySelector('#pbox').onclick=e=>{big=!big;e.target.textContent=big?'Make it SMALLER':'Make it BIGGER';sfx.tap()};
+ loop(el,()=>{const T=+el.querySelector('#pt').value,n=+el.querySelector('#pn').value,W=big?296:150,x0=big?2:75;
+  while(ps.length<n){const a=Math.random()*6.28;ps.push({x:x0+20+Math.random()*(W-40),y:20+Math.random()*(H-40),a})}while(ps.length>n)ps.pop();
+  const sp=.8+T*.55,now=performance.now();
+  for(const p of ps){p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp;let hit=false;
+   if(p.x<x0+R){p.x=x0+R;p.a=Math.PI-p.a;hit=true}if(p.x>x0+W-R){p.x=x0+W-R;p.a=Math.PI-p.a;hit=true}
+   if(p.y<R+2){p.y=R+2;p.a=-p.a;hit=true}if(p.y>H-R-2){p.y=H-R-2;p.a=-p.a;hit=true}if(hit){hits.push(now);p.f=6}}
+  hits=hits.filter(t=>now-t<1000);el.querySelector('#pv').textContent=hits.length;el.querySelector('#pg').style.width=Math.min(100,hits.length/2.6)+'%';
+  g.clearRect(0,0,300,H);g.fillStyle='#fff';g.fillRect(x0,2,W,H-4);g.strokeStyle='#495057';g.lineWidth=4;g.strokeRect(x0,2,W,H-4);
+  for(const p of ps){g.beginPath();g.arc(p.x,p.y,R,0,6.283);g.fillStyle=p.f>0?'#fa5252':'#ff922b';g.fill();if(p.f>0)p.f--}
+ });
+};
+WIDGETS.diffusion=el=>{
+ el.innerHTML=`<div class="wtitle">🌫️ Diffusion: lift the barrier and watch the particles spread out</div><div class="cvwrap"></div>
+ <div class="wrow"><button class="btn small green" id="dgo">⬆️ Lift the barrier</button><button class="btn small ghost dark" id="drs">↺ Reset</button></div>
+ <div class="wrow">🌡️ Temperature <input type="range" min="1" max="10" value="4" id="dt" class="slider"></div>
+ <div class="wrow"><button class="btn small ghost dark" id="dst">Now: GAS (tap for liquid)</button></div>
+ <div class="wread">Mixed: <b id="dm">0%</b></div>`;
+ const {g}=makeCanvas(el.querySelector('.cvwrap'),160);const W=300,H=160,R=5;let ps=[],open=false,liquid=false;
+ function reset(){open=false;ps=[];const n=liquid?60:24;for(let i=0;i<n;i++){const left=i<n/2;ps.push({x:left?10+Math.random()*130:160+Math.random()*130,y:10+Math.random()*140,a:Math.random()*6.28,c:left?'#e64980':'#339af0',left})}}
+ reset();el.querySelector('#dgo').onclick=()=>{open=true;sfx.tap()};el.querySelector('#drs').onclick=reset;
+ el.querySelector('#dst').onclick=e=>{liquid=!liquid;e.target.textContent=liquid?'Now: LIQUID (tap for gas)':'Now: GAS (tap for liquid)';reset()};
+ loop(el,()=>{const T=+el.querySelector('#dt').value;const sp=(liquid?.25:.9)*(.4+T*.3);
+  for(const p of ps){if(liquid)p.a+=(Math.random()-.5)*1.2;p.x+=Math.cos(p.a)*sp;p.y+=Math.sin(p.a)*sp;
+   if(p.y<R){p.y=R;p.a=-p.a}if(p.y>H-R){p.y=H-R;p.a=-p.a}if(p.x<R){p.x=R;p.a=Math.PI-p.a}if(p.x>W-R){p.x=W-R;p.a=Math.PI-p.a}
+   if(!open){if(p.left&&p.x>146){p.x=146;p.a=Math.PI-p.a}if(!p.left&&p.x<154){p.x=154;p.a=Math.PI-p.a}}}
+  const pinkRight=ps.filter(p=>p.left&&p.x>150).length,half=ps.length/2;el.querySelector('#dm').textContent=Math.min(100,Math.round(200*pinkRight/half))+'%';
+  g.fillStyle=liquid?'#e7f5ff':'#fff';g.fillRect(0,0,W,H);g.strokeStyle='#495057';g.lineWidth=3;g.strokeRect(1.5,1.5,W-3,H-3);
+  if(!open){g.fillStyle='#495057';g.fillRect(148,0,4,H)}
+  for(const p of ps){g.beginPath();g.arc(p.x,p.y,R,0,6.283);g.fillStyle=p.c;g.fill()}
+ });
+};
+WIDGETS.spring=el=>{
+ el.innerHTML=`<div class="wtitle">🌀 Spring lab: hang weights and watch Hooke's Law</div><div id="spv"></div>
+ <div class="wrow">Force <input type="range" min="0" max="10" value="0" step="1" id="sf" class="slider"> <b id="sfv">0 N</b></div>
+ <div class="wread">Extension: <b id="sev">0 cm</b> <span id="sw"></span></div><div class="wrow"><button class="btn small ghost dark" id="sr">↺ New spring</button></div>
+ <div class="wnote">Try 2 N then 4 N: does the extension double? Then try going past 6 N (the elastic limit), and take the weights off again...</div>`;
+ const LIM=6;let maxF=0;const pts={};
+ function draw(){const F=+el.querySelector('#sf').value;maxF=Math.max(maxF,F);const perm=maxF>LIM?(maxF-LIM)*1.5:0;
+  let ext=F<=LIM?2*F:2*LIM+3.5*(F-LIM);ext=Math.max(ext,perm);if(F<=LIM&&maxF<=LIM)pts[F]=ext;
+  el.querySelector('#sfv').textContent=F+' N';el.querySelector('#sev').textContent=(Math.round(ext*10)/10)+' cm';
+  el.querySelector('#sw').innerHTML=maxF>LIM?(F===0?'⚠️ Past the elastic limit: it did NOT go back to its original length!':'⚠️ Past the elastic limit!'):'';
+  const top=10,L=40+ext*5,coils=12;let path=`M70 ${top} `;for(let i=1;i<=coils;i++)path+=`L${i%2?50:90} ${top+L*i/coils} `;path+=`L70 ${top+L+6}`;
+  let gp='';Object.keys(pts).forEach(f=>{gp+=`<circle cx="${190+f*10}" cy="${170-pts[f]*4.5}" r="4" fill="#e8590c"/>`});
+  el.querySelector('#spv').innerHTML=`<svg viewBox="0 0 300 190" class="diagram"><rect x="20" y="2" width="100" height="8" fill="#495057"/><path d="${path}" stroke="#868e96" stroke-width="4" fill="none" stroke-linejoin="round"/>${F>0?`<rect x="50" y="${top+L+6}" width="40" height="${16+F*2}" rx="4" fill="#ff922b" stroke="#d9480f" stroke-width="2"/><text x="70" y="${top+L+20+F}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${F} N</text>`:''}<line x1="190" y1="170" x2="295" y2="170" stroke="#212529" stroke-width="2"/><line x1="190" y1="170" x2="190" y2="60" stroke="#212529" stroke-width="2"/><text x="242" y="186" text-anchor="middle" font-size="10" font-weight="700">Force (N)</text><text x="185" y="56" text-anchor="middle" font-size="10" font-weight="700">Extension</text><line x1="190" y1="170" x2="250" y2="116" stroke="#ffc9c9" stroke-width="2" stroke-dasharray="4"/>${gp}</svg>`;
+ }
+ el.querySelector('#sf').oninput=draw;el.querySelector('#sr').onclick=()=>{maxF=0;Object.keys(pts).forEach(k=>delete pts[k]);el.querySelector('#sf').value=0;draw()};draw();
+};
+WIDGETS.planets=el=>{
+ const PL=[['Earth',10,'🌍'],['Moon',1.6,'🌙'],['Mars',3.7,'🔴']];let pi=0;
+ el.innerHTML=`<div class="wtitle">🪐 Weigh yourself on other worlds</div>
+ <div class="wrow">Mass <input type="range" min="1" max="100" value="40" id="pm" class="slider"> <b id="pmv"></b></div>
+ <div class="wrow" id="pls">${PL.map((p,i)=>`<button class="btn small ${i?'ghost dark':'blue'}" data-i="${i}">${p[2]} ${p[0]}</button>`).join('')}</div><div id="pvw"></div>`;
+ function draw(){const m=+el.querySelector('#pm').value,[nm,gg,ic]=PL[pi];const w=Math.round(m*gg*10)/10;el.querySelector('#pmv').textContent=m+' kg';
+  el.querySelector('#pvw').innerHTML=`<div class="bigcalc">${ic} On ${nm}, g = ${gg} N/kg<br><span>weight = mass × g = ${m} × ${gg} = <b>${w} N</b></span></div>
+  <div class="wnote">Mass is <b>${m} kg</b> on every world (the same amount of you!). Only your <b>weight</b> changes.${nm==='Moon'?' The Moon\'s g is about one sixth of Earth\'s.':''}</div>
+  <div class="bars"><div><span>Weight</span><div class="barline"><div style="width:${Math.min(100,w/10)}%;background:#ff922b"></div></div></div></div>`}
+ el.querySelector('#pm').oninput=draw;el.querySelectorAll('#pls button').forEach(b=>b.onclick=()=>{pi=+b.dataset.i;el.querySelectorAll('#pls button').forEach(x=>x.className='btn small '+(x===b?'blue':'ghost dark'));sfx.tap();draw()});draw();
+};
+WIDGETS.tug=el=>{
+ el.innerHTML=`<div class="wtitle">⚖️ Force lab: set the forces and see what happens</div><div class="cvwrap"></div>
+ <div class="wrow">⬅️ Left <input type="range" min="0" max="10" value="5" id="fl" class="slider"> <b id="flv"></b></div>
+ <div class="wrow">➡️ Right <input type="range" min="0" max="10" value="5" id="fr" class="slider"> <b id="frv"></b></div>
+ <div class="wrow"><button class="btn small green" id="fp">👉 Give it a push</button><button class="btn small ghost dark" id="fs">↺ Reset</button></div>
+ <div class="wread" id="fres"></div>`;
+ const {g}=makeCanvas(el.querySelector('.cvwrap'),120);let x=150,v=0;
+ el.querySelector('#fp').onclick=()=>{v+=1.2;sfx.tap()};el.querySelector('#fs').onclick=()=>{x=150;v=0};
+ loop(el,()=>{const Lf=+el.querySelector('#fl').value,Rf=+el.querySelector('#fr').value,res=Rf-Lf;el.querySelector('#flv').textContent=Lf+' N';el.querySelector('#frv').textContent=Rf+' N';
+  v+=res*.006;x+=v;if(x<30){x=30;v=0}if(x>270){x=270;v=0}
+  el.querySelector('#fres').innerHTML=res===0?`Resultant force = 0 N: <b>BALANCED</b>. ${Math.abs(v)>.05?'It keeps moving at the same speed!':'It stays still.'}`:`Resultant force = <b>${Math.abs(res)} N to the ${res>0?'right':'left'}</b>: UNBALANCED. ${(res>0)===(v>0)||Math.abs(v)<.05?'It speeds up!':'It slows down!'}`;
+  g.clearRect(0,0,300,120);g.fillStyle='#f1f3f5';g.fillRect(0,0,300,120);g.fillStyle='#adb5bd';g.fillRect(0,92,300,4);
+  g.fillStyle='#7048e8';g.fillRect(x-22,55,44,36);g.fillStyle='#fff';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText('BOX',x,78);
+  const arr=(x1,len,col)=>{if(!len)return;const x2=x1+len;g.strokeStyle=col;g.fillStyle=col;g.lineWidth=6;g.beginPath();g.moveTo(x1,40);g.lineTo(x2,40);g.stroke();g.beginPath();g.moveTo(x2+Math.sign(len)*10,40);g.lineTo(x2,32);g.lineTo(x2,48);g.fill()};
+  arr(x+4,Rf*9,'#2f9e44');arr(x-4,-Lf*9,'#e8590c');g.fillStyle='#212529';g.font='bold 11px sans-serif';if(Rf)g.fillText(Rf+' N',x+10+Rf*4.5,26);if(Lf)g.fillText(Lf+' N',x-10-Lf*4.5,26);
+ });
+};
+function explorer(el,sets,lessonId){
+ let si=0;const found=new Set(S.explored[lessonId]||[]);const total=sets.reduce((a,s)=>a+s.parts.length,0);
+ function draw(){const s=sets[si];
+  el.innerHTML=`<div class="wtitle">👆 Tap the glowing spots to explore! <span class="chip dark">Found ${found.size}/${total}</span></div>
+  ${sets.length>1?`<div class="wrow">${sets.map((x,i)=>`<button class="btn small ${i===si?'blue':'ghost dark'}" data-i="${i}">${x.name}</button>`).join('')}</div>`:''}
+  <svg class="diagram" viewBox="${s.vb||'0 0 300 200'}">${s.svg}${s.parts.map((p,i)=>`<circle class="hot ${found.has(s.name+p.name)?'got':''}" data-i="${i}" cx="${p.x}" cy="${p.y}" r="13"/>`).join('')}</svg>
+  <div class="infobox" id="ib">Tap a spot to find out what that part does.</div>`;
+  el.querySelectorAll('[data-i]').forEach(b=>{if(b.tagName==='BUTTON')b.onclick=()=>{si=+b.dataset.i;draw()}});
+  el.querySelectorAll('circle.hot').forEach(c=>c.onclick=()=>{const p=s.parts[+c.dataset.i];const k=s.name+p.name;const isNew=!found.has(k);found.add(k);c.classList.add('got');
+   el.querySelector('#ib').innerHTML=`<b>${esc(p.name)}</b><br>${esc(p.desc)}`;sfx.good(found.size%8);el.querySelector('.chip').textContent=`Found ${found.size}/${total}`;
+   if(isNew){S.explored[lessonId]=[...found];addXP(2);floatText('+2 XP',c);if(found.size===total){addXP(10);award('explorer');banner('🔎 ALL FOUND! +10');confetti(120);checkBadges();logHist('Explore',LES[lessonId].title+' explorer','all parts found',10+2*total)}save()}});
+ }
+ draw();
+}
+
+/* ===================== SCREENS ===================== */
+function testMsg(){const now=new Date();now.setHours(0,0,0,0);const days=Math.round((TEST_START-now)/864e5);
+ if(days>1)return`🧪 Science test window opens in ${days} days (8–16 Dec). Every round makes you stronger!`;
+ if(days===1)return`🧪 Test window opens TOMORROW! A quick round now = super confidence!`;
+ if(now<=TEST_END)return`🧪 It's test week! You've trained hard, you've got this! 💪`;
+ return`🏆 Test done! Keep levelling up your creatures!`}
+function nextMission(){
+ const unread=LESSONS.find(l=>!S.lessons[l.id]);
+ if(unread)return{txt:`📖 Learn: ${unread.icon} ${unread.title} <small>(${TOPICS[unread.t].name})</small>`,go:`openLesson('${unread.id}')`};
+ const wrong=wrongList().length;if(wrong>=3)return{txt:`🔧 Fix ${wrong} tricky questions`,go:`startRound('fix')`};
+ const weakest=LESSONS.slice().sort((a,b)=>lessonMastery(a.id)-lessonMastery(b.id))[0];
+ if(lessonMastery(weakest.id)<80)return{txt:`⚡ Power up: ${weakest.icon} ${weakest.title} (${lessonMastery(weakest.id)}% mastered)`,go:`startRound('lesson','${weakest.t}','${weakest.id}')`};
+ return{txt:'🎲 Mix it up! All 3 topics',go:`startRound('mix')`};
+}
+function home(){
+ const L=levelInfo(S.xp);const dailyDone=S.daily.date===today()?S.daily.rounds:0;const wrong=wrongList().length;const m=nextMission();
+ const got=Object.keys(S.badges).length;
+ app.innerHTML=`
+ <div class="top">
+  <div class="lvl" style="--p:${Math.round(100*L.rem/L.need)}%"><span><div><small>LEVEL</small>${L.lvl}</div></span></div>
+  <div style="flex:1">
+   <h2>Hey ${esc(S.name)}! 👋</h2>
+   <div class="bar"><div style="width:${100*L.rem/L.need}%"></div></div>
+   <div class="mini">${L.rem} / ${L.need} XP to Level ${L.lvl+1} · ${S.xp} XP total</div>
+  </div>
+ </div>
+ <div class="row" style="margin:10px 0;flex-wrap:wrap">
+  <span class="chip">🔥 ${S.streak} day streak</span>
+  <span class="chip">🎯 Today: ${Math.min(dailyDone,DAILY_GOAL)}/${DAILY_GOAL} ${dailyDone>=DAILY_GOAL?'✅':''}</span>
+  <span class="chip">🏅 ${got}/${BADGES.length}</span>
+ </div>
+ <div class="countdown">${testMsg()}</div>
+ <div class="mission" onclick="${m.go}"><div class="mini" style="opacity:.9">⭐ YOUR NEXT MISSION</div><div class="mtxt">${m.txt}</div><div class="go">GO ▶</div></div>
+ <h2 style="margin-top:16px">Your Lab Legends</h2>
+ <div class="mini">📖 Learn with pictures and experiments, ⚔️ Train to earn XP, 👹 beat the Boss. Your creatures transform as you learn!</div>
+ <div class="critgrid">${Object.keys(TOPICS).map(critCard).join('')}</div>
+ <div class="card">
+  <button class="btn purple wide" onclick="startRound('mix')">🎲 Mix it up! (all 3 topics)</button>
+  ${wrong?`<button class="btn red wide" style="margin-top:12px" onclick="startRound('fix')">🔧 Fix my mistakes (${wrong})</button>`:''}
+  <button class="btn blue wide" style="margin-top:12px" onclick="journey()">📈 My Journey (history and progress)</button>
+ </div>
+ <div class="card"><h3>Badges</h3><div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?'':'locked'}" title="${esc(b.desc)}" onclick="badgeInfo('${b.id}')"><div class="ic">${b.ic}</div>${esc(b.name)}</div>`).join('')}</div></div>
+ <div class="row between" style="margin-top:8px">
+  <button class="btn ghost" onclick="toggleSound()">${S.sound?'🔊 Sound on':'🔇 Sound off'}</button>
+  <button class="btn ghost" onclick="settings()">⚙️ Settings</button>
+ </div>`;
+ window.scrollTo(0,0);
+}
+function critCard(t){
+ const T=TOPICS[t],st=stageOf(t),x=S.txp[t];const next=STAGE_XP[st];const prev=STAGE_XP[st-1];
+ const prog=st===3?100:Math.round(100*(x-prev)/(next-prev));const bossOpen=st>=2;
+ const ls=LESSONS.filter(l=>l.t===t),read=ls.filter(l=>S.lessons[l.id]).length;
+ return `<div class="crit-card" style="background:${T.bg}">
+  <div class="topic">${T.code} ${T.full}</div>
+  ${creatureSVG(t,st)}
+  <div class="name">${T.crit[st-1]}</div>
+  <div class="mini">Form ${st} of 3 ${S.bossWins[t]?'· 🏆 Boss beaten':''}</div>
+  <div class="bar"><div style="width:${prog}%"></div></div>
+  <div class="mini">${st===3?'⭐ Final form! ⭐':`${x-prev}/${next-prev} XP to transform`}</div>
+  <div class="mini">📖 Lessons ${read}/${ls.length} · 🎯 Mastery ${mastery(t)}%</div>
+  <div class="btns">
+   <button class="btn small blue" onclick="learn('${t}')">📖 Learn</button>
+   <button class="btn small" onclick="startRound('train','${t}')">⚔️ Train</button>
+   <button class="btn small ${bossOpen?'red':'ghost'}" onclick="${bossOpen?`startRound('boss','${t}')`:`lockedBoss('${t}')`}">${bossOpen?'👹 Boss':'🔒 Boss'}</button>
+  </div></div>`;
+}
+function badgeInfo(id){const b=BADGES.find(x=>x.id===id);showOverlays([{html:`<div class="big">${b.ic}</div><h2>${esc(b.name)}</h2><p>${esc(b.desc)}</p><p>${S.badges[id]?'✅ Unlocked!':'🔒 Not yet... you can do it!'}</p>`}])}
+function lockedBoss(t){showOverlays([{html:`<div class="big">🔒</div><h2>Boss locked!</h2><p>Transform ${TOPICS[t].crit[0]} into ${TOPICS[t].crit[1]} to unlock the boss battle against <b>${TOPICS[t].boss}</b>.</p><p>You need ${STAGE_XP[1]-S.txp[t]} more ${TOPICS[t].name} XP. Learn or Train!</p>`}])}
+function toggleSound(){S.sound=!S.sound;save();home()}
+function settings(){
+ app.innerHTML=`<h2>⚙️ Settings</h2>
+ <div class="card"><div>Player name</div><div class="row" style="margin-top:8px"><input class="name" id="nm" value="${esc(S.name)}" maxlength="20"><button class="btn green small" onclick="S.name=$('#nm').value.trim()||'Thomas';save();home()">Save</button></div></div>
+ <div class="card"><div>In the game: ${LESSONS.length} lessons, ${BANK.length} questions, ${DIAGRAMS.length} diagrams</div>
+ ${Object.keys(TOPICS).map(t=>`<div class="mini">${TOPICS[t].code} ${TOPICS[t].full}: ${topicQs(t).length} questions, ${GLOSSARY[t].length} keywords. Mastery ${mastery(t)}%</div>`).join('')}
+ <div class="mini" style="margin-top:8px">Content matched to the school's knowledge organisers, glossaries, checklists, practice sheets and the Activate textbook.</div></div>
+ <div class="card"><div>💾 Move progress to another device or browser</div><div class="mini">Copy this code, then on the other device open Settings, paste it and press Load.</div><textarea id="bk" rows="3" style="width:100%;border-radius:10px;font-size:.8rem;margin-top:6px" onclick="this.select()"></textarea><div class="row" style="margin-top:6px"><button class="btn small blue" onclick="try{navigator.clipboard.writeText($('#bk').value);this.textContent='Copied!'}catch(e){$('#bk').select()}">Copy code</button><button class="btn small green" onclick="loadBackup()">Load pasted code</button></div><div class="mini" id="bkmsg"></div></div>
+ <div class="card"><div>Start again from zero (can't be undone)</div><button class="btn red small" style="margin-top:8px" id="rst" onclick="resetTap()">Reset progress</button></div>
+ <button class="btn wide" onclick="home()">⬅ Back</button>`;
+ $('#bk').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+}
+function loadBackup(){try{const d=JSON.parse(decodeURIComponent(escape(atob($('#bk').value.trim()))));if(typeof d.xp!=='number')throw 0;S=Object.assign(fresh(),d);save();$('#bkmsg').textContent='✅ Progress loaded!';setTimeout(home,800)}catch(e){$('#bkmsg').textContent='❌ That code did not work. Copy it again and paste the whole thing.'}}
+let rstArm=false;function resetTap(){if(!rstArm){rstArm=true;$('#rst').textContent='Tap again to really reset';setTimeout(()=>rstArm=false,4000);return}const n=S.name;S=fresh();S.name=n;save();home()}
+
+/* ---------- learn: lesson map ---------- */
+function learn(t){const T=TOPICS[t];const ls=LESSONS.filter(l=>l.t===t);
+ app.innerHTML=`<div class="row between"><button class="btn ghost" onclick="home()">⬅ Home</button><span class="chip">${T.code} ${T.full}</span></div>
+ <h2 style="margin-top:12px">📖 Learn ${T.name}</h2><div class="mini">Each lesson = pictures, an experiment to play with, a memory trick, then a quick check. Every lesson earns XP!</div>
+ <div class="lessonmap">${ls.map((l,i)=>{const m=lessonMastery(l.id),rd=S.lessons[l.id];return `<div class="ltile ${rd?'done':''}" style="border-color:${T.col}" onclick="openLesson('${l.id}')"><div class="lic">${l.icon}</div><div style="flex:1"><div class="lt">${i+1}. ${esc(l.title)}</div><div class="mini">${rd?'✅ Learned':'✨ New: +15 XP'} · 🎯 ${m}% mastered</div><div class="bar thin"><div style="width:${m}%"></div></div></div><div class="go">▶</div></div>`}).join('')}
+ <div class="ltile" style="border-color:#ffd43b" onclick="flashcards('${t}')"><div class="lic">🃏</div><div style="flex:1"><div class="lt">Keyword flashcards</div><div class="mini">${GLOSSARY[t].length} school glossary words</div></div><div class="go">▶</div></div></div>`;
+ window.scrollTo(0,0)}
+function lessonVisual(l,box){
+ if(l.visual){const d=document.createElement('div');d.innerHTML=l.visual;box.appendChild(d)}
+ if(l.explore2){const d=document.createElement('div');d.className='widget';box.appendChild(d);explorer(d,l.explore2,l.id)}
+ if(l.widget&&WIDGETS[l.widget]){const d=document.createElement('div');d.className='widget';box.appendChild(d);WIDGETS[l.widget](d)}
+}
+let LV=null;
+function openLesson(id){const l=LES[id];const T=TOPICS[l.t];const idx=LESSONS.filter(x=>x.t===l.t).indexOf(l);
+ LV={id,shown:S.lessons[id]?l.points.length:1};
+ app.innerHTML=`<div class="row between"><button class="btn ghost" onclick="learn('${l.t}')">⬅ Lessons</button><span class="chip">${T.code} · Lesson ${idx+1}</span></div>
+ <h1 style="margin-top:10px">${l.icon} ${esc(l.title)}</h1>
+ <div class="lessonbox"><div id="lvis"></div></div>
+ <div class="card factcard"><h3>💡 Key facts</h3><div id="facts"></div><button class="btn green wide" id="morebtn" onclick="moreFact()">Next fact ▶</button></div>
+ <div class="trick hidden" id="trick"><b>🧠 Memory trick</b><br>${l.trick}</div>
+ <div id="lend" class="hidden"><button class="btn wide" onclick="startRound('lesson','${l.t}','${id}')">⚡ Quick check (4 questions)</button>
+ ${(()=>{const nx=LESSONS[LESSONS.indexOf(l)+1];return nx?`<button class="btn blue wide" style="margin-top:12px" onclick="openLesson('${nx.id}')">Next lesson: ${nx.icon} ${esc(nx.title)} ▶</button>`:''})()}</div>`;
+ lessonVisual(l,$('#lvis'));drawFacts();window.scrollTo(0,0)}
+function drawFacts(){const l=LES[LV.id];$('#facts').innerHTML=l.points.slice(0,LV.shown).map((p,i)=>`<div class="fact" style="animation-delay:${i===LV.shown-1?0:0}s">${p}</div>`).join('');
+ const done=LV.shown>=l.points.length;$('#morebtn').classList.toggle('hidden',done);$('#trick').classList.toggle('hidden',!done);$('#lend').classList.toggle('hidden',!done);
+ if(done&&!S.lessons[LV.id]){S.lessons[LV.id]=today();addXP(15,l.t);markStudyDay();logHist('Lesson',l.title,'learned',15);award('lesson1');checkBadges();save();setTimeout(()=>{banner('📖 LESSON LEARNED +15');confetti(100);sfx.win()},200)}}
+function moreFact(){LV.shown++;sfx.tap();drawFacts();const f=document.querySelectorAll('.fact');if(f.length)f[f.length-1].scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ---------- flashcards ---------- */
+let LC=null;
+function flashcards(t){LC={t,cards:shuffle(GLOSSARY[t]),i:0};drawLearn()}
+function drawLearn(){const c=LC.cards[LC.i];const T=TOPICS[LC.t];
+ app.innerHTML=`<div class="row between"><button class="btn ghost" onclick="learn('${LC.t}')">⬅ Lessons</button><span class="chip">🃏 ${T.name} ${LC.i+1}/${LC.cards.length}</span></div>
+ <p class="center muted">Say the meaning out loud, then tap the card to check!</p>
+ <div class="flash" id="fl" onclick="flip()"><div class="in"><div class="f">${esc(c[0])}</div><div class="b">${esc(c[1])}</div></div></div>
+ <div class="row"><button class="btn ghost" style="flex:1" onclick="LC.i=(LC.i-1+LC.cards.length)%LC.cards.length;drawLearn()">◀ Back</button><button class="btn green" style="flex:2" onclick="LC.i=(LC.i+1)%LC.cards.length;drawLearn()">Next ▶</button></div>
+ <button class="btn wide" style="margin-top:14px" onclick="startRound('train','${LC.t}')">⚔️ Ready! Test me</button>`}
+function flip(){const f=$('#fl');if(!f.classList.contains('flip')){S.stats.flips++;sfx.tap();if(S.stats.flips%10===0){addXP(5,LC.t);floatText('+5 XP',f);logHist('Flashcards',TOPICS[LC.t].name+' keywords','10 cards',5)}checkBadges();save()}f.classList.toggle('flip')}
+
+/* ---------- journey (history) ---------- */
+function journey(){
+ const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(dayStr(d))}
+ const mx=Math.max(20,...days.map(d=>S.xpDays[d]||0));
+ const answered=Object.values(S.q).reduce((a,s)=>a+s.c+s.w,0),correct=Object.values(S.q).reduce((a,s)=>a+s.c,0);
+ const lessonsDone=Object.keys(S.lessons).length;
+ app.innerHTML=`<div class="row between"><button class="btn ghost" onclick="home()">⬅ Home</button><span class="chip">📈 My Journey</span></div>
+ <h1 style="margin-top:10px">📈 ${esc(S.name)}'s Journey</h1>
+ <div class="statgrid"><div><b>${S.xp}</b><span>total XP</span></div><div><b>${levelInfo(S.xp).lvl}</b><span>level</span></div><div><b>${S.streak}🔥</b><span>day streak</span></div><div><b>${lessonsDone}/${LESSONS.length}</b><span>lessons</span></div><div><b>${correct}</b><span>right answers</span></div><div><b>${answered?Math.round(100*correct/answered):0}%</b><span>accuracy</span></div></div>
+ <div class="card"><h3>XP earned each day</h3><div class="chart">${days.map(d=>{const v=S.xpDays[d]||0;return `<div class="col"><div class="v">${v||''}</div><div class="b" style="height:${Math.round(100*v/mx)}%"></div><div class="d">${d===today()?'Today':new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'narrow'})}</div></div>`}).join('')}</div></div>
+ <div class="card"><h3>Mastery by lesson</h3>${Object.keys(TOPICS).map(t=>`<div class="mini" style="margin-top:8px;font-weight:800">${TOPICS[t].code} ${TOPICS[t].full}</div>`+LESSONS.filter(l=>l.t===t).map(l=>{const m=lessonMastery(l.id);return `<div class="mrow" onclick="openLesson('${l.id}')"><span>${l.icon} ${esc(l.title)} ${S.lessons[l.id]?'✅':''}</span><div class="bar thin"><div style="width:${m}%;background:${m>=80?'#51cf66':m>=40?'#ffd43b':'#ff8787'}"></div></div><b>${m}%</b></div>`}).join('')).join('')}
+ <div class="mini" style="margin-top:6px">A question counts as mastered after 2 right answers in a row. Tap a lesson to revisit it.</div></div>
+ <div class="card"><h3>History</h3>${S.hist.length?S.hist.slice(0,40).map(h=>{const d=new Date(h.d);return `<div class="hrow"><span class="hk">${({Lesson:'📖',Round:'⚔️',Boss:'👹',Explore:'🔎',Flashcards:'🃏',Mix:'🎲',Fix:'🔧',Check:'⚡'})[h.kind]||'⭐'}</span><div style="flex:1"><b>${esc(h.title)}</b><div class="mini">${d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})} ${d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})} · ${esc(h.score)}</div></div><span class="hx">+${h.xp}</span></div>`}).join(''):'<div class="mini">Nothing yet. Your adventures will appear here!</div>'}</div>`;
+ window.scrollTo(0,0)}
+
+/* ---------- rounds ---------- */
+let R=null;
+function startRound(mode,t,lid){
+ let pool,n=ROUND_LEN;
+ if(mode==='fix'){pool=wrongList();n=Math.min(ROUND_LEN,pool.length)}
+ else if(mode==='mix')pool=BANK.slice();
+ else if(mode==='lesson'){pool=BANK.filter(q=>q.l===lid);n=4}
+ else pool=topicQs(t);
+ if(mode==='boss')n=BOSS_HITS+BOSS_LIVES+2;
+ let qs=weightedSample(pool,n);
+ if(mode==='train'||mode==='mix'){
+  if(!qs.some(q=>q.type==='label')){const L=weightedSample(pool.filter(q=>q.type==='label'),1);if(L.length)qs[qs.length-1]=L[0]}
+  const mt=mode==='mix'?pick(Object.keys(TOPICS)):t;
+  if(GLOSSARY[mt].length>=4)qs.splice(Math.min(2,qs.length),0,{id:'M_'+mt,t:mt,type:'match'});
+  qs=qs.slice(0,ROUND_LEN);
+ }
+ if(!qs.length){home();return}
+ R={mode,t:t||qs[0].t,lid,qs,i:0,res:[],combo:0,best:0,gained:0,hp:BOSS_HITS,lives:BOSS_LIVES,startLvl:levelInfo(S.xp).lvl,startStage:{C:stageOf('C'),B:stageOf('B'),P:stageOf('P')},retries:0};
+ drawQ();
+}
+function quit(){R=null;home()}
+const TYPE_NAME={mcq:'Quick quiz',tf:'True or false?',gap:'Fill the gap',calc:'Work it out',label:'Label the diagram',match:'Keyword match',order:'Put in order',sort:'Sort it!'};
+function drawQ(){
+ const q=R.qs[R.i];const T=TOPICS[q.t];
+ const dots=R.mode==='boss'?'':`<div class="dots">${R.qs.map((_,k)=>`<i class="${k<R.i?(R.res[k]?'ok':'no'):k===R.i?'now':''}"></i>`).join('')}</div>`;
+ const boss=R.mode==='boss'?`<div class="bossbox"><div id="bossimg">${creatureSVG(R.t,3,true)}</div><div style="flex:1"><b>${TOPICS[R.t].boss}</b><div class="hp"><div style="width:${100*R.hp/BOSS_HITS}%"></div></div><div class="hearts">${'❤️'.repeat(R.lives)}${'🖤'.repeat(BOSS_LIVES-R.lives)}</div></div></div>`:'';
+ app.innerHTML=`<div class="qtop"><button class="btn ghost small" onclick="quit()">✖</button>${dots}${R.mode==='boss'?'<div style="flex:1"></div>':''}<div class="combo" id="combo">${R.combo>=2?'🔥x'+R.combo:''}</div></div>${boss}
+ <div class="qcard" id="qc"><div class="qtype">${q._retry?'⚡ SECOND CHANCE · ':''}${T.code} ${T.name} · ${TYPE_NAME[q.type]}</div><div id="qbody"></div></div>`;
+ ({mcq:rMCQ,tf:rTF,gap:rGap,calc:rCalc,label:rLabel,match:rMatch,order:rOrder,sort:rSort})[q.type](q,$('#qbody'));
+ window.scrollTo(0,0);
+}
+function rMCQ(q,el){const opts=shuffle([q.a,...q.w]);el.innerHTML=`<div class="qtext">${esc(q.q)}</div>`+opts.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('');bindOpts(el,q.a,q)}
+function rTF(q,el){el.innerHTML=`<div class="qtext">${esc(q.q)}</div><div class="tf"><button class="opt" data-v="true">✅ True</button><button class="opt" data-v="false">❌ False</button></div>`;bindOpts(el,String(q.a),q)}
+function rLabel(q,el){const d=DIA[q.d];const others=shuffle(d.parts.map(p=>p.name).filter(n=>n!==q.part)).slice(0,3);const opts=shuffle([q.part,...others]);
+ el.innerHTML=diagramSVG(d,q.part)+`<div class="qtext">${esc(d.prompt||'What is the part with the flashing red circle?')}</div>`+opts.map(o=>`<button class="opt" data-v="${esc(o)}">${esc(o)}</button>`).join('');bindOpts(el,q.part,q)}
+function bindOpts(el,ans,q){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===ans;el.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.v===ans)x.classList.add('correct')});if(!ok)b.classList.add('wrong');answer(ok,b,ansText(q))})}
+function ansText(q){if(q.type==='tf')return q.a?'True':'False';if(q.type==='label')return q.part;if(q.type==='calc')return q.a+' '+(q.unit||'');if(q.type==='order')return q.items.map((x,i)=>(i+1)+'. '+x).join('  ');return q.a}
+function rGap(q,el){const parts=q.q.split('___');const opts=shuffle([q.a,...q.w]);
+ el.innerHTML=`<div class="gapline">${esc(parts[0])}<span class="gapbox" id="gb">?</span>${esc(parts[1]||'')}</div><div class="tiles">${opts.map(o=>`<button class="tile" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+ el.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;$('#gb').textContent=b.dataset.v;el.querySelectorAll('.tile').forEach(x=>{x.disabled=true;if(x.dataset.v===q.a)x.classList.add('correct')});if(!ok)b.classList.add('wrong');answer(ok,b,q.a)})}
+function rCalc(q,el){el.innerHTML=`<div class="qtext">${esc(q.q)}</div><div class="calcrow"><input id="ci" inputmode="decimal" autocomplete="off" placeholder="?"><span class="unit">${esc(q.unit||'')}</span></div><button class="btn green wide" id="cb">Check ✔</button>`;
+ const go=()=>{const v=parseFloat($('#ci').value.replace(',','.').replace(/[^0-9.\-]/g,''));if(isNaN(v)){$('#ci').focus();return}const ok=Math.abs(v-q.a)<0.011;$('#ci').disabled=true;$('#cb').disabled=true;$('#ci').style.borderColor=ok?'#40c057':'#fa5252';if(ok)S.stats.calc++;answer(ok,$('#ci'),q.a+' '+(q.unit||''))};
+ $('#cb').onclick=go;$('#ci').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{if(innerWidth>700&&$('#ci'))$('#ci').focus()},50)}
+function rMatch(q,el){const set=shuffle(GLOSSARY[q.t]).slice(0,4);const defs=shuffle(set);let sel=null,miss=0,done=0;
+ el.innerHTML=`<div class="qtext">Tap a keyword, then tap its meaning!</div><div class="match"><div>${set.map((c,i)=>`<button class="tile k" data-i="${i}" style="margin-bottom:8px">${esc(c[0])}</button>`).join('')}</div><div>${defs.map(c=>`<button class="tile d" data-i="${set.indexOf(c)}" style="margin-bottom:8px">${esc(c[1])}</button>`).join('')}</div></div>`;
+ el.querySelectorAll('.k').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;el.querySelectorAll('.k').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;sfx.tap()});
+ el.querySelectorAll('.d').forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains('done'))return;if(b.dataset.i===sel.dataset.i){b.classList.add('done');sel.classList.add('done');sel.classList.remove('sel');sel=null;done++;sfx.good(done);if(done===4){if(miss===0)award('match');answer(miss<=1,b,miss<=1?'All matched!':'Matched, but with '+miss+' slips')}}else{miss++;b.classList.add('wrong');sfx.bad();setTimeout(()=>b.classList.remove('wrong'),450)}})}
+function rOrder(q,el){const pool=shuffle(q.items.map((x,i)=>({x,i})));const chosen=[];
+ function draw(){el.innerHTML=`<div class="qtext">${esc(q.q)}</div><div class="olist">${q.items.map((_,k)=>`<div class="oslot ${chosen[k]?'fill':''}"><b>${k+1}</b> ${chosen[k]?esc(chosen[k].x):'<span class="muted">tap below...</span>'}</div>`).join('')}</div>
+  <div class="tiles">${pool.filter(p=>!chosen.includes(p)).map(p=>`<button class="tile" data-i="${p.i}">${esc(p.x)}</button>`).join('')}</div>${chosen.length?'<button class="btn ghost small dark" id="oun" style="margin-top:10px">↩ Undo</button>':''}`;
+  el.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{chosen.push(pool.find(p=>p.i===+b.dataset.i));sfx.tap();
+   if(chosen.length===q.items.length){const ok=chosen.every((c,k)=>c.i===k);draw();el.querySelectorAll('.oslot').forEach((s,k)=>s.classList.add(chosen[k].i===k?'right':'wrongslot'));answer(ok,el.querySelector('.olist'),ansText(q))}else draw()});
+  const u=el.querySelector('#oun');if(u&&chosen.length<q.items.length)u.onclick=()=>{chosen.pop();draw()};else if(u)u.remove()}
+ draw()}
+function rSort(q,el){const items=shuffle(q.items);let k=0,miss=0;
+ function draw(){if(k>=items.length){answer(miss<=1,el,miss<=1?'Sorted!':'Sorted, with '+miss+' slips');return}
+  el.innerHTML=`<div class="qtext">${esc(q.q)}</div><div class="sortcard" id="sc">${esc(items[k][0])}</div><div class="mini center" style="color:#7950f2">${k+1} of ${items.length}</div><div class="bins">${q.bins.map((b,i)=>`<button class="opt bin" data-i="${i}">${esc(b)}</button>`).join('')}</div>`;
+  el.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===items[k][1];el.querySelectorAll('.bin').forEach(x=>x.disabled=true);
+   if(ok){b.classList.add('correct');sfx.good(k);setTimeout(()=>{k++;draw()},380)}else{miss++;b.classList.add('wrong');el.querySelector(`.bin[data-i="${items[k][1]}"]`).classList.add('correct');sfx.bad();$('#sc').insertAdjacentHTML('afterend',`<div class="mini center" style="color:#c92a2a;font-weight:800">It goes in "${esc(q.bins[items[k][1]])}"</div>`);setTimeout(()=>{k++;draw()},1300)}})}
+ draw()}
+
+function answer(ok,el,ansTxt){
+ const q=R.qs[R.i];
+ if(q.type!=='match'){const s=S.q[q.id]||(S.q[q.id]={c:0,w:0,st:0});if(ok){s.c++;s.st++}else{s.w++;s.st=0}}
+ R.res.push(ok);let xp=0;let retryMsg='';
+ if(ok){R.combo++;R.best=Math.max(R.best,R.combo);xp=10+(R.combo>=3?5:0)+(R.combo>=6?5:0)+((q.type==='match'||q.type==='sort'||q.type==='order')?10:0)+(R.mode==='boss'?5:0);S.stats.correct++;
+  addXP(xp,q.t);R.gained+=xp;sfx.good(R.combo);floatText('+'+xp+' XP',el);burstAt(el,25);
+  if(q._retry)setTimeout(()=>banner('⚡ SECOND CHANCE: NAILED IT!'),200);
+  else if([3,5,8,10,15].includes(R.combo)){setTimeout(()=>{banner(R.combo>=10?'🔥 UNSTOPPABLE x'+R.combo:'🔥 COMBO x'+R.combo);confetti(70)},250)}
+  if(R.mode==='boss'){R.hp--;const bi=$('#bossimg');if(bi){bi.classList.add('hit');setTimeout(()=>bi.classList.remove('hit'),400)}const hp=$('.bossbox .hp div');if(hp)hp.style.width=(100*R.hp/BOSS_HITS)+'%'}
+ }else{R.combo=0;sfx.bad();$('#qc').classList.add('screenshake');
+  if(R.mode==='boss'){R.lives--;const h=$('.hearts');if(h)h.textContent='❤️'.repeat(R.lives)+'🖤'.repeat(BOSS_LIVES-R.lives)}
+  else if(!q._retry&&q.type!=='match'){R.qs.splice(Math.min(R.i+3,R.qs.length),0,Object.assign({},q,{_retry:true}));R.retries++;retryMsg='<div class="retry">⚡ I\'ll give you a second chance at this one in a moment!</div>'}}
+ S.bestCombo=Math.max(S.bestCombo,R.combo);
+ const c=$('#combo');if(c)c.textContent=R.combo>=2?'🔥x'+R.combo:'';
+ save();
+ const expl=q.type==='match'?'':(q.e||'');const les=q.l&&LES[q.l];
+ const fb=document.createElement('div');fb.className='fb '+(ok?'good':'bad');fb.id='fb';
+ fb.innerHTML=`<div class="inner"><h2>${ok?'🎉 '+pick(PRAISE):'💡 '+pick(OOPS)}</h2><p>${ok?'':`The answer is <b>${esc(ansTxt)}</b>. `}${esc(expl)}</p>${retryMsg}
+ <div class="row">${!ok&&les?`<button class="btn small purple" style="flex:1" id="why">📖 Show me why</button>`:''}<button class="btn ${ok?'':'blue'}" style="flex:1" id="nx">${ok?'Next ▶':'Got it ▶'}</button></div></div>`;
+ setTimeout(()=>{document.body.appendChild(fb);$('#nx').onclick=next;const w=$('#why');if(w)w.onclick=()=>showWhy(q.l)},ok?350:650);
+}
+function showWhy(id){const l=LES[id];const d=document.createElement('div');d.className='ov';
+ d.innerHTML=`<div class="ovbox why"><h2>${l.icon} ${esc(l.title)}</h2><div id="wvis"></div><div class="whyfacts">${l.points.map(p=>`<div class="fact">${p}</div>`).join('')}</div><div class="trick"><b>🧠 Memory trick</b><br>${l.trick}</div><button class="btn wide" style="margin-top:12px">Got it! Back to the game ▶</button></div>`;
+ document.body.appendChild(d);lessonVisual(l,d.querySelector('#wvis'));d.querySelector('button.btn.wide').onclick=()=>d.remove();sfx.tap()}
+function next(){const f=$('#fb');if(f)f.remove();
+ if(R.mode==='boss'&&(R.hp<=0||R.lives<=0||R.i>=R.qs.length-1))return endRound();
+ R.i++;if(R.i>=R.qs.length)return endRound();drawQ()}
+
+function endRound(){
+ const firstTry=R.qs.map((q,i)=>({q,ok:R.res[i]})).filter(x=>!x.q._retry);
+ const right=R.res.filter(x=>x).length,total=R.res.length,pct=total?right/total:0;
+ const ftRight=firstTry.filter(x=>x.ok).length,ftTotal=firstTry.length;
+ let bonus=0;const msgs=[];const won=R.mode==='boss'&&R.hp<=0;
+ if(R.mode!=='boss'&&ftRight===ftTotal&&ftTotal>=4){bonus+=R.mode==='lesson'?20:50;msgs.push(`Perfect round bonus +${R.mode==='lesson'?20:50} XP`)}
+ if(won){bonus+=100;msgs.push('Boss defeated bonus +100 XP');S.bossWins[R.t]=(S.bossWins[R.t]||0)+1}
+ const retriesFixed=R.qs.filter((q,i)=>q._retry&&R.res[i]).length;if(retriesFixed)msgs.push(`⚡ ${retriesFixed} mistake${retriesFixed>1?'s':''} fixed on the second try!`);
+ if(S.daily.date!==today())S.daily={date:today(),rounds:0};
+ S.daily.rounds++;let dailyHit=false;if(S.daily.rounds===DAILY_GOAL){bonus+=30;dailyHit=true;msgs.push('Daily goal bonus +30 XP')}
+ markStudyDay();
+ if(bonus){const tt=(R.mode==='mix'||R.mode==='fix')?null:R.t;if(tt)addXP(bonus,tt);else{['C','B','P'].forEach(k=>S.txp[k]+=Math.round(bonus/3));S.xp+=bonus;S.xpDays[today()]=(S.xpDays[today()]||0)+bonus}R.gained+=bonus}
+ S.stats.rounds++;
+ const title0={train:TOPICS[R.t].name+' training',mix:'Mix it up',fix:'Fix my mistakes',boss:'Boss: '+TOPICS[R.t].boss,lesson:'Quick check: '+(R.lid&&LES[R.lid]?LES[R.lid].title:'')}[R.mode];
+ logHist({train:'Round',mix:'Mix',fix:'Fix',boss:'Boss',lesson:'Check'}[R.mode],title0,R.mode==='boss'?(won?'WON! 🏆':'boss had '+R.hp+' HP left'):`${ftRight}/${ftTotal} first try`,R.gained);
+ const ctx={pct:ftTotal?ftRight/ftTotal:0,mode:R.mode,won,best:R.best};
+ const newB=checkBadges(ctx);
+ save();
+ const fp=ctx.pct;
+ const stars=R.mode==='boss'?(won?3:0):fp>=.9?3:fp>=.6?2:1;
+ const title=R.mode==='boss'?(won?`🏆 You beat ${TOPICS[R.t].boss}!`:`So close! ${TOPICS[R.t].boss} has ${R.hp} HP left`):fp===1?'🌟 PERFECT ROUND! 🌟':fp>=.75?'🎉 Amazing work!':fp>=.5?'💪 Great effort!':'👍 Good practice!';
+ const sub=R.mode==='boss'&&!won?'Learn or train a bit more and come back to finish the job!':fp>=.75?'Your brain is levelling up!':'Every mistake you fix now is a mark you win on test day.';
+ const again=R.mode==='fix'?`startRound('mix')`:R.mode==='lesson'?`startRound('lesson','${R.t}','${R.lid}')`:`startRound('${R.mode}','${R.t}')`;
+ const nxL=R.mode==='lesson'?LESSONS[LESSONS.indexOf(LES[R.lid])+1]:null;
+ app.innerHTML=`<div class="center" style="padding-top:20px">
+  <div class="stars">${[0,1,2].map(i=>`<span style="animation-delay:${.3+i*.35}s;${i<stars?'':'filter:grayscale(1);opacity:.3'}">⭐</span>`).join('')}</div>
+  <h1>${title}</h1><p>${sub}</p>
+  <div class="card"><div style="font-size:1.2rem">First try: <b>${ftRight}</b> out of <b>${ftTotal}</b></div>
+  <div style="font-size:2.4rem;font-weight:900;color:#ffd43b" id="xpc">+0 XP</div>
+  ${msgs.map(m=>`<div class="mini">✨ ${m}</div>`).join('')}
+  ${R.best>=3?`<div class="mini">🔥 Best combo: ${R.best}</div>`:''}</div>
+  ${nxL?`<button class="btn blue wide" style="margin-bottom:12px" onclick="openLesson('${nxL.id}')">Next lesson: ${nxL.icon} ${esc(nxL.title)} ▶</button>`:''}
+  <div class="row"><button class="btn green" style="flex:1" onclick="${again}">▶ Play again</button><button class="btn ${nxL?'ghost':'blue'}" style="flex:1" onclick="home()">🏠 Home</button></div></div>`;
+ let n=0;const tgt=R.gained;const iv=setInterval(()=>{n=Math.min(tgt,n+Math.max(1,Math.ceil(tgt/30)));const e=$('#xpc');if(e)e.textContent='+'+n+' XP';if(n>=tgt)clearInterval(iv)},35);
+ if(fp>=.5||won){sfx.win();confetti(150);setTimeout(()=>confetti(120,innerWidth*.2,innerHeight*.5),400);setTimeout(()=>confetti(120,innerWidth*.8,innerHeight*.5),700)}
+ const Q=[];const L=levelInfo(S.xp);
+ if(L.lvl>R.startLvl)Q.push({html:`<div class="big">⬆️</div><h1>LEVEL UP!</h1><h2>You're now Level ${L.lvl}!</h2><p>${esc(S.name)}, you're becoming a real scientist!</p>`,snd:'level'});
+ ['C','B','P'].forEach(t=>{const ns=stageOf(t);if(ns>R.startStage[t])Q.push({html:`<h2>Whoa! ${TOPICS[t].crit[ns-2]} is transforming...</h2><div class="evo">${creatureSVG(t,ns)}</div><h1>${TOPICS[t].crit[ns-1]}!</h1><p>${ns===2?`Boss battle unlocked: ${TOPICS[t].boss}! 👹`:'FINAL FORM reached! You know this topic brilliantly! 👑'}</p>`,snd:'level'})});
+ newB.forEach(b=>Q.push({html:`<div class="big">${b.ic}</div><h2>New badge!</h2><h1>${esc(b.name)}</h1><p>${esc(b.desc)}</p>`,snd:'win'}));
+ if(dailyHit)Q.push({html:`<div class="big">🎯</div><h1>Daily goal done!</h1><p>${S.streak} day streak 🔥 Come back tomorrow to keep it going!</p>`,snd:'win'});
+ R=null;
+ if(Q.length)setTimeout(()=>showOverlays(Q),1600);
+}
+function showOverlays(Q){if(!Q.length)return;const o=Q.shift();const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="ovbox">${o.html}<button class="btn wide" style="margin-top:12px">Awesome! ▶</button></div>`;document.body.appendChild(d);if(o.snd){sfx[o.snd]();confetti(120)}d.querySelector('button').onclick=()=>{d.remove();showOverlays(Q)}}
+
+/* ---------- badges ---------- */
+const BADGES=[
+ {id:'lesson1',ic:'📖',name:'First Lesson',desc:'Learn your first lesson'},
+ {id:'professor',ic:'🎓',name:'Professor',desc:'Learn all 17 lessons'},
+ {id:'explorer',ic:'🔎',name:'Explorer',desc:'Find every part in a diagram explorer'},
+ {id:'first',ic:'🚀',name:'First Steps',desc:'Finish your first round'},
+ {id:'perfect',ic:'💯',name:'Perfectionist',desc:'Every question right first time in a round'},
+ {id:'combo5',ic:'🔥',name:'On Fire',desc:'5 correct answers in a row'},
+ {id:'combo10',ic:'☄️',name:'Unstoppable',desc:'10 correct answers in a row'},
+ {id:'streak3',ic:'📅',name:'Hat-trick',desc:'Revise 3 days in a row'},
+ {id:'streak5',ic:'🗓️',name:'Super Streak',desc:'Revise 5 days in a row'},
+ {id:'daily',ic:'🎯',name:'Goal Getter',desc:'Complete your daily goal'},
+ {id:'evolve',ic:'✨',name:'Transformer',desc:'Transform a creature for the first time'},
+ {id:'final',ic:'👑',name:'Final Form',desc:'Get a creature to its final form'},
+ {id:'legend',ic:'🌈',name:'Lab Legend',desc:'All three creatures in final form'},
+ {id:'bossC',ic:'⚗️',name:'Particle Champion',desc:'Defeat The Evaporator'},
+ {id:'bossB',ic:'🦠',name:'Cell Champion',desc:'Defeat the Germ Overlord'},
+ {id:'bossP',ic:'🧲',name:'Force Champion',desc:'Defeat the Gravity Golem'},
+ {id:'q50',ic:'🎖️',name:'Half Century',desc:'50 correct answers'},
+ {id:'q200',ic:'🧠',name:'Science Machine',desc:'200 correct answers'},
+ {id:'match',ic:'🧩',name:'Matchmaker',desc:'Keyword match with zero slips'},
+ {id:'calc',ic:'🧮',name:'Number Cruncher',desc:'Get 10 calculations right'},
+ {id:'books',ic:'📚',name:'Bookworm',desc:'Flip 30 flashcards'},
+ {id:'fixer',ic:'🔧',name:'Mistake Fixer',desc:'Finish a Fix my mistakes round'},
+ {id:'all',ic:'🌍',name:'All-Rounder',desc:'Score 75%+ in a Mix it up round'}
+];
+let pendingBadges=[];
+function award(id){if(S.badges[id])return;S.badges[id]=today();const b=BADGES.find(x=>x.id===id);if(b)pendingBadges.push(b)}
+function checkBadges(ctx){
+ const st={C:stageOf('C'),B:stageOf('B'),P:stageOf('P')};
+ if(S.stats.rounds>=1)award('first');
+ if(Object.keys(S.lessons).length>=LESSONS.length)award('professor');
+ if(S.bestCombo>=5)award('combo5');if(S.bestCombo>=10)award('combo10');
+ if(S.streak>=3)award('streak3');if(S.streak>=5)award('streak5');
+ if(S.daily.date===today()&&S.daily.rounds>=DAILY_GOAL)award('daily');
+ if(Object.values(st).some(x=>x>=2))award('evolve');if(Object.values(st).some(x=>x>=3))award('final');if(Object.values(st).every(x=>x>=3))award('legend');
+ ['C','B','P'].forEach(t=>{if(S.bossWins[t])award('boss'+t)});
+ if(S.stats.correct>=50)award('q50');if(S.stats.correct>=200)award('q200');
+ if(S.stats.calc>=10)award('calc');if(S.stats.flips>=30)award('books');
+ if(ctx){if(ctx.mode!=='boss'&&ctx.pct===1)award('perfect');if(ctx.mode==='fix')award('fixer');if(ctx.mode==='mix'&&ctx.pct>=.75)award('all')}
+ const out=pendingBadges;pendingBadges=[];
+ if(!ctx&&out.length)setTimeout(()=>showOverlays(out.map(b=>({html:`<div class="big">${b.ic}</div><h2>New badge!</h2><h1>${esc(b.name)}</h1><p>${esc(b.desc)}</p>`,snd:'win'}))),900);
+ return out;
+}
+home();
+
+</script>
+</body>
+</html>
